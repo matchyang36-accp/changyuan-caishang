@@ -97,7 +97,7 @@
       <div class="msg" id="loginMsg"></div>
     </div>
     <button id="loginBtn" type="button" style="width:100%">登录后台</button>
-    <p class="tip">只有登录的管理员才能查看访问数据。验证码已发送到邮箱，首次登录会自动创建账号。</p>
+    <p class="tip">仅限管理员邮箱登录，其他邮箱无法访问。验证码发送到邮箱后填写即可进入。</p>
   </div>
 
   <!-- 仪表盘 -->
@@ -141,6 +141,9 @@ window.CLOUD_CONFIG = {
   oauthRelayBaseUrl: "https://www.workbuddy.cn/v2/as/genie-baas/oauth",
   publishableKey: "wbpk_MVyLccZcPv4iQ5kZgscTgP_TUBCY4IQolnWVUogqoX4FRjFeIv5TPbE"
 };
+// 管理员邮箱白名单：只有这里的邮箱能登录后台。
+// 页面层先拦一道；数据库 RLS 策略（auth.email() 判断）再拦一道，防止绕过页面。
+window.ADMIN_ALLOWLIST = ["644373212@qq.com"];
 </script>
 <script>
 (function(){
@@ -158,10 +161,17 @@ window.CLOUD_CONFIG = {
   var pending=null;
   var $=function(id){return document.getElementById(id);};
   function msg(t,color){var m=$('loginMsg');m.textContent=t||'';m.style.color=color||'var(--gain)';}
+  function isAdminEmail(email){
+    var list=window.ADMIN_ALLOWLIST||[];
+    var e=(email||'').trim().toLowerCase();
+    for(var i=0;i<list.length;i++){if(String(list[i]).trim().toLowerCase()===e)return true;}
+    return false;
+  }
 
   $('sendBtn').addEventListener('click',async function(){
     var email=$('email').value.trim();
     if(!/^\S+@\S+\.\S+$/.test(email)){msg('请输入正确的邮箱地址');return;}
+    if(!isAdminEmail(email)){msg('该邮箱无访问权限');return;}
     var btn=$('sendBtn');btn.disabled=true;btn.textContent='发送中…';msg('');
     try{
       var sent=await cloud.auth.sendOtp({email:email});
@@ -307,11 +317,19 @@ window.CLOUD_CONFIG = {
     wrap.innerHTML=html;
   }
 
-  // 启动时恢复会话
+  // 启动时恢复会话：非白名单邮箱一律踢回登录页
   (async function(){
     try{
       var r=await cloud.auth.getSession();
-      if(r&&r.data){enterApp();}
+      var s=r&&r.data;
+      if(!s) return;
+      var u=s.user||{};
+      if(u.email && !isAdminEmail(u.email)){
+        try{await cloud.auth.signOut();}catch(e){}
+        msg('该邮箱无访问权限');
+        return;
+      }
+      enterApp();
     }catch(e){}
   })();
 })();

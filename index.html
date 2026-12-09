@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html data-page-node-id="tl2SvnHE0cCbhFCceWQB5a" lang="zh-CN"><head data-page-node-id="yqns5GM3kpsPshmHxmvpeN">
+<meta data-page-node-id="XrgSmta48yVLPbNErAnASD" charset="UTF-8">
+<meta data-page-node-id="6BDY1ePQBxqMFC681oTBAv" name="viewport" content="width=device-width, initial-scale=1">
+<title data-page-node-id="LHKDKEt2RhmzLWBFa0lfxk" data-pnid-children="HofjzACWzZj2vHDE1GBK6D">长远财商·复利与定投计算器</title>
+<style data-page-node-id="Z6MqjYSkITzdn1NosGJChb" data-pnid-children="dRs571KhNAVwakiyK7IELe">
+  :root{
+    --ink:#0E141B;
+    --ink-2:#1A232E;
+    --ink-3:#23303D;
+    --brass:#C9A96A;
+    --brass-hi:#E8CE96;
+    --brass-dim:#7A6843;
+    --paper:#EFE7D6;
+    --muted:#8C9AAA;
+    --gain:#D6503A;
+    --rule:#2C3945;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    padding:36px 28px 44px;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 4px),
+      radial-gradient(circle at 82% -8%,rgba(201,169,106,.10),transparent 46%);
+  }
+  .machine{position:relative;z-index:1;max-width:1180px;margin:0 auto}
+
+  /* 页眉 */
+  .masthead{border-bottom:1px solid var(--rule);padding-bottom:22px;margin-bottom:24px}
+  .brandline{font-size:12px;letter-spacing:.34em;color:var(--brass);margin-bottom:14px}
+  h1{
+    font-family:"Songti SC","SimSun",serif;
+    font-size:clamp(34px,5.2vw,60px);
+    font-weight:700;letter-spacing:.06em;
+    line-height:1.06;margin:0 0 12px;
+  }
+  .lede{color:var(--muted);font-size:15px;line-height:1.7;margin:0;max-width:50em}
+
+  /* 顶部档位开关 */
+  .mode-switch{
+    display:flex;width:max-content;max-width:100%;
+    border:1px solid var(--brass-dim);margin-bottom:22px;
+  }
+  .mode-btn{
+    min-width:158px;padding:13px 30px;font:inherit;font-size:16px;letter-spacing:.24em;
+    background:var(--ink-2);color:var(--brass);border:0;
+    border-right:1px solid var(--brass-dim);cursor:pointer;
+  }
+  .mode-btn:last-child{border-right:0}
+  .mode-btn.active{background:var(--brass);color:var(--ink);font-weight:700}
+  .mode-btn:hover:not(.active){background:var(--ink-3)}
+  .mode-btn:focus-visible{outline:2px solid var(--brass-hi);outline-offset:-4px}
+
+  /* 面板 */
+  .grid{display:grid;grid-template-columns:minmax(300px,430px) 1fr;gap:22px;align-items:stretch}
+  .panel{
+    position:relative;background:var(--ink-2);border:1px solid var(--rule);
+    padding:26px 26px 24px;
+  }
+  .panel::before,.panel::after{
+    content:"";position:absolute;width:9px;height:9px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#8d949b,#3a444e 70%);
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.5);
+  }
+  .panel::before{top:11px;right:11px}
+  .panel::after{bottom:11px;right:11px}
+  .panel-head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    border-bottom:1px solid var(--rule);padding-bottom:14px;margin-bottom:24px;
+  }
+  .panel-head h2{font-size:17px;font-weight:600;letter-spacing:.18em;margin:0}
+  .panel-head span{font-size:12px;color:var(--muted);letter-spacing:.08em}
+
+  /* 输入 */
+  .field{margin-bottom:26px}
+  .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
+  .inputrow{display:flex;align-items:center;border:1px solid var(--brass-dim);background:var(--ink)}
+  .inputrow input{
+    flex:1;min-width:0;border:0;outline:0;background:transparent;
+    color:var(--brass-hi);
+    font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;
+    font-size:26px;font-variant-numeric:tabular-nums;padding:9px 12px;
+  }
+  .inputrow input:focus{box-shadow:inset 0 -2px 0 var(--brass)}
+  .inputrow .unit{
+    padding:0 14px;font-size:13px;color:var(--muted);
+    border-left:1px solid var(--rule);white-space:nowrap;
+  }
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:22px;
+    background:transparent;margin:12px 0 0;cursor:pointer;
+  }
+  input[type=range]::-webkit-slider-runnable-track{
+    height:4px;background:linear-gradient(90deg,var(--brass) var(--fill,30%),var(--ink-3) var(--fill,30%));
+  }
+  input[type=range]::-moz-range-track{height:4px;background:var(--ink-3)}
+  input[type=range]::-moz-range-progress{height:4px;background:var(--brass)}
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:2px;
+    background:var(--brass-hi);border:1px solid var(--ink);box-shadow:0 0 0 1px var(--brass-dim);
+  }
+  input[type=range]::-moz-range-thumb{
+    width:16px;height:16px;border-radius:2px;background:var(--brass-hi);
+    border:1px solid var(--ink);box-shadow:0 0 0 1px var(--brass-dim);
+  }
+  input[type=range]:focus-visible{outline:1px dashed var(--brass);outline-offset:4px}
+  .bounds{display:flex;justify-content:space-between;font-size:11px;color:var(--brass-dim);margin-top:2px}
+
+  /* 定投频率按钮 */
+  .freq-label{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
+  .freq-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:26px}
+  .freq-btn{
+    font:inherit;font-size:13px;letter-spacing:.06em;padding:10px 0;
+    background:transparent;color:var(--muted);border:1px solid var(--rule);cursor:pointer;
+  }
+  .freq-btn.active{background:var(--brass);color:var(--ink);border-color:var(--brass);font-weight:700}
+  .freq-btn:hover:not(.active){color:var(--brass-hi);border-color:var(--brass-dim)}
+  .freq-btn:focus-visible{outline:2px solid var(--brass-hi);outline-offset:2px}
+
+  .actions{border-top:1px solid var(--rule);padding-top:18px;margin-top:4px}
+  button.reset-btn{
+    font:inherit;font-size:13px;letter-spacing:.14em;background:transparent;color:var(--brass);
+    border:1px solid var(--brass-dim);padding:9px 20px;cursor:pointer;
+  }
+  button.reset-btn:hover{background:var(--brass);color:var(--ink)}
+  button.reset-btn:focus-visible{outline:2px solid var(--brass-hi);outline-offset:2px}
+  .hint{font-size:12px;color:var(--muted);margin:12px 0 0;line-height:1.6}
+
+  /* 读数 */
+  .readout{display:flex;flex-direction:column}
+  .readout-label{font-size:13px;color:var(--muted);letter-spacing:.14em}
+  .odometer-wrap{
+    display:flex;align-items:baseline;gap:8px;
+    padding:16px 0 18px;border-bottom:1px solid var(--rule);min-height:104px;
+  }
+  .yen{font-family:"Songti SC",serif;font-size:32px;color:var(--brass)}
+  .odometer{
+    display:flex;align-items:baseline;
+    font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;
+    font-size:clamp(38px,5vw,66px);
+    font-weight:700;font-variant-numeric:tabular-nums;
+    color:var(--brass-hi);line-height:1;letter-spacing:.01em;
+  }
+  .odometer.compact{font-size:clamp(30px,3.6vw,48px)}
+  .odometer.tight{font-size:clamp(24px,3vw,38px)}
+  .digit{display:inline-block;width:1ch;height:1em;overflow:hidden;position:relative}
+  .strip{display:block;will-change:transform;transition:transform .62s cubic-bezier(.2,.8,.25,1)}
+  .strip i{display:block;height:1em;line-height:1em;font-style:normal;text-align:center}
+  .comma{color:var(--brass-dim)}
+  .decimals{font-size:.42em;color:var(--brass-dim);letter-spacing:.02em}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--rule)}
+  .stat{padding:18px 12px 18px 0;border-right:1px solid var(--rule)}
+  .stat:last-child{border-right:0}
+  .stat .k{font-size:12px;color:var(--muted);letter-spacing:.1em;display:block;margin-bottom:9px}
+  .stat .v{
+    font-family:ui-monospace,Consolas,monospace;font-size:clamp(18px,2.2vw,26px);
+    font-variant-numeric:tabular-nums;color:var(--paper);white-space:nowrap;
+  }
+  .stat .v.len14{font-size:clamp(14px,1.7vw,20px)}
+  .stat .v.len18{font-size:clamp(12px,1.4vw,16px)}
+  .stat .v.up{color:var(--gain)}
+  .stat .v.brass{color:var(--brass-hi)}
+
+  /* 刻度尺 */
+  .scale{margin-top:22px;flex:1;display:flex;flex-direction:column;min-height:170px}
+  .scale-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+  .scale-head strong{font-size:13px;font-weight:600;letter-spacing:.14em}
+  .scale-head span{font-size:11px;color:var(--muted)}
+  .bars{
+    position:relative;flex:1;min-height:130px;display:flex;align-items:flex-end;gap:3px;
+    border-bottom:1px solid var(--brass-dim);padding-bottom:0;
+  }
+  .baseline{
+    position:absolute;left:0;right:0;border-top:1px dashed var(--brass-dim);
+    pointer-events:none;z-index:2;
+  }
+  .baseline b{
+    position:absolute;left:0;top:-16px;font-weight:400;font-size:10px;
+    color:var(--brass);letter-spacing:.05em;background:var(--ink-2);padding-right:6px;
+  }
+  .bar{flex:1;min-width:2px;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+  .bar .g{background:var(--gain);min-height:0}
+  .bar .p{background:var(--brass);min-height:0}
+  .bar:first-child .g,.bar:first-child .p{opacity:.55}
+  .scale-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--brass-dim);margin-top:9px}
+
+  footer{border-top:1px solid var(--rule);margin-top:26px;padding-top:16px;color:var(--muted);font-size:12px;line-height:1.8}
+  footer code{color:var(--brass);font-family:ui-monospace,Consolas,monospace;font-size:12px}
+
+  @media (max-width:820px){
+    body{padding:26px 18px 36px}
+    .grid{grid-template-columns:1fr}
+    .panel{padding:22px 20px}
+    .readout{min-height:0}
+    .mode-btn{flex:1;min-width:0;padding:12px 8px;letter-spacing:.14em}
+    .mode-switch{width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){.strip{transition:none}}
+</style>
+</head>
+<body data-page-node-id="RDyT3HInHbZHKGPcp7R2rO">
+<div data-page-node-id="cXFI592rv9Mxh3bCAhNKw4" class="machine">做时间的朋友<header data-page-node-id="gTJXLyeLsDXt7d2RTQt7mF" class="masthead">
+    <div data-page-node-id="ilO4li1IXiJUtJkbArdoXg" class="brandline" style="white-space:pre-wrap"></div>
+    <h1 data-page-node-id="cBp4QFXC1aVydUokxJgixl">长远财商·复利与定投计算器</h1>
+    <p data-page-node-id="lu5hsaj0e3vHsPCA5BBGaX" class="lede">上面拨档位：复利是一次性放一笔钱让它自己长；定投是按天、周、月或年定期往里添钱。拨好数字，右边的数字轮就滚出结果。</p>
+  </header><nav data-page-node-id="FFwducKMjyDVl5luflWIUQ" class="mode-switch" aria-label="计算模式">
+    <button data-page-node-id="nGGXkj3qK1vRpQrwOifDNG" class="mode-btn active" type="button" data-mode="compound" aria-pressed="true">复利</button>
+    <button data-page-node-id="GfbeFYmjLtn4f31wOLSmxB" class="mode-btn" type="button" data-mode="dca" aria-pressed="false">定投</button>
+  </nav><main data-page-node-id="c80Iqsi2QgoKktFbQfGR3s" class="grid">
+    <section data-page-node-id="ZWSGsqLiswAEBdAyABjeN7" class="panel" aria-label="输入">
+      <div data-page-node-id="bHb0jo7JVDzxC64zFwsPzi" class="panel-head"><h2 data-page-node-id="qEiLxRjUNBqsuINtx8PvAQ">拨数</h2><span data-page-node-id="OOKNJqDaTH4DEwJHDPjH28" id="inputTag">三项输入 · 可算100年</span></div>
+
+      <!-- 复利模式 -->
+      <div data-page-node-id="xWhTmErQBu3aguyqnmqgz6" id="compoundFields">
+        <div data-page-node-id="0LFIfFPlDoARXBhRDfcW4P" class="field">
+          <label data-page-node-id="Iyg5j1ovDjS8BSJQc7ItUH" for="cPrincipal">本金</label>
+          <div data-page-node-id="TPiM6rIdOynJFJNhxAECU5" class="inputrow">
+            <input data-page-node-id="0AlbHJrkOFTmUKlgGTOwk3" id="cPrincipal" type="number" min="1" max="10000000" step="1" value="100000" inputmode="numeric">
+            <span data-page-node-id="yeDMLbBV2tB1Ru5zuEiw4H" class="unit">元</span>
+          </div>
+          <input data-page-node-id="wnKhTYbWBsCR0L2SNO3QEh" id="cPrincipalRange" type="range" min="1" max="10000000" step="1" value="100000" aria-label="本金滑块">
+          <div data-page-node-id="zGbdqPNF5SIzUcjObMwNhx" class="bounds"><span data-page-node-id="64P8JGqkFpjAN1zETpibB6">1元</span><span data-page-node-id="5I7AZALEQIdFVVw2WHDXZH">1千万</span></div>
+        </div>
+        <div data-page-node-id="f6M91thV1sNfhMtAqcmHMt" class="field">
+          <label data-page-node-id="OiCC7syXKQV4FnYSdFAccg" for="cRate">年收益率</label>
+          <div data-page-node-id="O3n3esHo4KagBI7iyFVyHT" class="inputrow">
+            <input data-page-node-id="7Jov9xLfK40SN7K66FLWcq" id="cRate" type="number" min="0" max="30" step="0.1" value="8" inputmode="decimal">
+            <span data-page-node-id="xykSErk3Abk4UVlFa6ZcFb" class="unit">% / 年</span>
+          </div>
+          <input data-page-node-id="O4Dp18LWHikQCFpvszCn7e" id="cRateRange" type="range" min="0" max="30" step="0.1" value="8" aria-label="年收益率滑块">
+          <div data-page-node-id="p8QObMBqV4EJwfvXNI3IEy" class="bounds"><span data-page-node-id="mXmmXpdPeRQ6oiL7zYoA2R">0%</span><span data-page-node-id="bfEoIlpcSXTc7UaQNZyqxu">30%</span></div>
+        </div>
+        <div data-page-node-id="lR7kVkGzydMb13bzAYS1WO" class="field">
+          <label data-page-node-id="5gUW7q3H0Akw8p8eHU94mD" for="cYears">年限</label>
+          <div data-page-node-id="8THUmH5mG1rwJE2Yruh6Vz" class="inputrow">
+            <input data-page-node-id="CD1EsyaflPbiqflw9oV7rg" id="cYears" type="number" min="1" max="100" step="1" value="50" inputmode="numeric">
+            <span data-page-node-id="Qm5fV6BzTCTkzHzDmUI075" class="unit">年</span>
+          </div>
+          <input data-page-node-id="Os27vhqkHMDLalhhcF4Lmy" id="cYearsRange" type="range" min="1" max="100" step="1" value="50" aria-label="年限滑块">
+          <div data-page-node-id="ZYEEWIAGPTnsmWY8iKx0fC" class="bounds"><span data-page-node-id="1W7mWR4QqHwYqcE7EQu4ed">1年</span><span data-page-node-id="3ZYR73Cn9zDild22FRZTOU">100年</span></div>
+        </div>
+      </div>
+
+      <!-- 定投模式 -->
+      <div data-page-node-id="Y0hbfG0Z0DEDWbCNyzqmHj" id="dcaFields" hidden="">
+        <span data-page-node-id="dCWPC57njbsBGwG28wjbv1" class="freq-label">投入频率</span>
+        <div data-page-node-id="CzIdsII8uroUvGGi19rrCt" class="freq-row" role="group" aria-label="投入频率">
+          <button data-page-node-id="CFbtB03JyMDGtUBPhXH81D" class="freq-btn" type="button" data-freq="day" aria-pressed="false">按天</button>
+          <button data-page-node-id="XvHtc7bB0WSTf8Ws7HsXt6" class="freq-btn" type="button" data-freq="week" aria-pressed="false">按周</button>
+          <button data-page-node-id="w8T7RPMSt2MXhTKC5fGDou" class="freq-btn active" type="button" data-freq="month" aria-pressed="true">按月</button>
+          <button data-page-node-id="7J35QOQlkaRl9V4obJaxot" class="freq-btn" type="button" data-freq="year" aria-pressed="false">按年</button>
+        </div>
+        <div data-page-node-id="dRnroYoQfMMRcgTV9CAuv1" class="field">
+          <label data-page-node-id="gm3vr9Gdal1LL3rKFqs2Z9" for="dPrincipal">本金</label>
+          <div data-page-node-id="C01WdTFfNftWWqlIdBla9m" class="inputrow">
+            <input data-page-node-id="SbQB0LLE78Dc7yA7lPHEWG" id="dPrincipal" type="number" min="1" max="10000000" step="1" value="2000" inputmode="numeric">
+            <span data-page-node-id="I5CmX5cPdI27jZ8ujoe0SC" class="unit" id="dPrincipalUnit">元 / 月</span>
+          </div>
+          <input data-page-node-id="9G7JGSsVlqu9ByXYBbpo6W" id="dPrincipalRange" type="range" min="1" max="10000000" step="1" value="2000" aria-label="每期投入滑块">
+          <div data-page-node-id="UAJnk6Msf5dyaXCTiVgeta" class="bounds"><span data-page-node-id="K3X3nSMtf43gJVO35wAFZV">1元</span><span data-page-node-id="db838L5mYOvatCCjDdVTuL">1千万</span></div>
+        </div>
+        <div data-page-node-id="savrM3Q8cPgQ50n4pDGsIb" class="field">
+          <label data-page-node-id="EzHJ0fTRVax8biHSCyAzOi" for="dRate">年收益率</label>
+          <div data-page-node-id="Ak3zBNGNQXDU7RbINhgUEi" class="inputrow">
+            <input data-page-node-id="nVx93DFvlXqmPXFLAKNoCv" id="dRate" type="number" min="0" max="30" step="0.1" value="8" inputmode="decimal">
+            <span data-page-node-id="8vr4hCPvHWMnr17U0HFmx7" class="unit">% / 年</span>
+          </div>
+          <input data-page-node-id="rCyXR3r2FPfadSgGnbzlDJ" id="dRateRange" type="range" min="0" max="30" step="0.1" value="8" aria-label="年收益率滑块">
+          <div data-page-node-id="3qHEgPx5piJ8uTeReSTkCj" class="bounds"><span data-page-node-id="b4SQtOL3CvM5QNlRHRfFfk">0%</span><span data-page-node-id="UtKPkDJkeilxvisFAkUkgG">30%</span></div>
+        </div>
+        <div data-page-node-id="Xcxyp9lbVsYreLjXXdpmcB" class="field">
+          <label data-page-node-id="vFLgNyguDB4EFLieAI07aD" for="dYears">时间</label>
+          <div data-page-node-id="kYURZO5VwY8nyImfi2ZbrX" class="inputrow">
+            <input data-page-node-id="vqFhvDpRJJdvzIZdwEYXCn" id="dYears" type="number" min="1" max="100" step="1" value="20" inputmode="numeric">
+            <span data-page-node-id="eCM3YUk3lV6vDR5VXoaYX8" class="unit">年</span>
+          </div>
+          <input data-page-node-id="HjMeBzOXNCxhUFuhPpuIRP" id="dYearsRange" type="range" min="1" max="100" step="1" value="20" aria-label="时间滑块">
+          <div data-page-node-id="ZXmXmYM6RPT7883cNFFyRz" class="bounds"><span data-page-node-id="ES7u9wNiXcflNOzCiSISIf">1年</span><span data-page-node-id="CzF69Jl23P7n3D7jm8FYUI">100年</span></div>
+        </div>
+      </div>
+
+      <div data-page-node-id="6nSDHOJjsGFAVNk87zWSNB" class="actions">
+        <button data-page-node-id="B8k78BYPhBZoAjAlxy7C8l" id="reset" class="reset-btn" type="button">复位</button>
+        <p data-page-node-id="MZlMYnNxfQdfG3WiHzb5gM" class="hint" id="hintText">本金一次投入，按年复利滚存。改动即时出结果。</p>
+      </div>
+    </section>
+
+    <section data-page-node-id="68x3qCo5P8N7WqNCRtvAm2" class="panel readout" aria-label="结果">
+      <div data-page-node-id="QLUPbIFlIpFSapKPq4J5wH" class="panel-head"><h2 data-page-node-id="j1S6r4ONtsOYL0G6SRmaQG">读数</h2><span data-page-node-id="5vF23nB5mxCr2qn2zUA71d" id="resultTag">一次性投入 · 按年复利</span></div>
+
+      <span data-page-node-id="fea0MyIkaWtVf2KJVfPv4L" class="readout-label">到期金额</span>
+      <div data-page-node-id="Dp7J9O5wErkC9CYSBtRMOH" class="odometer-wrap" aria-live="polite" aria-atomic="true">
+        <span data-page-node-id="w4dVTlkH6tiQ7HtFETyXOw" class="yen">¥</span>
+        <span data-page-node-id="H48R8fAG16OTvzWAjuiOoQ" class="odometer" id="odometer"></span>
+        <span data-page-node-id="DNFUn0nrCpNU2uhUrm0srn" class="decimals" id="decimals">.00</span>
+      </div>
+
+      <div data-page-node-id="rpTQSGXOuOU5ABoPTAMNZF" class="stats">
+        <div data-page-node-id="6TSWpQuL0i3ThzWPPnH4xm" class="stat"><span data-page-node-id="GgxMnboOK43mI9Vz1oMQhA" class="k">累计收益</span><span data-page-node-id="8FSo23nOz4Y6Nn25DfI7TG" class="v up" id="gain">—</span></div>
+        <div data-page-node-id="LQI01fhuVOLtKjF3qKchlt" class="stat"><span data-page-node-id="LS91I4Ce7mGBouVR1673FM" class="k">收益倍数</span><span data-page-node-id="wy95NNjy4zN5TuKfxEFoI5" class="v brass" id="multiple">—</span></div>
+        <div data-page-node-id="fBBOMnWv8os0dvKxlZbaKO" class="stat"><span data-page-node-id="OvssRzOjWsZJGzV0d80jkS" class="k">累计投入</span><span data-page-node-id="AqIeSFhGvGwbpc4Q55hJu6" class="v" id="invested">—</span></div>
+      </div>
+
+      <div data-page-node-id="W0xOHunq6zErxlOe8KuY8D" class="scale">
+        <div data-page-node-id="LGB5OfiCyqsu9jyFQqXSG1" class="scale-head"><strong data-page-node-id="IcF7VSsYeGvB3YiyhBC9HJ">逐年刻度</strong><span data-page-node-id="HLUPumkeavQ4VSqF4zxumF" id="scaleNote">下段黄铜为本金，上段红色为收益</span></div>
+        <div data-page-node-id="DZPOvjfzP43k9ljkDhDTzZ" class="bars" id="bars">
+          <div data-page-node-id="ovb2W4EcFN4NQVnJbLn0FJ" class="baseline" id="baseline"><b data-page-node-id="e0l2oEVY1bJ9vjkrxo4wgH">投入线</b></div>
+        </div>
+        <div data-page-node-id="oBFlzbghHoUEIdc3oWDL6t" class="scale-axis"><span data-page-node-id="m15YmU5KQcuK7dBavhGx6g">第1年</span><span data-page-node-id="izyEkSo7G1iC712aR2A63S" id="axisEnd">第100年</span></div>
+      </div>
+    </section>
+  </main><footer data-page-node-id="bB5KXxCX01YANRVGfF9rr6" id="formula">
+    复利：<code data-page-node-id="Aarh6kf9GCq3j5A2uNNXta">到期金额 = 本金 × (1 + 年收益率)<sup data-page-node-id="cmTcUthtyiS1Jj6sKamEvt">年限</sup></code>。按年计息、收益再投入，未扣除税费与通胀。结果与真实投资表现无关。
+  </footer></div>
+
+<script data-page-node-id="yLpApzwvgECRj2lrObMxr4" data-pnid-children="QfJmZkafSjwr7uWlASaOEm">
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var mode='compound';
+  var freq='month';
+  var PERIODS={day:365,week:52,month:12,year:1};
+  var FREQ_LABEL={day:'天',week:'周',month:'月',year:'年'};
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 复利字段
+  var cP=$('cPrincipal'),cR=$('cRate'),cY=$('cYears'),
+      cPR=$('cPrincipalRange'),cRR=$('cRateRange'),cYR=$('cYearsRange');
+  // 定投字段
+  var dP=$('dPrincipal'),dR=$('dRate'),dY=$('dYears'),
+      dPR=$('dPrincipalRange'),dRR=$('dRateRange'),dYR=$('dYearsRange');
+
+  var odo=$('odometer'),dec=$('decimals'),gain=$('gain'),
+      multiple=$('multiple'),investedEl=$('invested'),
+      bars=$('bars'),baseline=$('baseline'),axisEnd=$('axisEnd');
+
+  function clamp(v,lo,hi){return Math.min(hi,Math.max(lo,v));}
+  function fmtInt(n){return Math.round(n).toLocaleString('en-US');}
+  function fmt(n){return n.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});}
+
+  function fillTrack(range){
+    var pct=(range.value-range.min)/(range.max-range.min)*100;
+    range.style.setProperty('--fill',pct+'%');
+  }
+  function syncGroup(inputs,ranges){
+    inputs.forEach(function(inp,idx){
+      var r=ranges[idx];
+      r.value=clamp(parseFloat(inp.value)||+r.min,+r.min,+r.max);
+      fillTrack(r);
+    });
+  }
+  function normalize(el){
+    var lo=+el.min,hi=+el.max,step=parseFloat(el.step)||1;
+    var v=clamp(parseFloat(el.value)||lo,lo,hi);
+    el.value=step<1?(Math.round(v*10)/10):Math.round(v);
+  }
+
+  var slots=[];
+  function buildSlots(n){
+    odo.innerHTML='';slots=[];
+    for(var i=0;i<n;i++){
+      var s=document.createElement('span');s.className='digit';
+      var strip=document.createElement('span');strip.className='strip';
+      for(var d=0;d<10;d++){
+        var it=document.createElement('i');it.textContent=String(d);strip.appendChild(it);
+      }
+      s.appendChild(strip);odo.appendChild(s);slots.push(strip);
+    }
+  }
+  function renderOdometer(text){
+    var chars=text.split('');
+    var digits=chars.filter(function(c){return /\d/.test(c);}).length;
+    odo.classList.toggle('compact',digits>10&&digits<=12);
+    odo.classList.toggle('tight',digits>12);
+    if(slots.length!==chars.length) buildSlots(chars.length);
+    var k=0;
+    chars.forEach(function(c,idx){
+      var child=odo.children[idx];
+      if(!/\d/.test(c)){
+        if(!child||child.className!=='comma'){
+          var comma=document.createElement('span');comma.className='comma';comma.textContent=c;
+          odo.insertBefore(comma,child||null);slots.splice(k,0,null);
+        }else{child.textContent=c;}
+        k++;
+      }else{
+        var strip=slots[k];
+        if(!strip||!strip.parentNode){
+          var s=document.createElement('span');s.className='digit';
+          strip=document.createElement('span');strip.className='strip';
+          for(var d=0;d<10;d++){var it=document.createElement('i');it.textContent=String(d);strip.appendChild(it);}
+          s.appendChild(strip);odo.insertBefore(s,odo.children[idx]||null);
+          slots[k]=strip;strip.style.transform='translateY(-'+Number(c)+'em)';
+        }else{
+          strip.style.transitionDelay=(reduce?'0':((chars.length-idx)*26))+'ms';
+          strip.style.transform='translateY(-'+Number(c)+'em)';
+        }
+        k++;
+      }
+    });
+    while(odo.children.length>chars.length){odo.removeChild(odo.lastChild);slots.pop();}
+  }
+
+  // 第 y 年末的账户金额与累计投入
+  function stateAt(y){
+    if(mode==='compound'){
+      var p=clamp(parseFloat(cP.value)||0,+cP.min,+cP.max);
+      var r=clamp(parseFloat(cR.value)||0,0,30)/100;
+      return {amt:p*Math.pow(1+r,y),invested:p};
+    }
+    var pm=clamp(parseFloat(dP.value)||0,+dP.min,+dP.max);
+    var r2=clamp(parseFloat(dR.value)||0,0,30)/100;
+    var n=PERIODS[freq];
+    var i=r2/n;
+    var count=n*y;
+    var amt=i>0?pm*(Math.pow(1+i,count)-1)/i:pm*count;
+    return {amt:amt,invested:pm*count};
+  }
+
+  function renderBars(years,finalAmt,finalInvested){
+    baseline.style.bottom=(finalInvested/finalAmt*100)+'%';
+    bars.querySelectorAll('.bar').forEach(function(b){b.remove();});
+    for(var y=1;y<=years;y++){
+      var st=stateAt(y);
+      var b=document.createElement('div');b.className='bar';
+      var g=document.createElement('div');g.className='g';
+      var pp=document.createElement('div');pp.className='p';
+      g.style.height=Math.max(0,(st.amt-st.invested)/finalAmt*100)+'%';
+      pp.style.height=Math.max(0,st.invested/finalAmt*100)+'%';
+      b.appendChild(g);b.appendChild(pp);
+      bars.insertBefore(b,baseline);
+    }
+    axisEnd.textContent='第'+years+'年';
+  }
+
+  function calculate(){
+    var inputs=[cP,cR,cY],ranges=[cPR,cRR,cYR];
+    if(mode==='dca'){inputs=[dP,dR,dY];ranges=[dPR,dRR,dYR];}
+    syncGroup(inputs,ranges);
+
+    var years=Math.round(clamp(parseFloat(inputs[2].value)||1,1,100));
+    var st=stateAt(years);
+    var finalAmt=st.amt, totalInvested=st.invested;
+    if(finalAmt<=0) finalAmt=0;
+    var whole=Math.floor(finalAmt);
+    var cents=Math.round((finalAmt-whole)*100);
+    if(cents===100){whole+=1;cents=0;}
+    renderOdometer(fmtInt(whole));
+    dec.textContent='.'+String(cents).padStart(2,'0');
+    var profit=finalAmt-totalInvested;
+    gain.textContent='+'+(profit>=10000?fmtInt(profit):fmt(profit));
+    multiple.textContent=(totalInvested>0?(finalAmt/totalInvested).toFixed(2):'0.00')+' 倍';
+    investedEl.textContent=fmtInt(totalInvested);
+    [gain,multiple,investedEl].forEach(function(el){
+      var n=el.textContent.length;
+      el.classList.toggle('len14',n>13&&n<=17);
+      el.classList.toggle('len18',n>17);
+    });
+    renderBars(years,finalAmt,totalInvested);
+  }
+
+  function setMode(next){
+    mode=next;
+    var isDca=mode==='dca';
+    $('compoundFields').hidden=isDca;
+    $('dcaFields').hidden=!isDca;
+    document.querySelectorAll('.mode-btn').forEach(function(b){
+      var on=b.getAttribute('data-mode')===mode;
+      b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    $('inputTag').textContent=isDca?'四项设置 · 可算100年':'三项输入 · 可算100年';
+    $('resultTag').textContent=isDca?('定投 · 每'+FREQ_LABEL[freq]+'投入'):'一次性投入 · 按年复利';
+    $('hintText').textContent=isDca?('定投按每期期末投入，收益再投入。按'+FREQ_LABEL[freq]+'投入，时间以年计。'):'本金一次投入，按年复利滚存。改动即时出结果。';
+    $('scaleNote').textContent=isDca?'下段黄铜为累计投入，上段红色为收益':'下段黄铜为本金，上段红色为收益';
+    $('formula').innerHTML=isDca
+      ? '定投：<code>到期金额 = 每期本金 × [((1 + 年收益率÷每年期数)<sup>总期数</sup> − 1) ÷ (年收益率÷每年期数)]</code>。每期期末投入、收益再投入；收益率为0时按累计投入计算。未扣除税费与通胀。'
+      : '复利：<code>到期金额 = 本金 × (1 + 年收益率)<sup>年限</sup></code>。按年计息、收益再投入；未扣除税费与通胀。';
+    calculate();
+  }
+
+  function setFreq(next){
+    freq=next;
+    document.querySelectorAll('.freq-btn').forEach(function(b){
+      var on=b.getAttribute('data-freq')===freq;
+      b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    $('dPrincipalUnit').textContent='元 / '+FREQ_LABEL[freq];
+    $('resultTag').textContent='定投 · 每'+FREQ_LABEL[freq]+'投入';
+    $('hintText').textContent='定投按每期期末投入，收益再投入。按'+FREQ_LABEL[freq]+'投入，时间以年计。';
+    calculate();
+  }
+
+  // 事件
+  document.querySelectorAll('.mode-btn').forEach(function(b){
+    b.addEventListener('click',function(){setMode(b.getAttribute('data-mode'));});
+  });
+  document.querySelectorAll('.freq-btn').forEach(function(b){
+    b.addEventListener('click',function(){setFreq(b.getAttribute('data-freq'));});
+  });
+  [cP,cR,cY,dP,dR,dY].forEach(function(el){
+    el.addEventListener('input',calculate);
+    el.addEventListener('change',function(){normalize(el);calculate();});
+  });
+  [cPR,cRR,cYR,dPR,dRR,dYR].forEach(function(el){
+    el.addEventListener('input',function(){
+      var map={cPrincipalRange:cP,cRateRange:cR,cYearsRange:cY,
+               dPrincipalRange:dP,dRateRange:dR,dYearsRange:dY};
+      map[el.id].value=el.value;calculate();
+    });
+  });
+  $('reset').addEventListener('click',function(){
+    cP.value=100000;cR.value=8;cY.value=50;
+    dP.value=2000;dR.value=8;dY.value=20;
+    setFreq('month');calculate();
+  });
+
+  syncGroup([cP,cR,cY],[cPR,cRR,cYR]);
+  syncGroup([dP,dR,dY],[dPR,dRR,dYR]);
+  calculate();
+})();
+</script>
+
+
+</body></html>

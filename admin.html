@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>访问统计后台 · 长远财商</title>
+<style>
+  :root{
+    --bg:#0E141B;--panel:#141C26;--panel2:#192330;--line:#2A3646;
+    --brass:#C9A96A;--brass-hi:#E4C98C;--paper:#EDE7DA;--muted:#8C97A6;
+    --gain:#D6503A;--green:#4FAE7C;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#1B2838,var(--bg));
+    color:var(--paper);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+    min-height:100vh;padding:32px 20px;}
+  .wrap{max-width:1100px;margin:0 auto}
+  .masthead{text-align:center;margin-bottom:26px}
+  .brandline{font-size:12px;letter-spacing:.34em;color:var(--brass);margin-bottom:12px}
+  h1{font-size:clamp(26px,4vw,40px);margin:0 0 8px;font-weight:600;letter-spacing:.04em}
+  .sub{color:var(--muted);font-size:14px;margin:0}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    border-radius:14px;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .hidden{display:none!important}
+  /* 登录 */
+  .login{max-width:420px;margin:0 auto}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px;letter-spacing:.06em}
+  .row{display:flex;gap:10px}
+  input{flex:1;min-width:0;background:#0C1219;border:1px solid var(--line);border-radius:8px;
+    padding:13px 14px;color:var(--paper);font-size:15px;outline:none}
+  input:focus{border-color:var(--brass)}
+  button{border:1px solid var(--brass);background:var(--brass);color:#141414;border-radius:8px;
+    padding:12px 18px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+  button.ghost{background:transparent;color:var(--brass)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .msg{font-size:13px;margin-top:6px;color:var(--gain);min-height:18px}
+  .tip{font-size:12px;color:var(--muted);line-height:1.7;margin-top:14px}
+  /* 仪表盘 */
+  .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px;flex-wrap:wrap}
+  .bar .who{font-size:13px;color:var(--muted)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+  .stat{background:#0F1620;border:1px solid var(--line);border-radius:10px;padding:18px}
+  .stat .k{font-size:12px;color:var(--muted);letter-spacing:.08em}
+  .stat .v{font-size:clamp(24px,3.6vw,38px);color:var(--brass-hi);margin-top:8px;
+    font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+  .stat .v small{font-size:13px;color:var(--muted);font-family:inherit}
+  .grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;margin-bottom:18px}
+  .box{background:#0F1620;border:1px solid var(--line);border-radius:10px;padding:18px}
+  .box h3{font-size:14px;margin:0 0 16px;color:var(--paper);font-weight:600}
+  .chart{display:flex;align-items:flex-end;gap:8px;height:160px;padding-top:10px}
+  .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+  .col .n{font-size:11px;color:var(--muted)}
+  .col .b{width:100%;max-width:46px;background:linear-gradient(180deg,var(--brass),#8A6E3C);
+    border-radius:4px 4px 0 0;min-height:2px;transition:height .4s}
+  .col.today .b{background:linear-gradient(180deg,var(--gain),#8C2E20)}
+  .col .d{font-size:10px;color:var(--muted)}
+  .dist{margin-bottom:13px}
+  .dist .top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px}
+  .dist .track{height:7px;background:#0A1017;border-radius:4px;overflow:hidden}
+  .dist .fill{height:100%;background:var(--brass);border-radius:4px}
+  .dist .fill.alt{background:var(--green)}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  th{color:var(--muted);font-weight:400}
+  .tablewrap{max-height:320px;overflow:auto}
+  .empty{color:var(--muted);font-size:13px;padding:18px 0;text-align:center}
+  .loading{text-align:center;color:var(--muted);padding:40px 0}
+  @media(max-width:760px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .grid2{grid-template-columns:1fr}
+    .row{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <div class="brandline">CHANGYUAN CAISHANG</div>
+    <h1>访问统计后台</h1>
+    <p class="sub">长远财商 · 复利与定投计算器</p>
+  </div>
+
+  <!-- 登录 -->
+  <div class="card login" id="loginCard">
+    <div class="field">
+      <label>管理员邮箱</label>
+      <input id="email" type="email" placeholder="输入邮箱接收验证码" autocomplete="email">
+    </div>
+    <div class="field">
+      <label>验证码</label>
+      <div class="row">
+        <input id="code" type="text" placeholder="6 位验证码" inputmode="numeric">
+        <button id="sendBtn" type="button">获取验证码</button>
+      </div>
+      <div class="msg" id="loginMsg"></div>
+    </div>
+    <button id="loginBtn" type="button" style="width:100%">登录后台</button>
+    <p class="tip">只有登录的管理员才能查看访问数据。验证码已发送到邮箱，首次登录会自动创建账号。</p>
+  </div>
+
+  <!-- 仪表盘 -->
+  <div id="dash" class="hidden">
+    <div class="bar">
+      <div class="who" id="who">管理员</div>
+      <div class="row">
+        <button id="refreshBtn" class="ghost" type="button">刷新数据</button>
+        <button id="logoutBtn" class="ghost" type="button">退出登录</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="k">总访问次数</div><div class="v" id="sTotal">—</div></div>
+      <div class="stat"><div class="k">独立访客</div><div class="v" id="sUv">—</div></div>
+      <div class="stat"><div class="k">今日访问</div><div class="v" id="sToday">—</div></div>
+      <div class="stat"><div class="k">今日访客</div><div class="v" id="sTodayUv">—</div></div>
+    </div>
+    <div class="grid2">
+      <div class="box">
+        <h3>近 7 天访问趋势</h3>
+        <div class="chart" id="chart"></div>
+      </div>
+      <div class="box">
+        <h3>来源分布</h3>
+        <div id="sources"></div>
+        <h3 style="margin-top:22px">设备分布</h3>
+        <div id="devices"></div>
+      </div>
+    </div>
+    <div class="box">
+      <h3>最近访问记录</h3>
+      <div class="tablewrap" id="tableWrap"><div class="empty" id="empty">暂无访问记录</div></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<script>
+window.CLOUD_CONFIG = {
+  endpoint: "https://changyuan-admin.app.workbuddy.host",
+  oauthRelayBaseUrl: "https://www.workbuddy.cn/v2/as/genie-baas/oauth",
+  publishableKey: "wbpk_MVyLccZcPv4iQ5kZgscTgP_TUBCY4IQolnWVUogqoX4FRjFeIv5TPbE"
+};
+</script>
+<script>
+(function(){
+  var cfg=window.CLOUD_CONFIG;
+  if(!cfg||!window.WorkBuddyCloud){
+    document.getElementById('loginMsg').textContent='组件加载失败，请检查网络后刷新页面。';
+    return;
+  }
+  var cloud=WorkBuddyCloud.createWorkBuddyCloud({
+    endpoint:cfg.endpoint,
+    oauthRelayBaseUrl:cfg.oauthRelayBaseUrl,
+    publishableKey:cfg.publishableKey
+  });
+
+  var pending=null;
+  var $=function(id){return document.getElementById(id);};
+  function msg(t,color){var m=$('loginMsg');m.textContent=t||'';m.style.color=color||'var(--gain)';}
+
+  $('sendBtn').addEventListener('click',async function(){
+    var email=$('email').value.trim();
+    if(!/^\S+@\S+\.\S+$/.test(email)){msg('请输入正确的邮箱地址');return;}
+    var btn=$('sendBtn');btn.disabled=true;btn.textContent='发送中…';msg('');
+    try{
+      var sent=await cloud.auth.sendOtp({email:email});
+      if(sent.error){msg(sent.error.message||'发送失败');}
+      else{
+        pending={email:email,verificationId:sent.data.verificationId,isExistingUser:sent.data.isExistingUser};
+        btn.textContent='重新发送';msg('验证码已发送，请查收邮件','var(--green)');
+      }
+    }catch(e){msg('发送失败，请重试');}
+    btn.disabled=false;
+  });
+
+  $('loginBtn').addEventListener('click',async function(){
+    var code=$('code').value.trim();
+    if(!pending){msg('请先获取验证码');return;}
+    if(!code){msg('请输入验证码');return;}
+    var btn=$('loginBtn');btn.disabled=true;btn.textContent='登录中…';msg('');
+    try{
+      var done=await cloud.auth.verifyOtp({
+        email:pending.email,verificationId:pending.verificationId,
+        isExistingUser:pending.isExistingUser,token:code
+      });
+      if(done.error){msg(done.error.message||'验证码错误');}
+      else{enterApp();}
+    }catch(e){msg('登录失败，请重试');}
+    btn.disabled=false;btn.textContent='登录后台';
+  });
+
+  $('logoutBtn').addEventListener('click',async function(){
+    try{await cloud.auth.signOut();}catch(e){}
+    $('dash').classList.add('hidden');
+    $('loginCard').classList.remove('hidden');
+    pending=null;
+  });
+  $('refreshBtn').addEventListener('click',loadData);
+
+  function enterApp(){
+    $('loginCard').classList.add('hidden');
+    $('dash').classList.remove('hidden');
+    loadData();
+  }
+
+  function localDay(iso){
+    var d=new Date(iso);
+    var y=d.getFullYear(),m=('0'+(d.getMonth()+1)).slice(-2),dd=('0'+d.getDate()).slice(-2);
+    return y+'-'+m+'-'+dd;
+  }
+  function isToday(iso){return localDay(iso)===localDay(new Date().toISOString());}
+  function deviceOf(ua){
+    ua=ua||'';
+    if(/Mobile|Android|iPhone|iPad|iPod|HarmonyOS/i.test(ua))return '手机 / 平板';
+    if(/WeChat|MicroMessenger/i.test(ua))return '微信内';
+    return '电脑';
+  }
+  function sourceOf(ref){
+    if(!ref)return '直接访问';
+    try{
+      var h=new URL(ref).hostname.replace(/^www\./,'');
+      if(/weixin|wechat|qq\.com/i.test(h))return '微信 / QQ';
+      if(/douyin|kuaishou|toutiao/i.test(h))return '抖音 / 快手 / 头条';
+      if(/baidu|google|so\.com|sogou|bing/i.test(h))return '搜索引擎';
+      return h;
+    }catch(e){return '其他来源';}
+  }
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  async function loadData(){
+    $('refreshBtn').disabled=true;
+    try{
+      var res=await cloud.database.from('site_visits')
+        .select('id,visitor_id,page_path,referrer,user_agent,city,ip,created_at')
+        .order('created_at',{ascending:false}).limit(5000);
+      if(res.error){alert('读取失败：'+(res.error.message||res.error));return;}
+      render(res.data||[]);
+    }catch(e){alert('读取失败，请检查网络后重试');}
+    $('refreshBtn').disabled=false;
+  }
+
+  function render(rows){
+    var vids={},todayVids={},todayCount=0;
+    var days={},sources={},devices={};
+    rows.forEach(function(r){
+      vids[r.visitor_id]=1;
+      if(isToday(r.created_at)){todayCount++;todayVids[r.visitor_id]=1;}
+      var d=localDay(r.created_at);days[d]=(days[d]||0)+1;
+      var s=sourceOf(r.referrer);sources[s]=(sources[s]||0)+1;
+      var v=deviceOf(r.user_agent);devices[v]=(devices[v]||0)+1;
+    });
+    $('sTotal').textContent=rows.length.toLocaleString('zh-CN');
+    $('sUv').textContent=Object.keys(vids).length.toLocaleString('zh-CN');
+    $('sToday').textContent=todayCount.toLocaleString('zh-CN');
+    $('sTodayUv').textContent=Object.keys(todayVids).length.toLocaleString('zh-CN');
+
+    // 近7天柱状图
+    var chart=$('chart');chart.innerHTML='';
+    var labels=[],vals=[];
+    for(var i=6;i>=0;i--){
+      var dt=new Date();dt.setDate(dt.getDate()-i);
+      var key=localDay(dt.toISOString());
+      labels.push(key.slice(5).replace('-','/'));
+      vals.push(days[key]||0);
+    }
+    var max=Math.max.apply(null,vals.concat([1]));
+    labels.forEach(function(l,i){
+      var col=document.createElement('div');
+      col.className='col'+(i===6?' today':'');
+      col.innerHTML='<div class="n">'+vals[i]+'</div>'+
+        '<div class="b" style="height:'+Math.max(2,Math.round(vals[i]/max*120))+'px"></div>'+
+        '<div class="d">'+l+'</div>';
+      chart.appendChild(col);
+    });
+
+    // 来源分布
+    function drawDist(el,obj,total,alt){
+      el.innerHTML='';
+      var keys=Object.keys(obj).sort(function(a,b){return obj[b]-obj[a];}).slice(0,6);
+      if(!keys.length){el.innerHTML='<div class="empty">暂无数据</div>';return;}
+      keys.forEach(function(k){
+        var pct=Math.round(obj[k]/total*100);
+        var d=document.createElement('div');d.className='dist';
+        d.innerHTML='<div class="top"><span>'+esc(k)+'</span><span>'+obj[k]+' ('+pct+'%)</span></div>'+
+          '<div class="track"><div class="fill'+(alt?' alt':'')+'" style="width:'+Math.max(2,pct)+'%"></div></div>';
+        el.appendChild(d);
+      });
+    }
+    drawDist($('sources'),sources,rows.length||1,false);
+    drawDist($('devices'),devices,rows.length||1,true);
+
+    // 最近访问表格
+    var wrap=$('tableWrap');
+    if(!rows.length){wrap.innerHTML='<div class="empty">暂无访问记录，等有人打开过计算器后这里就会有数据</div>';return;}
+    var html='<table><thead><tr><th>时间</th><th>城市</th><th>IP</th><th>来源</th><th>设备</th><th>页面</th></tr></thead><tbody>';
+    rows.slice(0,100).forEach(function(r){
+      var t=new Date(r.created_at);
+      var ts=('0'+(t.getMonth()+1)).slice(-2)+'/'+('0'+t.getDate()).slice(-2)+' '+
+        ('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2);
+      html+='<tr><td>'+ts+'</td><td>'+esc(r.city||'—')+'</td><td>'+esc(r.ip||'—')+'</td><td>'+
+        esc(sourceOf(r.referrer))+'</td><td>'+
+        esc(deviceOf(r.user_agent))+'</td><td>'+esc(r.page_path||'/')+'</td></tr>';
+    });
+    html+='</tbody></table>';
+    wrap.innerHTML=html;
+  }
+
+  // 启动时恢复会话
+  (async function(){
+    try{
+      var r=await cloud.auth.getSession();
+      if(r&&r.data){enterApp();}
+    }catch(e){}
+  })();
+})();
+</script>
+</body>
+</html>

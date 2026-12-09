@@ -537,6 +537,63 @@
 </script>
 
 
+
+<!-- 访问统计埋点：匿名记录一次访问，失败不影响页面使用 -->
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<script>
+window.CLOUD_CONFIG = {
+  endpoint: "https://changyuan-admin.app.workbuddy.host",
+  oauthRelayBaseUrl: "https://www.workbuddy.cn/v2/as/genie-baas/oauth",
+  publishableKey: "wbpk_MVyLccZcPv4iQ5kZgscTgP_TUBCY4IQolnWVUogqoX4FRjFeIv5TPbE"
+};
+</script>
+<script>
+(function(){
+  try{
+    var cfg=window.CLOUD_CONFIG;
+    if(!cfg||!window.WorkBuddyCloud) return;
+    var cloud=WorkBuddyCloud.createWorkBuddyCloud({endpoint:cfg.endpoint,publishableKey:cfg.publishableKey});
+    var key='cy_visitor_id';
+    var vid=null;
+    try{vid=localStorage.getItem(key);}catch(e){}
+    if(!vid){
+      vid='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+      try{localStorage.setItem(key,vid);}catch(e){}
+    }
+    var ua=(navigator.userAgent||'').slice(0,400);
+    var ref=document.referrer||null;
+    var path=location.pathname+(location.search||'');
+    var written=false;
+    function write(ip,city){
+      if(written)return;written=true;
+      cloud.database.from('site_visits').insert({visitor_id:vid,page_path:path,referrer:ref,user_agent:ua,ip:ip||null,city:city||null})
+        .then(function(r){document.documentElement.setAttribute('data-track','ok');})
+        .catch(function(e){document.documentElement.setAttribute('data-track','fail');});
+    }
+    // 查询访客所在城市与公网IP（浏览器自身拿不到，需问查询服务）；失败或超时也要记账
+    var timer=setTimeout(function(){write(null,null);},3000);
+    function fallback(){
+      if(!window.fetch){clearTimeout(timer);write(null,null);return;}
+      fetch('https://ipwho.is/',{cache:'no-store'})
+        .then(function(r){return r.json();})
+        .then(function(j){clearTimeout(timer);if(j&&j.success)write(j.ip,j.city||j.region||null);else write(null,null);})
+        .catch(function(){clearTimeout(timer);write(null,null);});
+    }
+    if(window.fetch){
+      fetch('https://myip.ipip.net/json',{cache:'no-store'})
+        .then(function(r){return r.json();})
+        .then(function(j){
+          if(j&&j.ret==='ok'&&j.data){
+            var loc=(j.data.location||[]).filter(Boolean).slice(0,3).join('·');
+            clearTimeout(timer);write(j.data.ip,loc||null);
+          }else fallback();
+        })
+        .catch(fallback);
+    }else{clearTimeout(timer);write(null,null);}
+  }catch(e){}
+})();
+</script>
+
 <script>
 (function(){
   var m=document.querySelector('.machine');

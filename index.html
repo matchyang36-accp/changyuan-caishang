@@ -319,49 +319,69 @@
   }
   @media (prefers-reduced-motion:reduce){.tech-stage::after{animation:none}}
 
-  /* ===== 长远持仓：本地记录表 ===== */
-  .hold-head{flex:0 0 auto;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:10px}
+  /* ===== 长远持仓：默认持仓明细 + 可编辑 ===== */
+  .hold-head{flex:0 0 auto;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:8px}
   .hold-head h1{
     font-family:"Songti SC","SimSun",serif;font-size:clamp(24px,3vw,34px);
     font-weight:700;letter-spacing:.08em;margin:0 0 4px;
   }
   .hold-head .lede{color:var(--muted);font-size:12px;margin:0;line-height:1.5}
-  .hold-summary{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
-  .hcard{border:1px solid var(--rule);background:var(--ink-2);padding:10px 14px;display:flex;flex-direction:column;gap:4px}
-  .hcard .k{font-size:11px;color:var(--muted);letter-spacing:.12em}
-  .hcard .v{font-family:ui-monospace,Consolas,monospace;font-size:clamp(16px,2vw,24px);color:var(--brass-hi);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .hold-top{flex:0 0 auto;display:grid;grid-template-columns:1fr auto;gap:14px;margin-bottom:9px;align-items:stretch}
+  .hold-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .hcard{border:1px solid var(--rule);background:var(--ink-2);padding:8px 12px;display:flex;flex-direction:column;gap:3px;justify-content:center;min-width:0}
+  .hcard .k{font-size:11px;color:var(--muted);letter-spacing:.1em;white-space:nowrap}
+  .hcard .v{font-family:ui-monospace,Consolas,monospace;font-size:clamp(15px,1.7vw,22px);color:var(--brass-hi);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .hcard .v.up{color:#E0523B}
   .hcard .v.down{color:#3FA37A}
+  .hold-donut{display:flex;align-items:center;gap:12px;border:1px solid var(--rule);background:var(--ink-2);padding:7px 12px}
+  .donut-ring{width:58px;height:58px;flex:0 0 auto;border-radius:50%;position:relative;background:conic-gradient(var(--brass-dim) 0 100%)}
+  .donut-ring::after{content:"";position:absolute;inset:15px;border-radius:50%;background:var(--ink-2)}
+  .donut-legend{display:grid;grid-template-columns:auto auto;gap:2px 12px;font-size:11px;color:var(--paper);white-space:nowrap}
+  .donut-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
+  .donut-legend b{font-family:ui-monospace,Consolas,monospace;color:var(--brass-hi);text-align:right;font-variant-numeric:tabular-nums}
   .hold-table-wrap{flex:1;min-height:0;overflow:auto;border:1px solid var(--rule);background:var(--ink-2)}
-  .hold-table{width:100%;border-collapse:collapse;font-size:13px}
+  .hold-table{width:100%;height:100%;border-collapse:collapse;font-size:13px}
+  .hold-table tbody tr{height:clamp(30px,calc((100vh - 300px)/11),48px)}
   .hold-table th{
-    position:sticky;top:0;background:var(--ink-3);color:var(--brass);font-weight:600;
-    letter-spacing:.08em;text-align:right;padding:8px 10px;border-bottom:1px solid var(--rule);white-space:nowrap;
+    position:sticky;top:0;z-index:2;background:var(--ink-3);color:var(--brass);font-weight:600;
+    letter-spacing:.08em;text-align:right;padding:7px 10px;border-bottom:1px solid var(--rule);white-space:nowrap;
   }
   .hold-table th:first-child,.hold-table td:first-child{text-align:left}
-  .hold-table td{padding:6px 10px;border-bottom:.5px solid var(--rule);text-align:right;white-space:nowrap;color:var(--paper)}
+  .hold-table td{padding:5px 10px;border-bottom:.5px solid var(--rule);text-align:right;white-space:nowrap;color:var(--paper);font-variant-numeric:tabular-nums}
   .hold-table input{
-    width:100%;min-width:58px;background:var(--ink);color:var(--brass-hi);
-    border:1px solid var(--rule);font:inherit;font-size:13px;padding:4px 6px;
+    width:100%;min-width:52px;background:var(--ink);color:var(--brass-hi);
+    border:1px solid transparent;font:inherit;font-size:12.5px;padding:3px 5px;
     text-align:right;font-variant-numeric:tabular-nums;
   }
-  .hold-table input.hname{text-align:left;min-width:100px}
+  .hold-table input.hname{text-align:left;min-width:104px;color:var(--paper)}
+  .hold-table input.hcode{text-align:left;min-width:62px;color:var(--muted);font-size:11px}
+  .hold-table input.hgroup{text-align:left;min-width:66px;color:var(--brass)}
   .hold-table input:focus{outline:0;border-color:var(--brass)}
   .hold-table .up{color:#E0523B}
   .hold-table .down{color:#3FA37A}
+  .hold-table .dim{color:var(--muted)}
   .hold-table .ratio{display:inline-flex;align-items:center;gap:6px;justify-content:flex-end}
   .hold-table .ratio i{display:inline-block;width:42px;height:4px;background:var(--ink-3);position:relative}
   .hold-table .ratio i b{position:absolute;left:0;top:0;bottom:0;background:var(--brass)}
-  .del-btn{background:transparent;color:var(--muted);border:1px solid var(--rule);cursor:pointer;font:inherit;padding:3px 8px}
+  .group-row td{
+    background:linear-gradient(90deg,rgba(201,169,106,.16),transparent 70%);
+    color:var(--brass-hi);font-weight:700;letter-spacing:.06em;padding:5px 10px;
+    border-bottom:1px solid var(--brass-dim);text-align:left;
+  }
+  .group-row td span{float:right;font-family:ui-monospace,Consolas,monospace;font-weight:600}
+  .del-btn{background:transparent;color:var(--muted);border:1px solid var(--rule);cursor:pointer;font:inherit;font-size:11px;padding:2px 7px}
   .del-btn:hover{color:#E0523B;border-color:#E0523B}
-  .hold-empty{text-align:center;color:var(--muted);font-size:12px;padding:26px 0}
-  .hold-add{flex:0 0 auto;display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}
-  .hold-add input{background:var(--ink);border:1px solid var(--brass-dim);color:var(--brass-hi);font:inherit;font-size:13px;padding:6px 9px;min-width:0}
-  .hold-add input#hName{flex:2;min-width:130px}
-  .hold-add input[type=number]{flex:1;min-width:84px}
-  .hold-add button{font:inherit;font-size:13px;letter-spacing:.1em;background:var(--brass);color:var(--ink);border:0;padding:7px 18px;cursor:pointer;font-weight:700}
+  .hold-add{flex:0 0 auto;display:flex;gap:6px;margin-top:8px;align-items:center;flex-wrap:wrap}
+  .hold-add input{background:var(--ink);border:1px solid var(--brass-dim);color:var(--brass-hi);font:inherit;font-size:12px;padding:5px 8px;min-width:0}
+  .hold-add input#hName{flex:2;min-width:110px}
+  .hold-add input[type=text]{flex:1;min-width:66px}
+  .hold-add input[type=number]{flex:1;min-width:66px}
+  .hold-add button{font:inherit;font-size:12px;letter-spacing:.1em;background:var(--brass);color:var(--ink);border:0;padding:6px 14px;cursor:pointer;font-weight:700}
   .hold-add button:hover{background:var(--brass-hi)}
-
+  @media (max-width:1000px){
+    .hold-top{grid-template-columns:1fr}
+    .hold-summary{grid-template-columns:repeat(2,1fr)}
+  }
   @media (prefers-reduced-motion:reduce){.strip{transition:none}}
 </style>
 </head>
@@ -520,26 +540,35 @@
   <section id="tab-holdings" class="tab-view" aria-label="长远持仓">
     <header class="hold-head">
       <h1>长远持仓</h1>
-      <p class="lede">像记家庭账本一样记持仓：填成本、数量和现价，盈亏自动算。数据只存在这台电脑的浏览器里，不上传。</p>
+      <p class="lede">持仓明细按截图比例直接填入：白酒 54.91%、其他 42.01%、广告营销 1.73%、现金 1.35%。表格里的数字都能直接改，数据只存在这台电脑的浏览器里。</p>
     </header>
-    <div class="hold-summary">
-      <div class="hcard"><span class="k">总市值</span><span class="v" id="hMarket">¥0.00</span></div>
-      <div class="hcard"><span class="k">总成本</span><span class="v" id="hCost">¥0.00</span></div>
-      <div class="hcard"><span class="k">总盈亏</span><span class="v" id="hProfit">¥0.00</span></div>
-      <div class="hcard"><span class="k">收益率</span><span class="v" id="hRate">0.00%</span></div>
+    <div class="hold-top">
+      <div class="hold-summary">
+        <div class="hcard"><span class="k">组合总盈亏</span><span class="v" id="hProfit">¥0.00</span></div>
+        <div class="hcard"><span class="k">盈利 / 亏损</span><span class="v" id="hWinLoss">0 / 0</span></div>
+        <div class="hcard"><span class="k">最重行业</span><span class="v" id="hTopGroup">—</span></div>
+        <div class="hcard"><span class="k">现金比例</span><span class="v" id="hCash">—</span></div>
+      </div>
+      <div class="hold-donut">
+        <div class="donut-ring" id="donutRing"></div>
+        <div class="donut-legend" id="donutLegend"></div>
+      </div>
     </div>
     <div class="hold-table-wrap">
       <table class="hold-table">
-        <thead><tr><th>标的</th><th>成本价</th><th>数量</th><th>现价</th><th>市值</th><th>盈亏</th><th>收益率</th><th>占比</th><th></th></tr></thead>
+        <thead><tr><th>行业 / 标的</th><th>代码</th><th>成本价</th><th>现价</th><th>盈亏</th><th>收益率</th><th>仓位</th><th></th></tr></thead>
         <tbody id="holdBody"></tbody>
       </table>
-      <p class="hold-empty" id="holdEmpty">还没有持仓，在下面填一行试试。</p>
     </div>
     <form class="hold-add" id="holdAdd" autocomplete="off">
-      <input id="hName" type="text" placeholder="标的名称（如 贵州茅台）" required>
-      <input id="hCostIn" type="number" min="0" step="0.01" placeholder="成本价" required>
-      <input id="hQtyIn" type="number" min="0" step="1" placeholder="数量" required>
-      <input id="hPriceIn" type="number" min="0" step="0.01" placeholder="现价（留空按成本价）">
+      <input id="hGroup" type="text" placeholder="行业" >
+      <input id="hName" type="text" placeholder="标的名称" required>
+      <input id="hCode" type="text" placeholder="代码">
+      <input id="hCostIn" type="number" min="0" step="0.001" placeholder="成本价">
+      <input id="hPriceIn" type="number" min="0" step="0.001" placeholder="现价">
+      <input id="hPlIn" type="number" step="0.01" placeholder="盈亏金额">
+      <input id="hRateIn" type="number" step="0.01" placeholder="收益率%">
+      <input id="hWeightIn" type="number" min="0" step="0.01" placeholder="仓位%" required>
       <button type="submit">添加持仓</button>
     </form>
   </section>
@@ -865,100 +894,126 @@ window.CLOUD_CONFIG = {
 </script>
 
 <script>
-/* 长远持仓：localStorage 本地账本，涨红跌绿 */
+/* 长远持仓：截图持仓直接填入 + localStorage 可编辑，涨红跌绿 */
 (function(){
   var KEY='cy_holdings';
+  var DEFAULT=[
+    {group:'白酒II',   name:'贵州茅台', code:'600519', cost:1350.116, price:1525.160, pl:52513.29,  rate:12.97,  weight:45.71},
+    {group:'白酒II',   name:'山西汾酒', code:'600809', cost:188.012,  price:153.520, pl:-20694.98, rate:-18.35, weight:9.20},
+    {group:'其他',     name:'标普500ETF', code:'513500', cost:1.334,  price:2.546,   pl:135409.88, rate:90.89,  weight:28.41},
+    {group:'其他',     name:'中概互联ETF', code:'513050', cost:1.267,  price:0.877,   pl:-60464.50, rate:-30.76, weight:13.60},
+    {group:'广告营销', name:'分众传媒', code:'002027', cost:6.478,   price:5.600,   pl:-2722.11,  rate:-13.55, weight:1.73},
+    {group:'现金',     name:'现金',     code:'',       cost:0,       price:0,       pl:0,         rate:0,     weight:1.35}
+  ];
+  var COLORS={'白酒II':'#E8CE96','其他':'#3A6EA5','广告营销':'#D98C3F','现金':'#6B8E7F'};
+  var FALLBACK=['#C9A96A','#3A6EA5','#D98C3F','#6B8E7F','#8C9AAA'];
   var body=document.getElementById('holdBody');
   if(!body) return;
-  var rows=[];
+  var rows;
   try{
-    var raw=localStorage.getItem(KEY);
-    var arr=raw?JSON.parse(raw):[];
-    if(Array.isArray(arr)) rows=arr;
-  }catch(e){rows=[];}
+    var raw=localStorage.getItem(KEY),arr=raw?JSON.parse(raw):null;
+    rows=(arr&&Array.isArray(arr)&&arr.length&&arr[0]&&typeof arr[0].weight!=='undefined')?arr:JSON.parse(JSON.stringify(DEFAULT));
+  }catch(e){rows=JSON.parse(JSON.stringify(DEFAULT));}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(rows));}catch(e){}}
-  function num(v){var n=parseFloat(v);return isFinite(n)&&n>0?n:0;}
-  function money(n){return '¥'+Math.abs(n).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});}
-  function sign(n){return n>=0?'+':'-';}
-  function pct(n){return (n*100).toFixed(2)+'%';}
+  function n(v){var x=parseFloat(v);return isFinite(x)?x:0;}
+  function money(v){return '¥'+Math.abs(n(v)).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function signedMoney(v){return (n(v)>=0?'+':'-')+money(v);}
+  function signedPct(v){return (n(v)>=0?'+':'-')+Math.abs(n(v)).toFixed(2)+'%';}
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function signedMoney(n){return sign(n)+money(n);}
-  function signedPct(n){return sign(n)+pct(Math.abs(n));}
-
-  function updateComputed(){
-    var totalM=0,totalC=0,items=[];
-    Array.prototype.forEach.call(body.querySelectorAll('tr'),function(tr){
-      var inp=tr.querySelectorAll('input');
-      var cost=num(inp[1].value),qty=num(inp[2].value),price=num(inp[3].value)||cost;
-      var mv=price*qty,cb=cost*qty;
-      totalM+=mv;totalC+=cb;
-      items.push({tr:tr,mv:mv,cb:cb});
-    });
-    items.forEach(function(o){
-      var pl=o.mv-o.cb, rate=o.cb>0?pl/o.cb:0, ratio=totalM>0?o.mv/totalM:0;
-      var td=o.tr.querySelectorAll('td');
-      td[4].textContent=money(o.mv);
-      td[5].textContent=signedMoney(pl);td[5].className=pl>=0?'up':'down';
-      td[6].textContent=signedPct(rate);td[6].className=pl>=0?'up':'down';
-      td[7].innerHTML='<span class="ratio"><span>'+pct(ratio)+'</span><i><b style="width:'+(ratio*100).toFixed(1)+'%"></b></i></span>';
-    });
-    var pl=totalM-totalC, rate=totalC>0?pl/totalC:0;
-    var hM=document.getElementById('hMarket'),hC=document.getElementById('hCost'),
-        hP=document.getElementById('hProfit'),hR=document.getElementById('hRate');
-    hM.textContent=money(totalM);hC.textContent=money(totalC);
-    hP.textContent=signedMoney(pl);hP.className='v '+(pl>=0?'up':'down');
-    hR.textContent=signedPct(rate);hR.className='v '+(pl>=0?'up':'down');
-  }
+  function color(g){return COLORS[g]||FALLBACK[0];}
 
   function render(){
     body.innerHTML='';
+    var lastGroup=null;
     rows.forEach(function(r,idx){
-      var cost=num(r.cost);
+      var g=String(r.group||'未分类');
+      if(g!==lastGroup){
+        var sum=0;
+        rows.forEach(function(x){if(String(x.group||'未分类')===g) sum+=n(x.weight);});
+        var gr=document.createElement('tr');
+        gr.className='group-row';
+        gr.innerHTML='<td colspan="8"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+color(g)+';margin-right:7px"></i>'+esc(g)+'<span>'+sum.toFixed(2)+'%</span></td>';
+        body.appendChild(gr);
+        lastGroup=g;
+      }
+      var isCash=(g==='现金');
       var tr=document.createElement('tr');
       tr.setAttribute('data-i',idx);
+      var pl=n(r.pl), rate=n(r.rate), w=n(r.weight), cls=pl>=0?'up':'down';
       tr.innerHTML=
         '<td><input class="hname" data-f="name" value="'+esc(r.name)+'" aria-label="标的名称"></td>'+
-        '<td><input data-f="cost" type="number" min="0" step="0.01" value="'+(num(r.cost)||'')+'" aria-label="成本价"></td>'+
-        '<td><input data-f="qty" type="number" min="0" step="1" value="'+(num(r.qty)||'')+'" aria-label="数量"></td>'+
-        '<td><input data-f="price" type="number" min="0" step="0.01" value="'+(num(r.price)||'')+'" aria-label="现价"></td>'+
-        '<td>—</td><td>—</td><td>—</td><td>—</td>'+
+        '<td><input class="hcode" data-f="code" value="'+esc(r.code)+'" aria-label="代码"></td>'+
+        '<td>'+(isCash?'<span class="dim">—</span>':'<input data-f="cost" type="number" step="0.001" value="'+(r.cost||0)+'" aria-label="成本价">')+'</td>'+
+        '<td>'+(isCash?'<span class="dim">—</span>':'<input data-f="price" type="number" step="0.001" value="'+(r.price||0)+'" aria-label="现价">')+'</td>'+
+        '<td>'+(isCash?'<span class="dim">—</span>':'<input data-f="pl" type="number" step="0.01" class="'+cls+'" value="'+(r.pl||0)+'" aria-label="盈亏">')+'</td>'+
+        '<td class="'+cls+'">'+(isCash?'<span class="dim">—</span>':signedPct(rate))+'</td>'+
+        '<td><span class="ratio"><span>'+w.toFixed(2)+'%</span><i><b style="width:'+Math.min(100,w*2).toFixed(1)+'%"></b></i></span></td>'+
         '<td><button class="del-btn" type="button" data-del="'+idx+'" aria-label="删除该条">删</button></td>';
       body.appendChild(tr);
     });
-    document.getElementById('holdEmpty').style.display=rows.length?'none':'block';
-    updateComputed();
+    updateSummary();
+  }
+
+  function updateSummary(){
+    var totalPl=0,win=0,loss=0,cash=0,groups={};
+    rows.forEach(function(r){
+      totalPl+=n(r.pl);
+      if(n(r.pl)>0) win++; else if(n(r.pl)<0) loss++;
+      if(String(r.group||'')==='现金') cash+=n(r.weight);
+      var g=String(r.group||'未分类');
+      groups[g]=(groups[g]||0)+n(r.weight);
+    });
+    var hp=document.getElementById('hProfit');
+    hp.textContent=signedMoney(totalPl);hp.className='v '+(totalPl>=0?'up':'down');
+    document.getElementById('hWinLoss').textContent=win+' / '+loss;
+    var top='—',max=-1;
+    for(var g in groups){if(groups[g]>max&&g!=='现金'){max=groups[g];top=g;}}
+    document.getElementById('hTopGroup').textContent=top+' '+(max>=0?max.toFixed(2)+'%':'');
+    document.getElementById('hCash').textContent=cash.toFixed(2)+'%';
+
+    var keys=Object.keys(groups),start=0,stops=[],i=0;
+    var ring=document.getElementById('donutRing'),leg=document.getElementById('donutLegend');
+    keys.forEach(function(g){
+      var pct=groups[g], col=color(g);
+      stops.push(col+' '+start.toFixed(2)+'% '+(start+pct).toFixed(2)+'%');
+      start+=pct;i++;
+    });
+    if(start<100) stops.push('#23303D '+start.toFixed(2)+'% 100%');
+    ring.style.background='conic-gradient('+(stops.join(',')||'#23303D 0 100%')+')';
+    leg.innerHTML=keys.map(function(g){
+      return '<span><i style="background:'+color(g)+'"></i>'+esc(g)+'</span><b>'+groups[g].toFixed(2)+'%</b>';
+    }).join('');
   }
 
   body.addEventListener('input',function(e){
-    var inp=e.target, f=inp.getAttribute('data-f');
+    var inp=e.target,f=inp.getAttribute('data-f');
     if(!f) return;
-    var tr=inp.closest('tr');
-    if(!tr) return;
-    var idx=+tr.getAttribute('data-i');
-    if(!rows[idx]) return;
+    var tr=inp.closest('tr');if(!tr) return;
+    var idx=+tr.getAttribute('data-i');if(!rows[idx]) return;
     rows[idx][f]=inp.value;
+    if(f==='pl'){inp.className=n(inp.value)>=0?'up':'down';}
     save();
-    updateComputed();
+    if(f==='pl'||f==='weight'||f==='group') updateSummary();
   });
   body.addEventListener('click',function(e){
-    var b=e.target.closest('[data-del]');
-    if(!b) return;
-    rows.splice(+b.getAttribute('data-del'),1);
-    save();render();
+    var b=e.target.closest('[data-del]');if(!b) return;
+    rows.splice(+b.getAttribute('data-del'),1);save();render();
   });
   document.getElementById('holdAdd').addEventListener('submit',function(e){
     e.preventDefault();
     var name=document.getElementById('hName').value.trim();
     if(!name) return;
     rows.push({
+      group:document.getElementById('hGroup').value.trim()||'其他',
       name:name,
-      cost:num(document.getElementById('hCostIn').value),
-      qty:num(document.getElementById('hQtyIn').value),
-      price:num(document.getElementById('hPriceIn').value)
+      code:document.getElementById('hCode').value.trim(),
+      cost:n(document.getElementById('hCostIn').value),
+      price:n(document.getElementById('hPriceIn').value),
+      pl:n(document.getElementById('hPlIn').value),
+      rate:n(document.getElementById('hRateIn').value),
+      weight:n(document.getElementById('hWeightIn').value)
     });
-    save();
-    this.reset();
-    render();
+    save();this.reset();render();
   });
   render();
 })();

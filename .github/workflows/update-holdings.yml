@@ -1,0 +1,37 @@
+name: 每日更新持仓行情
+
+# 交易日（周一至周五）北京时间 16:30 自动更新
+# cron 使用 UTC，16:30 北京 = 08:30 UTC
+on:
+  schedule:
+    - cron: '30 08 * * 1-5'
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 抓取最新行情并更新数据
+        run: python update_holdings.py
+
+      - name: 提交变更
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add holdings.json
+          if ! git diff --cached --quiet; then
+            git commit -m "自动更新持仓行情 $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git push
+          else
+            echo "行情无变化，跳过提交"
+          fi

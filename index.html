@@ -319,13 +319,14 @@
   }
   @media (prefers-reduced-motion:reduce){.tech-stage::after{animation:none}}
 
-  /* ===== 长远持仓：默认持仓明细 + 可编辑 ===== */
+  /* ===== 长远持仓：只读展示，数据每日自动更新 ===== */
   .hold-head{flex:0 0 auto;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:8px}
   .hold-head h1{
     font-family:"Songti SC","SimSun",serif;font-size:clamp(24px,3vw,34px);
     font-weight:700;letter-spacing:.08em;margin:0 0 4px;
   }
   .hold-head .lede{color:var(--muted);font-size:12px;margin:0;line-height:1.5}
+  .hold-head .stamp{color:var(--brass);font-family:ui-monospace,Consolas,monospace}
   .hold-top{flex:0 0 auto;display:grid;grid-template-columns:1fr auto;gap:14px;margin-bottom:9px;align-items:stretch}
   .hold-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
   .hcard{border:1px solid var(--rule);background:var(--ink-2);padding:8px 12px;display:flex;flex-direction:column;gap:3px;justify-content:center;min-width:0}
@@ -348,15 +349,8 @@
   }
   .hold-table th:first-child,.hold-table td:first-child{text-align:left}
   .hold-table td{padding:5px 10px;border-bottom:.5px solid var(--rule);text-align:right;white-space:nowrap;color:var(--paper);font-variant-numeric:tabular-nums}
-  .hold-table input{
-    width:100%;min-width:52px;background:var(--ink);color:var(--brass-hi);
-    border:1px solid transparent;font:inherit;font-size:12.5px;padding:3px 5px;
-    text-align:right;font-variant-numeric:tabular-nums;
-  }
-  .hold-table input.hname{text-align:left;min-width:104px;color:var(--paper)}
-  .hold-table input.hcode{text-align:left;min-width:62px;color:var(--muted);font-size:11px}
-  .hold-table input.hgroup{text-align:left;min-width:66px;color:var(--brass)}
-  .hold-table input:focus{outline:0;border-color:var(--brass)}
+  .hold-table td.name{text-align:left;color:var(--paper);font-weight:600}
+  .hold-table td.code{text-align:left;color:var(--muted);font-family:ui-monospace,Consolas,monospace;font-size:11px}
   .hold-table .up{color:#E0523B}
   .hold-table .down{color:#3FA37A}
   .hold-table .dim{color:var(--muted)}
@@ -369,15 +363,6 @@
     border-bottom:1px solid var(--brass-dim);text-align:left;
   }
   .group-row td span{float:right;font-family:ui-monospace,Consolas,monospace;font-weight:600}
-  .del-btn{background:transparent;color:var(--muted);border:1px solid var(--rule);cursor:pointer;font:inherit;font-size:11px;padding:2px 7px}
-  .del-btn:hover{color:#E0523B;border-color:#E0523B}
-  .hold-add{flex:0 0 auto;display:flex;gap:6px;margin-top:8px;align-items:center;flex-wrap:wrap}
-  .hold-add input{background:var(--ink);border:1px solid var(--brass-dim);color:var(--brass-hi);font:inherit;font-size:12px;padding:5px 8px;min-width:0}
-  .hold-add input#hName{flex:2;min-width:110px}
-  .hold-add input[type=text]{flex:1;min-width:66px}
-  .hold-add input[type=number]{flex:1;min-width:66px}
-  .hold-add button{font:inherit;font-size:12px;letter-spacing:.1em;background:var(--brass);color:var(--ink);border:0;padding:6px 14px;cursor:pointer;font-weight:700}
-  .hold-add button:hover{background:var(--brass-hi)}
   @media (max-width:1000px){
     .hold-top{grid-template-columns:1fr}
     .hold-summary{grid-template-columns:repeat(2,1fr)}
@@ -540,12 +525,12 @@
   <section id="tab-holdings" class="tab-view" aria-label="长远持仓">
     <header class="hold-head">
       <h1>长远持仓</h1>
-      <p class="lede">持仓明细按截图比例直接填入：白酒 54.91%、其他 42.01%、广告营销 1.73%、现金 1.35%。表格里的数字都能直接改，数据只存在这台电脑的浏览器里。</p>
+      <p class="lede">现价取自公开行情，盈亏、收益率、仓位每天自动重算；本页仅供查看，不可填写或修改。<span class="stamp" id="holdStamp"></span></p>
     </header>
     <div class="hold-top">
       <div class="hold-summary">
-        <div class="hcard"><span class="k">组合总盈亏</span><span class="v" id="hProfit">¥0.00</span></div>
-        <div class="hcard"><span class="k">盈利 / 亏损</span><span class="v" id="hWinLoss">0 / 0</span></div>
+        <div class="hcard"><span class="k">组合总盈亏</span><span class="v" id="hProfit">—</span></div>
+        <div class="hcard"><span class="k">盈利 / 亏损</span><span class="v" id="hWinLoss">—</span></div>
         <div class="hcard"><span class="k">最重行业</span><span class="v" id="hTopGroup">—</span></div>
         <div class="hcard"><span class="k">现金比例</span><span class="v" id="hCash">—</span></div>
       </div>
@@ -556,21 +541,10 @@
     </div>
     <div class="hold-table-wrap">
       <table class="hold-table">
-        <thead><tr><th>行业 / 标的</th><th>代码</th><th>成本价</th><th>现价</th><th>盈亏</th><th>收益率</th><th>仓位</th><th></th></tr></thead>
+        <thead><tr><th>行业 / 标的</th><th>代码</th><th>成本价</th><th>现价</th><th>盈亏</th><th>收益率</th><th>仓位</th></tr></thead>
         <tbody id="holdBody"></tbody>
       </table>
     </div>
-    <form class="hold-add" id="holdAdd" autocomplete="off">
-      <input id="hGroup" type="text" placeholder="行业" >
-      <input id="hName" type="text" placeholder="标的名称" required>
-      <input id="hCode" type="text" placeholder="代码">
-      <input id="hCostIn" type="number" min="0" step="0.001" placeholder="成本价">
-      <input id="hPriceIn" type="number" min="0" step="0.001" placeholder="现价">
-      <input id="hPlIn" type="number" step="0.01" placeholder="盈亏金额">
-      <input id="hRateIn" type="number" step="0.01" placeholder="收益率%">
-      <input id="hWeightIn" type="number" min="0" step="0.01" placeholder="仓位%" required>
-      <button type="submit">添加持仓</button>
-    </form>
   </section>
 </div>
 
@@ -894,128 +868,168 @@ window.CLOUD_CONFIG = {
 </script>
 
 <script>
-/* 长远持仓：截图持仓直接填入 + localStorage 可编辑，涨红跌绿 */
+/* 长远持仓：只读展示。数据来自 holdings.json，由每日定时任务自动生成 */
 (function(){
-  var KEY='cy_holdings';
-  var DEFAULT=[
-    {group:'白酒II',   name:'贵州茅台', code:'600519', cost:1350.116, price:1525.160, pl:52513.29,  rate:12.97,  weight:45.71},
-    {group:'白酒II',   name:'山西汾酒', code:'600809', cost:188.012,  price:153.520, pl:-20694.98, rate:-18.35, weight:9.20},
-    {group:'其他',     name:'标普500ETF', code:'513500', cost:1.334,  price:2.546,   pl:135409.88, rate:90.89,  weight:28.41},
-    {group:'其他',     name:'中概互联ETF', code:'513050', cost:1.267,  price:0.877,   pl:-60464.50, rate:-30.76, weight:13.60},
-    {group:'广告营销', name:'分众传媒', code:'002027', cost:6.478,   price:5.600,   pl:-2722.11,  rate:-13.55, weight:1.73},
-    {group:'现金',     name:'现金',     code:'',       cost:0,       price:0,       pl:0,         rate:0,     weight:1.35}
-  ];
-  var COLORS={'白酒II':'#E8CE96','其他':'#3A6EA5','广告营销':'#D98C3F','现金':'#6B8E7F'};
-  var FALLBACK=['#C9A96A','#3A6EA5','#D98C3F','#6B8E7F','#8C9AAA'];
   var body=document.getElementById('holdBody');
   if(!body) return;
-  var rows;
-  try{
-    var raw=localStorage.getItem(KEY),arr=raw?JSON.parse(raw):null;
-    rows=(arr&&Array.isArray(arr)&&arr.length&&arr[0]&&typeof arr[0].weight!=='undefined')?arr:JSON.parse(JSON.stringify(DEFAULT));
-  }catch(e){rows=JSON.parse(JSON.stringify(DEFAULT));}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(rows));}catch(e){}}
-  function n(v){var x=parseFloat(v);return isFinite(x)?x:0;}
+  var FALLBACK={
+  "updated_at": "2026-12-10 14:43:45",
+  "source": "东方财富公开行情",
+  "note": "成本价与数量固定；现价、盈亏、收益率、仓位按最新行情自动重算",
+  "colors": {
+    "白酒II": "#E8CE96",
+    "其他": "#3A6EA5",
+    "广告营销": "#D98C3F",
+    "现金": "#6B8E7F"
+  },
+  "order": [
+    "白酒II",
+    "其他",
+    "广告营销",
+    "现金"
+  ],
+  "items": [
+    {
+      "group": "白酒II",
+      "name": "贵州茅台",
+      "code": "600519",
+      "cost": 1350.116,
+      "price": 1526.05,
+      "qty": 300,
+      "market": 457815.0,
+      "pl": 52780.2,
+      "rate": 13.03,
+      "weight": 45.76
+    },
+    {
+      "group": "白酒II",
+      "name": "山西汾酒",
+      "code": "600809",
+      "cost": 188.012,
+      "price": 152.62,
+      "qty": 600,
+      "market": 91572.0,
+      "pl": -21235.2,
+      "rate": -18.82,
+      "weight": 9.15
+    },
+    {
+      "group": "其他",
+      "name": "标普500ETF",
+      "code": "513500",
+      "cost": 1.334,
+      "price": 2.545,
+      "qty": 111724,
+      "market": 284337.58,
+      "pl": 135297.76,
+      "rate": 90.78,
+      "weight": 28.42
+    },
+    {
+      "group": "其他",
+      "name": "中概互联ETF",
+      "code": "513050",
+      "cost": 1.267,
+      "price": 0.877,
+      "qty": 155037,
+      "market": 135967.45,
+      "pl": -60464.43,
+      "rate": -30.78,
+      "weight": 13.59
+    },
+    {
+      "group": "广告营销",
+      "name": "分众传媒",
+      "code": "002027",
+      "cost": 6.478,
+      "price": 5.6,
+      "qty": 3100,
+      "market": 17360.0,
+      "pl": -2721.8,
+      "rate": -13.55,
+      "weight": 1.74
+    },
+    {
+      "group": "现金",
+      "name": "现金",
+      "code": "",
+      "cost": null,
+      "price": null,
+      "qty": null,
+      "market": 13512.82,
+      "pl": null,
+      "rate": null,
+      "weight": 1.35
+    }
+  ],
+  "summary": {
+    "total_pl": 103656.53,
+    "win": 2,
+    "loss": 3,
+    "top_group": "白酒II",
+    "top_weight": 54.91,
+    "cash": 1.35,
+    "total_market": 1000564.85
+  }
+};
+  function n(v){return (v===null||v===undefined||v==='')?0:parseFloat(v)||0;}
   function money(v){return '¥'+Math.abs(n(v)).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});}
   function signedMoney(v){return (n(v)>=0?'+':'-')+money(v);}
   function signedPct(v){return (n(v)>=0?'+':'-')+Math.abs(n(v)).toFixed(2)+'%';}
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function color(g){return COLORS[g]||FALLBACK[0];}
+  function color(d,g){return (d.colors&&d.colors[g])||'#C9A96A';}
 
-  function render(){
+  function render(d){
+    if(!d||!d.items||!d.items.length) return;
+    var sm=d.summary||{};
+    document.getElementById('holdStamp').textContent='数据更新：'+esc(d.updated_at||'—');
+    var hp=document.getElementById('hProfit');
+    hp.textContent=signedMoney(sm.total_pl);hp.className='v '+(n(sm.total_pl)>=0?'up':'down');
+    document.getElementById('hWinLoss').textContent=(sm.win||0)+' / '+(sm.loss||0);
+    document.getElementById('hTopGroup').textContent=(sm.top_group||'—')+' '+n(sm.top_weight).toFixed(2)+'%';
+    document.getElementById('hCash').textContent=n(sm.cash).toFixed(2)+'%';
+
+    var groups={},last=null;
+    d.items.forEach(function(x){var g=x.group||'未分类';groups[g]=(groups[g]||0)+n(x.weight);});
+    var order=(d.order||Object.keys(groups)).filter(function(g){return groups[g]!==undefined;});
+    Object.keys(groups).forEach(function(g){if(order.indexOf(g)<0)order.push(g);});
+
     body.innerHTML='';
-    var lastGroup=null;
-    rows.forEach(function(r,idx){
-      var g=String(r.group||'未分类');
-      if(g!==lastGroup){
-        var sum=0;
-        rows.forEach(function(x){if(String(x.group||'未分类')===g) sum+=n(x.weight);});
-        var gr=document.createElement('tr');
-        gr.className='group-row';
-        gr.innerHTML='<td colspan="8"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+color(g)+';margin-right:7px"></i>'+esc(g)+'<span>'+sum.toFixed(2)+'%</span></td>';
-        body.appendChild(gr);
-        lastGroup=g;
+    d.items.forEach(function(x,idx){
+      var g=x.group||'未分类';
+      if(g!==last){
+        var gr=document.createElement('tr');gr.className='group-row';
+        gr.innerHTML='<td colspan="7"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+color(d,g)+';margin-right:7px"></i>'+esc(g)+'<span>'+n(groups[g]).toFixed(2)+'%</span></td>';
+        body.appendChild(gr);last=g;
       }
-      var isCash=(g==='现金');
+      var cash=(g==='现金'), pl=n(x.pl), rate=n(x.rate), w=n(x.weight), cls=pl>=0?'up':'down';
       var tr=document.createElement('tr');
-      tr.setAttribute('data-i',idx);
-      var pl=n(r.pl), rate=n(r.rate), w=n(r.weight), cls=pl>=0?'up':'down';
       tr.innerHTML=
-        '<td><input class="hname" data-f="name" value="'+esc(r.name)+'" aria-label="标的名称"></td>'+
-        '<td><input class="hcode" data-f="code" value="'+esc(r.code)+'" aria-label="代码"></td>'+
-        '<td>'+(isCash?'<span class="dim">—</span>':'<input data-f="cost" type="number" step="0.001" value="'+(r.cost||0)+'" aria-label="成本价">')+'</td>'+
-        '<td>'+(isCash?'<span class="dim">—</span>':'<input data-f="price" type="number" step="0.001" value="'+(r.price||0)+'" aria-label="现价">')+'</td>'+
-        '<td>'+(isCash?'<span class="dim">—</span>':'<input data-f="pl" type="number" step="0.01" class="'+cls+'" value="'+(r.pl||0)+'" aria-label="盈亏">')+'</td>'+
-        '<td class="'+cls+'">'+(isCash?'<span class="dim">—</span>':signedPct(rate))+'</td>'+
-        '<td><span class="ratio"><span>'+w.toFixed(2)+'%</span><i><b style="width:'+Math.min(100,w*2).toFixed(1)+'%"></b></i></span></td>'+
-        '<td><button class="del-btn" type="button" data-del="'+idx+'" aria-label="删除该条">删</button></td>';
+        '<td class="name">'+esc(x.name)+'</td>'+
+        '<td class="code">'+esc(x.code||'—')+'</td>'+
+        '<td>'+(cash?'<span class="dim">—</span>':n(x.cost).toLocaleString('zh-CN',{minimumFractionDigits:3,maximumFractionDigits:3}))+'</td>'+
+        '<td>'+(cash?'<span class="dim">—</span>':n(x.price).toLocaleString('zh-CN',{minimumFractionDigits:3,maximumFractionDigits:3}))+'</td>'+
+        '<td class="'+(cash?'dim':cls)+'">'+(cash?'—':signedMoney(pl))+'</td>'+
+        '<td class="'+(cash?'dim':cls)+'">'+(cash?'—':signedPct(rate))+'</td>'+
+        '<td><span class="ratio"><span>'+w.toFixed(2)+'%</span><i><b style="width:'+Math.min(100,w*2).toFixed(1)+'%"></b></i></span></td>';
       body.appendChild(tr);
     });
-    updateSummary();
-  }
 
-  function updateSummary(){
-    var totalPl=0,win=0,loss=0,cash=0,groups={};
-    rows.forEach(function(r){
-      totalPl+=n(r.pl);
-      if(n(r.pl)>0) win++; else if(n(r.pl)<0) loss++;
-      if(String(r.group||'')==='现金') cash+=n(r.weight);
-      var g=String(r.group||'未分类');
-      groups[g]=(groups[g]||0)+n(r.weight);
+    var ring=document.getElementById('donutRing'),leg=document.getElementById('donutLegend'),start=0,stops=[];
+    order.forEach(function(g){
+      var p=n(groups[g]);stops.push(color(d,g)+' '+start.toFixed(2)+'% '+(start+p).toFixed(2)+'%');start+=p;
     });
-    var hp=document.getElementById('hProfit');
-    hp.textContent=signedMoney(totalPl);hp.className='v '+(totalPl>=0?'up':'down');
-    document.getElementById('hWinLoss').textContent=win+' / '+loss;
-    var top='—',max=-1;
-    for(var g in groups){if(groups[g]>max&&g!=='现金'){max=groups[g];top=g;}}
-    document.getElementById('hTopGroup').textContent=top+' '+(max>=0?max.toFixed(2)+'%':'');
-    document.getElementById('hCash').textContent=cash.toFixed(2)+'%';
-
-    var keys=Object.keys(groups),start=0,stops=[],i=0;
-    var ring=document.getElementById('donutRing'),leg=document.getElementById('donutLegend');
-    keys.forEach(function(g){
-      var pct=groups[g], col=color(g);
-      stops.push(col+' '+start.toFixed(2)+'% '+(start+pct).toFixed(2)+'%');
-      start+=pct;i++;
-    });
-    if(start<100) stops.push('#23303D '+start.toFixed(2)+'% 100%');
+    if(start<100)stops.push('#23303D '+start.toFixed(2)+'% 100%');
     ring.style.background='conic-gradient('+(stops.join(',')||'#23303D 0 100%')+')';
-    leg.innerHTML=keys.map(function(g){
-      return '<span><i style="background:'+color(g)+'"></i>'+esc(g)+'</span><b>'+groups[g].toFixed(2)+'%</b>';
-    }).join('');
+    leg.innerHTML=order.map(function(g){return '<span><i style="background:'+color(d,g)+'"></i>'+esc(g)+'</span><b>'+n(groups[g]).toFixed(2)+'%</b>';}).join('');
   }
 
-  body.addEventListener('input',function(e){
-    var inp=e.target,f=inp.getAttribute('data-f');
-    if(!f) return;
-    var tr=inp.closest('tr');if(!tr) return;
-    var idx=+tr.getAttribute('data-i');if(!rows[idx]) return;
-    rows[idx][f]=inp.value;
-    if(f==='pl'){inp.className=n(inp.value)>=0?'up':'down';}
-    save();
-    if(f==='pl'||f==='weight'||f==='group') updateSummary();
+  render(FALLBACK);
+  fetch('holdings.json?t='+Date.now()).then(function(r){
+    if(!r.ok)throw new Error('bad status');return r.json();
+  }).then(function(d){if(d&&d.items)render(d);}).catch(function(){
+    document.getElementById('holdStamp').textContent='数据更新：'+esc(FALLBACK.updated_at||'—')+'（离线快照）';
   });
-  body.addEventListener('click',function(e){
-    var b=e.target.closest('[data-del]');if(!b) return;
-    rows.splice(+b.getAttribute('data-del'),1);save();render();
-  });
-  document.getElementById('holdAdd').addEventListener('submit',function(e){
-    e.preventDefault();
-    var name=document.getElementById('hName').value.trim();
-    if(!name) return;
-    rows.push({
-      group:document.getElementById('hGroup').value.trim()||'其他',
-      name:name,
-      code:document.getElementById('hCode').value.trim(),
-      cost:n(document.getElementById('hCostIn').value),
-      price:n(document.getElementById('hPriceIn').value),
-      pl:n(document.getElementById('hPlIn').value),
-      rate:n(document.getElementById('hRateIn').value),
-      weight:n(document.getElementById('hWeightIn').value)
-    });
-    save();this.reset();render();
-  });
-  render();
 })();
 </script>
 

@@ -37,8 +37,17 @@ def fetch_prices():
            '?secids=' + codes +
            '&fields=f12,f2,f3,f14&ut=fa5fd1943c7b386f172d6893dbfba10b')
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        data = json.loads(r.read().decode('utf-8'))
+    data = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                data = json.loads(r.read().decode('utf-8'))
+            break
+        except Exception as e:
+            if attempt == 2:
+                raise
+            import time
+            time.sleep(3 * (attempt + 1))
     diff = data.get('data', {}).get('diff') or []
     if not diff:
         raise RuntimeError('行情接口未返回数据')
@@ -79,6 +88,8 @@ def build(payload, stamp):
         'weight': round(CASH_AMOUNT / total * 100, 2),
     })
     total_pl = round(sum(x['pl'] or 0 for x in items), 2)
+    total_cost = round(sum(x['cost'] * x['qty'] for x in items if x['qty']), 2)
+    total_rate = round(total_pl / total_cost * 100, 2) if total_cost else 0
     win = sum(1 for x in items if (x['pl'] or 0) > 0)
     loss = sum(1 for x in items if (x['pl'] or 0) < 0)
     groups = {}
@@ -96,6 +107,7 @@ def build(payload, stamp):
             'total_pl': total_pl, 'win': win, 'loss': loss,
             'top_group': top[1], 'top_weight': top[0],
             'cash': groups['现金'], 'total_market': round(total, 2),
+            'total_cost': total_cost, 'total_rate': total_rate,
         },
     }
 
@@ -121,7 +133,7 @@ def main():
         with open(mirror, 'w', encoding='utf-8') as f:
             f.write(text)
     s = result['summary']
-    print('更新成功', stamp, '总盈亏', s['total_pl'], '总市值', s['total_market'])
+    print('更新成功', stamp, '总盈亏', s['total_pl'], '总收益率', str(s['total_rate']) + '%', '总市值', s['total_market'])
     for x in result['items']:
         print(' ', x['name'], '现价', x['price'], '盈亏', x['pl'], '仓位', str(x['weight']) + '%')
     if '--push' in sys.argv:

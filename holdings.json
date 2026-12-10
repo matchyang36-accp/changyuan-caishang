@@ -95,6 +95,8 @@
     "top_group": "白酒II",
     "top_weight": 54.89,
     "cash": 1.35,
-    "total_market": 1000845.2
+    "total_market": 1000845.2,
+    "total_cost": 883395.49,
+    "total_rate": 11.77
   }
 }

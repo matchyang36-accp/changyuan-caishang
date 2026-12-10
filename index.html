@@ -532,7 +532,7 @@
         <div class="hcard"><span class="k">组合总盈亏</span><span class="v" id="hProfit">—</span></div>
         <div class="hcard"><span class="k">盈利 / 亏损</span><span class="v" id="hWinLoss">—</span></div>
         <div class="hcard"><span class="k">最重行业</span><span class="v" id="hTopGroup">—</span></div>
-        <div class="hcard"><span class="k">现金比例</span><span class="v" id="hCash">—</span></div>
+        <div class="hcard"><span class="k">总收益率</span><span class="v" id="hTotalRate">—</span></div>
       </div>
       <div class="hold-donut">
         <div class="donut-ring" id="donutRing"></div>
@@ -873,7 +873,7 @@ window.CLOUD_CONFIG = {
   var body=document.getElementById('holdBody');
   if(!body) return;
   var FALLBACK={
-  "updated_at": "2026-12-10 14:43:45",
+  "updated_at": "2026-12-10 14:47:45",
   "source": "东方财富公开行情",
   "note": "成本价与数量固定；现价、盈亏、收益率、仓位按最新行情自动重算",
   "colors": {
@@ -894,59 +894,59 @@ window.CLOUD_CONFIG = {
       "name": "贵州茅台",
       "code": "600519",
       "cost": 1350.116,
-      "price": 1526.05,
+      "price": 1525.72,
       "qty": 300,
-      "market": 457815.0,
-      "pl": 52780.2,
-      "rate": 13.03,
-      "weight": 45.76
+      "market": 457716.0,
+      "pl": 52681.2,
+      "rate": 13.01,
+      "weight": 45.73
     },
     {
       "group": "白酒II",
       "name": "山西汾酒",
       "code": "600809",
       "cost": 188.012,
-      "price": 152.62,
+      "price": 152.87,
       "qty": 600,
-      "market": 91572.0,
-      "pl": -21235.2,
-      "rate": -18.82,
-      "weight": 9.15
+      "market": 91722.0,
+      "pl": -21085.2,
+      "rate": -18.69,
+      "weight": 9.16
     },
     {
       "group": "其他",
       "name": "标普500ETF",
       "code": "513500",
       "cost": 1.334,
-      "price": 2.545,
+      "price": 2.544,
       "qty": 111724,
-      "market": 284337.58,
-      "pl": 135297.76,
-      "rate": 90.78,
-      "weight": 28.42
+      "market": 284225.86,
+      "pl": 135186.04,
+      "rate": 90.7,
+      "weight": 28.4
     },
     {
       "group": "其他",
       "name": "中概互联ETF",
       "code": "513050",
       "cost": 1.267,
-      "price": 0.877,
+      "price": 0.879,
       "qty": 155037,
-      "market": 135967.45,
-      "pl": -60464.43,
-      "rate": -30.78,
-      "weight": 13.59
+      "market": 136277.52,
+      "pl": -60154.36,
+      "rate": -30.62,
+      "weight": 13.62
     },
     {
       "group": "广告营销",
       "name": "分众传媒",
       "code": "002027",
       "cost": 6.478,
-      "price": 5.6,
+      "price": 5.61,
       "qty": 3100,
-      "market": 17360.0,
-      "pl": -2721.8,
-      "rate": -13.55,
+      "market": 17391.0,
+      "pl": -2690.8,
+      "rate": -13.4,
       "weight": 1.74
     },
     {
@@ -963,13 +963,15 @@ window.CLOUD_CONFIG = {
     }
   ],
   "summary": {
-    "total_pl": 103656.53,
+    "total_pl": 103936.88,
     "win": 2,
     "loss": 3,
     "top_group": "白酒II",
-    "top_weight": 54.91,
+    "top_weight": 54.89,
     "cash": 1.35,
-    "total_market": 1000564.85
+    "total_market": 1000845.2,
+    "total_cost": 883395.49,
+    "total_rate": 11.77
   }
 };
   function n(v){return (v===null||v===undefined||v==='')?0:parseFloat(v)||0;}
@@ -987,7 +989,10 @@ window.CLOUD_CONFIG = {
     hp.textContent=signedMoney(sm.total_pl);hp.className='v '+(n(sm.total_pl)>=0?'up':'down');
     document.getElementById('hWinLoss').textContent=(sm.win||0)+' / '+(sm.loss||0);
     document.getElementById('hTopGroup').textContent=(sm.top_group||'—')+' '+n(sm.top_weight).toFixed(2)+'%';
-    document.getElementById('hCash').textContent=n(sm.cash).toFixed(2)+'%';
+    var hr=document.getElementById('hTotalRate');
+    var rate=(typeof sm.total_rate==='number')?sm.total_rate:(sm.total_cost?n(sm.total_pl)/n(sm.total_cost)*100:0);
+    hr.textContent=signedPct(rate);
+    hr.className='v '+(rate>=0?'up':'down');
 
     var groups={},last=null;
     d.items.forEach(function(x){var g=x.group||'未分类';groups[g]=(groups[g]||0)+n(x.weight);});

@@ -270,10 +270,14 @@
   .tech-head{text-align:center;position:relative;z-index:1;flex:0 0 auto;margin-bottom:12px}
   .tech-eyebrow{font-size:10px;letter-spacing:.55em;color:#5aa9ff;text-indent:.55em;margin-bottom:6px}
   .tech-title{
+    display:flex;align-items:baseline;justify-content:center;gap:.16em;
     font-family:"Songti SC","SimSun",serif;font-size:clamp(28px,3.6vw,44px);font-weight:700;
-    letter-spacing:.16em;text-indent:.16em;margin:0;color:#dcfff9;
-    text-shadow:0 0 10px rgba(67,224,208,.75),0 0 30px rgba(67,224,208,.3),0 0 60px rgba(67,224,208,.14);
+    margin:0;
   }
+  .tech-title .g1{color:#4285F4;text-shadow:0 0 16px rgba(66,133,244,.55)}
+  .tech-title .g2{color:#EA4335;text-shadow:0 0 16px rgba(234,67,53,.55)}
+  .tech-title .g3{color:#FBBC05;text-shadow:0 0 16px rgba(251,188,5,.5)}
+  .tech-title .g4{color:#34A853;text-shadow:0 0 16px rgba(52,168,83,.55)}
   .tech-rule{
     display:flex;align-items:center;justify-content:center;gap:12px;width:min(420px,70%);margin:9px auto 7px;
   }
@@ -383,7 +387,7 @@
         <span class="tc tl"></span><span class="tc tr"></span><span class="tc bl"></span><span class="tc br"></span>
         <div class="tech-head">
           <div class="tech-eyebrow">立 家 之 本 · 传 家 之 宝</div>
-          <h2 class="tech-title">长远家训</h2>
+          <h2 class="tech-title"><span class="g1">长</span><span class="g2">远</span><span class="g3">家</span><span class="g4">训</span></h2>
           <div class="tech-rule"><span class="line"></span><span class="dia"></span><span class="line"></span></div>
           <p class="tech-sub">本分——作为人，何为正确？</p>
           <span class="tech-chapter">家 训 篇</span>

@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      issues: write
     steps:
       - name: 检出仓库
         uses: actions/checkout@v4
@@ -22,16 +23,37 @@ jobs:
           python-version: '3.11'
 
       - name: 抓取最新行情并更新数据
+        id: fetch
         run: python update_holdings.py
 
       - name: 提交变更
+        if: success()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add holdings.json
+          git add holdings.json index.html
           if ! git diff --cached --quiet; then
             git commit -m "自动更新持仓行情 $(date -u +'%Y-%m-%d %H:%M') UTC"
             git push
           else
             echo "行情无变化，跳过提交"
+          fi
+
+      - name: 失败告警（开 Issue 或追加评论）
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="持仓行情自动更新失败告警"
+          STAMP="$(date -u +'%Y-%m-%d %H:%M') UTC"
+          BODY="行情抓取失败，数据未更新（已保留原数据）。三个行情源均不可用，请检查网络或接口。\n\n失败时间：$STAMP\n查看日志：$RUN_URL"
+          NUM=$(gh issue list --repo "$REPO" --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --repo "$REPO" --body "再次失败：$STAMP\n日志：$RUN_URL"
+            echo "已在已有告警 Issue #$NUM 追加评论"
+          else
+            gh issue create --repo "$REPO" --title "$TITLE" --body "$BODY"
+            echo "已创建新告警 Issue"
           fi

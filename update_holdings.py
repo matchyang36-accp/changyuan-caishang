@@ -167,7 +167,7 @@ def build(prices, stamp, source):
     return {
         'updated_at': stamp,
         'source': source + '公开行情',
-        'note': '成本价与数量固定；现价、盈亏、收益率、仓位按最新行情自动重算',
+        'note': '演示数据，不构成任何投资建议；成本价与数量固定，现价、盈亏、收益率、仓位按最新行情自动重算',
         'colors': COLORS,
         'order': ORDER,
         'items': items,

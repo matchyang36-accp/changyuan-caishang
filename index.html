@@ -331,6 +331,7 @@
   }
   .hold-head .lede{color:var(--muted);font-size:12px;margin:0;line-height:1.5}
   .hold-head .stamp{color:var(--brass);font-family:ui-monospace,Consolas,monospace}
+  .demo-note{display:inline-block;margin:6px 0 0;padding:3px 9px;border:1px solid var(--brass-dim);border-radius:4px;color:var(--brass-hi);font-size:11px;letter-spacing:.03em;line-height:1.4}
   .hold-top{flex:0 0 auto;display:grid;grid-template-columns:1fr auto;gap:14px;margin-bottom:9px;align-items:stretch}
   .hold-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
   .hcard{border:1px solid var(--rule);background:var(--ink-2);padding:8px 12px;display:flex;flex-direction:column;gap:3px;justify-content:center;min-width:0}
@@ -522,7 +523,7 @@
       </div>
     </section>
   </main><footer data-page-node-id="bB5KXxCX01YANRVGfF9rr6" id="formula">
-    复利：<code data-page-node-id="Aarh6kf9GCq3j5A2uNNXta">到期金额 = 本金 × (1 + 年收益率)<sup data-page-node-id="cmTcUthtyiS1Jj6sKamEvt">年限</sup></code>。按年计息、收益再投入，未扣除税费与通胀。结果与真实投资表现无关。
+    复利：<code data-page-node-id="Aarh6kf9GCq3j5A2uNNXta">到期金额 = 本金 × (1 + 年收益率)<sup data-page-node-id="cmTcUthtyiS1Jj6sKamEvt">年限</sup></code>。按年计息、收益再投入，未扣除税费与通胀。本页为数学模型演示，非收益承诺，结果与真实投资表现无关。
   </footer></div>
   </section>
 
@@ -530,6 +531,7 @@
     <header class="hold-head">
       <h1>长远持仓</h1>
       <p class="lede"><span class="stamp" id="holdStamp"></span></p>
+      <p class="demo-note">演示数据 · 不构成任何投资建议</p>
     </header>
     <div class="hold-top">
       <div class="hold-summary">
@@ -710,8 +712,8 @@
     $('hintText').textContent=isDca?('定投按每期期末投入，收益再投入。按'+FREQ_LABEL[freq]+'投入，时间以年计。'):'本金一次投入，按年复利滚存。改动即时出结果。';
     $('scaleNote').textContent=isDca?'下段黄铜为累计投入，上段红色为收益':'下段黄铜为本金，上段红色为收益';
     $('formula').innerHTML=isDca
-      ? '定投：<code>到期金额 = 每期本金 × [((1 + 年收益率÷每年期数)<sup>总期数</sup> − 1) ÷ (年收益率÷每年期数)]</code>。每期期末投入、收益再投入；收益率为0时按累计投入计算。未扣除税费与通胀。'
-      : '复利：<code>到期金额 = 本金 × (1 + 年收益率)<sup>年限</sup></code>。按年计息、收益再投入；未扣除税费与通胀。';
+      ? '定投：<code>到期金额 = 每期本金 × [((1 + 年收益率÷每年期数)<sup>总期数</sup> − 1) ÷ (年收益率÷每年期数)]</code>。每期期末投入、收益再投入；收益率为0时按累计投入计算。数学模型演示，非收益承诺，未扣除税费与通胀。'
+      : '复利：<code>到期金额 = 本金 × (1 + 年收益率)<sup>年限</sup></code>。按年计息、收益再投入；数学模型演示，非收益承诺，未扣除税费与通胀。';
     calculate();
   }
 
@@ -877,9 +879,9 @@ window.CLOUD_CONFIG = {
   var body=document.getElementById('holdBody');
   if(!body) return;
   var FALLBACK={
-  "updated_at": "2026-12-13 22:52:22",
-  "source": "东方财富公开行情",
-  "note": "成本价与数量固定；现价、盈亏、收益率、仓位按最新行情自动重算",
+  "updated_at": "2026-12-13 23:45:30",
+  "source": "腾讯财经公开行情",
+  "note": "演示数据，不构成任何投资建议；成本价与数量固定，现价、盈亏、收益率、仓位按最新行情自动重算",
   "colors": {
     "白酒II": "#E8CE96",
     "其他": "#3A6EA5",

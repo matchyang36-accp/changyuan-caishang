@@ -216,6 +216,8 @@
     .mode-btn{flex:1;min-width:0;padding:12px 8px;letter-spacing:.14em}
     .mode-switch{width:100%;flex:0 0 auto}
     .masthead{flex:0 0 auto}
+    .tech-grid{grid-template-columns:1fr}
+    .tech-explain{margin-left:0}
   }
 
   /* ===== 三页签外壳 ===== */
@@ -290,20 +292,39 @@
   .tech-grid{
     position:relative;z-index:1;flex:1;min-height:0;
     display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-    grid-auto-rows:minmax(0,1fr);gap:7px 16px;align-content:stretch;
+    grid-auto-rows:auto;gap:7px 16px;align-content:start;overflow-y:auto;padding-right:4px;
   }
+  .tech-grid::-webkit-scrollbar{width:6px}
+  .tech-grid::-webkit-scrollbar-thumb{background:rgba(67,224,208,.35);border-radius:3px}
+  .tech-entry{min-width:0;display:flex;flex-direction:column}
+  .tech-entry.wide{grid-column:1/-1}
   .tech-item{
     display:flex;align-items:center;gap:11px;padding:6px 12px;position:relative;overflow:hidden;
+    min-height:clamp(50px,7.5vh,72px);cursor:pointer;user-select:none;
     border:1px solid rgba(90,169,255,.2);
     background:linear-gradient(90deg,rgba(67,224,208,.07),rgba(7,12,20,.25));
     transition:border-color .2s,background .2s;
   }
   .tech-item:hover{border-color:rgba(67,224,208,.7);background:linear-gradient(90deg,rgba(67,224,208,.14),rgba(7,12,20,.35))}
+  .tech-item:focus-visible{outline:1px solid #43e0d0;outline-offset:2px}
   .tech-item::before{
     content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
     background:linear-gradient(#43e0d0,#5aa9ff);box-shadow:0 0 9px rgba(67,224,208,.8);
   }
-  .tech-item.wide{grid-column:1/-1}
+  .tech-caret{
+    margin-left:auto;flex:0 0 auto;width:7px;height:7px;
+    border-right:1.5px solid #8affe9;border-bottom:1.5px solid #8affe9;
+    transform:rotate(45deg);transition:transform .2s;opacity:.7;
+  }
+  .tech-entry.open .tech-caret{transform:rotate(225deg)}
+  .tech-entry.open .tech-item{border-color:rgba(67,224,208,.7);background:linear-gradient(90deg,rgba(67,224,208,.16),rgba(7,12,20,.35))}
+  .tech-explain{
+    display:none;margin:3px 0 5px 39px;padding:8px 11px;
+    font-size:12px;line-height:1.75;color:#9db4c4;
+    border-left:2px solid rgba(67,224,208,.55);background:rgba(67,224,208,.04);
+  }
+  .tech-entry.open .tech-explain{display:block}
+  .tech-explain b{color:#8affe9;font-weight:500;margin-right:4px}
   .tech-num{
     flex:0 0 27px;width:27px;height:27px;border-radius:50%;border:1px solid #43e0d0;
     color:#8affe9;display:flex;align-items:center;justify-content:center;font-size:14px;
@@ -394,15 +415,15 @@
           <span class="tech-chapter">家 训 篇</span>
         </div>
         <div class="tech-grid">
-        <div class="tech-item"><span class="tech-num">一</span><span class="tech-text">珍惜身体，热爱生活；</span></div>
-        <div class="tech-item"><span class="tech-num">二</span><span class="tech-text">人生先立志；</span></div>
-        <div class="tech-item"><span class="tech-num">三</span><span class="tech-text">自律自强，不自欺；</span></div>
-        <div class="tech-item"><span class="tech-num">四</span><span class="tech-text">不懒惰，不奢侈；</span></div>
-        <div class="tech-item"><span class="tech-num">五</span><span class="tech-text">待人宽厚守信，不贪不傲，少争是非；</span></div>
-        <div class="tech-item"><span class="tech-num">六</span><span class="tech-text">治家孝亲睦亲，读书明理，感恩互助；</span></div>
-        <div class="tech-item"><span class="tech-num">七</span><span class="tech-text">做事专心，勇于承担，付出不亚于任何人的努力，永不放弃；</span></div>
-        <div class="tech-item"><span class="tech-num">八</span><span class="tech-text">记住资产和负债的区别，每天持续买入资产，远离负债；</span></div>
-        <div class="tech-item wide"><span class="tech-num">九</span><span class="tech-text">成就自己，回馈社会，方得长远。</span></div>
+        <div class="tech-entry"><div class="tech-item" role="button" tabindex="0" aria-expanded="false"><span class="tech-num">一</span><span class="tech-text">珍惜身体，热爱生活；</span><span class="tech-caret"></span></div><div class="tech-explain"><p><b>解读</b>身体是一切的本钱。规律作息、坚持运动、保持积极心态，是长期受益的习惯。先照顾好自己，才有能力照顾家人、把事情做长远。</p></div></div>
+        <div class="tech-entry"><div class="tech-item" role="button" tabindex="0" aria-expanded="false"><span class="tech-num">二</span><span class="tech-text">人生先立志；</span><span class="tech-caret"></span></div><div class="tech-explain"><p><b>解读</b>志向决定方向。先想清楚要成为什么样的人、往哪里走，行动才有目标，遇到诱惑和挫折时也不容易迷失。</p></div></div>
+        <div class="tech-entry"><div class="tech-item" role="button" tabindex="0" aria-expanded="false"><span class="tech-num">三</span><span class="tech-text">自律自强，不自欺；</span><span class="tech-caret"></span></div><div class="tech-explain"><p><b>解读</b>真正的强大来自自我约束。对自己诚实，不掩饰缺点、不为失败找借口，才能持续进步，也才能赢得别人的信任。</p></div></div>
+        <div class="tech-entry"><div class="tech-item" role="button" tabindex="0" aria-expanded="false"><span class="tech-num">四</span><span class="tech-text">不懒惰，不奢侈；</span><span class="tech-caret"></span></div><div class="tech-explain"><p><b>解读</b>勤勉创造财富，节俭守住财富。懒惰让人停滞，奢侈让人透支。把时间和钱用在真正有价值的地方，日子才能越过越稳。</p></div></div>
+        <div class="tech-entry"><div class="tech-item" role="button" tabindex="0" aria-expanded="false"><span class="tech-num">五</span><span class="tech-text">待人宽厚守信，不贪不傲，少争是非；</span><span class="tech-caret"></span></div><div class="tech-explain"><p><b>解读</b>宽厚能赢得人心，守信能建立长久的口碑。不贪小便宜、不傲慢自大、少卷入无谓争执，是在为人生积累看不见的资产。</p></div></div>
+        <div class="tech-entry"><div class="tech-item" role="button" tabindex="0" aria-expanded="false"><span class="tech-num">六</span><span class="tech-text">治家孝亲睦亲，读书明理，感恩互助；</span><span class="tech-caret"></span></div><div class="tech-explain"><p><b>解读</b>家是讲爱的地方。孝顺长辈、和睦亲人、读书明理、彼此扶持，家族才能兴旺长久，家风才能代代相传。</p></div></div>
+        <div class="tech-entry"><div class="tech-item" role="button" tabindex="0" aria-expanded="false"><span class="tech-num">七</span><span class="tech-text">做事专心，勇于承担，付出不亚于任何人的努力，永不放弃；</span><span class="tech-caret"></span></div><div class="tech-explain"><p><b>解读</b>专注和担当决定成就的高度。用心做事、敢担责任、坚持到底，付出不亚于任何人的努力——这正是"本分做事"的具体样子。</p></div></div>
+        <div class="tech-entry"><div class="tech-item" role="button" tabindex="0" aria-expanded="false"><span class="tech-num">八</span><span class="tech-text">记住资产和负债的区别，每天持续买入资产，远离负债；</span><span class="tech-caret"></span></div><div class="tech-explain"><p><b>解读</b>资产把钱放进你的口袋，负债把钱从你口袋拿走。分清二者，持续买入资产、减少负债，就是"做时间的朋友"的起点，也是财商的第一课。</p></div></div>
+        <div class="tech-entry wide"><div class="tech-item" role="button" tabindex="0" aria-expanded="false"><span class="tech-num">九</span><span class="tech-text">成就自己，回馈社会，方得长远。</span><span class="tech-caret"></span></div><div class="tech-explain"><p><b>解读</b>先把自己做好，再力所能及地帮助他人、回馈社会。个人的长远，离不开家庭的教养与社会的善意——成就自己，也成就别人，方能走得长远。</p></div></div>
         </div>
         <div class="tech-foot">
           <span>本 分 · 立 身 之 本　/　杨 氏 家 族 谨 立</span>
@@ -849,6 +870,23 @@ window.CLOUD_CONFIG = {
 </script>
 
 
+
+<script>
+/* 长远家训：点击条目展开/收起解读（键盘回车/空格同样可用） */
+(function(){
+  document.querySelectorAll('#tab-jiaxun .tech-item').forEach(function(item){
+    function toggle(){
+      var entry=item.parentElement;
+      var open=entry.classList.toggle('open');
+      item.setAttribute('aria-expanded',open?'true':'false');
+    }
+    item.addEventListener('click',toggle);
+    item.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}
+    });
+  });
+})();
+</script>
 
 <script>
 /* 三页签切换 + 宣纸卡片等比适配 */

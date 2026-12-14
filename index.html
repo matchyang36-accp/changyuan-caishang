@@ -245,6 +245,49 @@
   .cmp-delta .up{color:var(--gain)}
   .cmp-delta .down{color:var(--loss)}
 
+  /* 资产与负债（富爸爸定义）教学卡片 */
+  .al-card{grid-column:1/-1}
+  .al-body{max-height:280px;overflow:auto}
+  .al-lead{margin:0 0 9px;font-size:12px;line-height:1.7;color:var(--paper)}
+  .al-lead b{color:var(--brass-hi)}
+  .al-flow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .al-flow-item{
+    display:flex;align-items:center;gap:8px;padding:7px 10px;
+    border:1px solid var(--rule);border-left-width:3px;background:var(--ink);
+    font-size:12px;line-height:1.5;
+  }
+  .al-flow-item.in{border-left-color:var(--brass)}
+  .al-flow-item.out{border-left-color:var(--gain)}
+  .al-flow-item .arw{font-family:ui-monospace,Consolas,monospace;font-size:17px;font-weight:700;line-height:1}
+  .al-flow-item.in .arw{color:var(--brass-hi)}
+  .al-flow-item.out .arw{color:var(--gain)}
+  .al-flow-item .arw-txt b{display:block;font-size:12px}
+  .al-flow-item.in .arw-txt b{color:var(--brass-hi)}
+  .al-flow-item.out .arw-txt b{color:#E0523B}
+  .al-flow-item .arw-txt span{color:var(--muted);font-size:11px}
+  .al-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .al-col{border:1px solid var(--rule);background:var(--ink-2);padding:8px 10px}
+  .al-col.asset{border-top:2px solid var(--brass)}
+  .al-col.liab{border-top:2px solid var(--gain)}
+  .al-col h4{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.04em}
+  .al-col.asset h4{color:var(--brass-hi)}
+  .al-col.liab h4{color:#E0523B}
+  .al-col ul{margin:0;padding-left:17px}
+  .al-col li{font-size:11.5px;line-height:1.65;color:var(--paper);margin-bottom:2px}
+  .al-col li::marker{color:var(--brass-dim)}
+  .al-col.liab li::marker{color:var(--gain)}
+  .al-note{margin:9px 0 0;padding:7px 9px;border-left:2px solid var(--brass-dim);background:rgba(201,169,106,.05);font-size:11px;line-height:1.65;color:var(--muted)}
+  .al-note b{color:var(--brass-hi);font-weight:600}
+
+  /* 财商页：取消一屏限制，内容超高时页内纵向滚动 */
+  #tab-caishang{overflow-y:auto;overflow-x:hidden}
+  #tab-caishang>.machine{flex:0 0 auto;min-height:100%;height:auto}
+  #tab-caishang .grid{flex:0 0 auto;min-height:min(560px,64vh)}
+  #tab-caishang::-webkit-scrollbar{width:8px}
+  #tab-caishang::-webkit-scrollbar-track{background:var(--ink)}
+  #tab-caishang::-webkit-scrollbar-thumb{background:var(--brass-dim);border-radius:4px}
+  #tab-caishang::-webkit-scrollbar-thumb:hover{background:var(--brass)}
+
   @media (max-width:820px){
     body{padding:10px 14px 10px}
     .top-tab{flex:1;min-width:0;padding:10px 4px;letter-spacing:.06em;font-size:13px}
@@ -261,6 +304,7 @@
     .tech-explain{margin-left:0}
     .extras{grid-template-columns:1fr}
     .cmp-grid{grid-template-columns:1fr 1fr}
+    .al-flow,.al-grid{grid-template-columns:1fr}
     .strategy-note{font-size:11px}
     .strategy-table{font-size:11px}
     .strategy-h2{font-size:13px}
@@ -725,6 +769,47 @@
           </div>
         </div>
         <div class="cmp-delta" id="cmpDelta">—</div>
+      </div>
+    </details>
+
+    <details class="xcard al-card" id="alCard">
+      <summary>资产与负债的区别（《富爸爸穷爸爸》定义）</summary>
+      <div class="xbody al-body">
+        <p class="al-lead">判断标准只有一条——<b>看钱往哪儿流</b>。资产把钱放进你的口袋，负债把钱从你的口袋里拿走。富人先买资产，穷人和中产阶级买的往往是他们以为是资产的负债。</p>
+        <div class="al-flow">
+          <div class="al-flow-item in">
+            <span class="arw">→</span>
+            <span class="arw-txt"><b>资产 · 钱流入</b><span>把钱带进你口袋的东西</span></span>
+          </div>
+          <div class="al-flow-item out">
+            <span class="arw">←</span>
+            <span class="arw-txt"><b>负债 · 钱流出</b><span>把钱从你口袋拿走的东西</span></span>
+          </div>
+        </div>
+        <div class="al-grid">
+          <div class="al-col asset">
+            <h4>资产通常包括</h4>
+            <ul>
+              <li>不需你到场就能运转的业务（由他人经营和管理）</li>
+              <li>股票、债券、基金等能带来分红或增值的有价证券</li>
+              <li>能产生收入的房地产（租金扣除支出后仍有结余）</li>
+              <li>票据、借据，以及别人欠你的钱</li>
+              <li>专利、版权、音乐、手稿等知识产权带来的收入</li>
+              <li>其他有价值、能生钱或增值、且有流通市场的东西</li>
+            </ul>
+          </div>
+          <div class="al-col liab">
+            <h4>负债通常包括</h4>
+            <ul>
+              <li>房贷（书中尤其强调：自住房持续花钱，属负债）</li>
+              <li>车贷、消费贷等分期付款</li>
+              <li>信用卡欠款与各种借款</li>
+              <li>每月从口袋里拿走钱的其他支出与开销</li>
+              <li>需要你不断投入时间、金钱去维持的负担</li>
+            </ul>
+          </div>
+        </div>
+        <p class="al-note"><b>关键提醒：</b>富爸爸的标准不是"值多少钱"，而是"每月让钱进你口袋还是出你口袋"。同一个东西（如房子），若租金大于支出就是资产，若只有贷款和维护费就是负债。本卡片为财商概念学习整理，不构成任何投资建议。</p>
       </div>
     </details>
   </div>

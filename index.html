@@ -506,6 +506,7 @@
     font-size:11px;color:var(--muted);line-height:1.7;
   }
   .strategy-footnote span{color:var(--brass);font-weight:700;margin-right:5px}
+  .strategy-stamp{margin:9px 0 0;font-size:10px;color:var(--brass-dim);font-family:ui-monospace,Consolas,monospace;letter-spacing:.02em}
   @media (max-width:1000px){
     .hold-top{grid-template-columns:1fr}
     .hold-summary{grid-template-columns:repeat(2,1fr)}
@@ -810,15 +811,16 @@
           <table class="strategy-table log-table">
             <thead><tr><th>记录项目</th><th>标普500</th><th>沪深300</th></tr></thead>
             <tbody>
-              <tr><td class="log-k">数据日期与来源</td><td>10月5日 · 财经M平方</td><td>10月5日 · 东方财富</td></tr>
-              <tr><td class="log-k">PE-TTM 及10年分位</td><td>26.34 · 56.8%<span class="log-sub">百分位来自雪球</span></td><td>13.2 · 69.22%</td></tr>
-              <tr><td class="log-k">PB 与参考高点跌幅</td><td>5.51 · 93.21%<span class="log-sub">雪球；科技类公司占比升高，必然导致市净率逐步升高</span></td><td>1.39 · 53.14%</td></tr>
-              <tr><td class="log-k">剩余储备及已触发档位</td><td>100% - 0</td><td>100% - 0</td></tr>
+              <tr><td class="log-k">数据日期与来源</td><td id="st-sp-date">—</td><td id="st-hs-date">—</td></tr>
+              <tr><td class="log-k">PE-TTM 及10年分位</td><td><span id="st-sp-pe">—</span><span class="log-sub">百分比为近10年分位；数据源：蛋卷基金</span></td><td id="st-hs-pe">—</td></tr>
+              <tr><td class="log-k">PB 与参考高点跌幅</td><td><span id="st-sp-pb">—</span><span class="log-sub">科技类公司占比升高，必然导致市净率逐步升高；高点跌幅为手动记录</span></td><td id="st-hs-pb">—</td></tr>
+              <tr><td class="log-k">剩余储备及已触发档位</td><td id="st-sp-reserve">—</td><td id="st-hs-reserve">—</td></tr>
               <tr><td class="log-k">下一触发档位及计划额度</td><td>7329 ~ 30%</td><td>4125 ~ 30%</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="strategy-footnote"><span>说明</span>上表为一次检查的填写示例，数值仅作格式演示，不代表当前估值或真实持仓。</p>
+        <p class="strategy-stamp" id="strategyStamp">估值自动更新：—</p>
+        <p class="strategy-footnote"><span>说明</span>日期、PE-TTM、近10年分位与 PB 为自动更新的公开估值数据，仅供学习；参考高点跌幅、剩余储备及档位为手动记录。不构成任何投资建议。</p>
       </div>
     </div>
   </section>
@@ -1416,6 +1418,63 @@ window.CLOUD_CONFIG = {
   }).then(function(d){if(d&&d.items)render(d,false);}).catch(function(){
     // 抓取失败：保留离线快照，并在状态中明确标注，避免旧价格被误认为实时
     render(FALLBACK,true);
+  });
+})();
+</script>
+
+<script>
+/* 长远策略：每月执行记录表——估值数据自动更新，手填字段保留 */
+(function(){
+  var STRATEGY_FALLBACK={
+  "updated_at": "2026-12-14 11:39:21",
+  "source": "蛋卷基金指数估值",
+  "note": "日期/PE-TTM/PE十年分位/PB 自动更新；参考高点跌幅、剩余储备及档位为手动填写（更新时保留）",
+  "indices": {
+    "SP500": {
+      "name": "标普500",
+      "date": "12-11",
+      "pe": 21.72,
+      "pe_pct": 18.12,
+      "pb": 4.92,
+      "high_drop": "93.21%",
+      "reserve": "100% - 0"
+    },
+    "SH000300": {
+      "name": "沪深300",
+      "date": "12-11",
+      "pe": 13.37,
+      "pe_pct": 63.72,
+      "pb": 1.33,
+      "high_drop": "53.14%",
+      "reserve": "100% - 0"
+    }
+  }
+};
+  function fmtDate(s){
+    if(!s)return '—';
+    var m=String(s).match(/(\d{1,2})-(\d{1,2})/);
+    return m?(parseInt(m[1],10)+'月'+parseInt(m[2],10)+'日'):s;
+  }
+  function set(id,val){var el=document.getElementById(id);if(el)el.textContent=val;}
+  function render(d,offline){
+    if(!d||!d.indices)return;
+    var sp=d.indices.SP500||{}, hs=d.indices.SH000300||{};
+    set('st-sp-date', fmtDate(sp.date)+' · 蛋卷基金'+(offline?'（离线）':''));
+    set('st-hs-date', fmtDate(hs.date)+' · 蛋卷基金'+(offline?'（离线）':''));
+    set('st-sp-pe', (sp.pe!=null?sp.pe:'—')+' · '+(sp.pe_pct!=null?sp.pe_pct+'%':'—'));
+    set('st-hs-pe', (hs.pe!=null?hs.pe:'—')+' · '+(hs.pe_pct!=null?hs.pe_pct+'%':'—'));
+    set('st-sp-pb', (sp.pb!=null?sp.pb:'—')+' · '+(sp.high_drop||'—'));
+    set('st-hs-pb', (hs.pb!=null?hs.pb:'—')+' · '+(hs.high_drop||'—'));
+    set('st-sp-reserve', sp.reserve||'—');
+    set('st-hs-reserve', hs.reserve||'—');
+    var stamp=document.getElementById('strategyStamp');
+    if(stamp)stamp.textContent='估值自动更新：'+(d.updated_at||'—')+' · 来源：'+(d.source||'—')+(offline?' · 当前为离线快照':'');
+  }
+  render(STRATEGY_FALLBACK,true);
+  fetch('strategy.json?t='+Date.now()).then(function(r){
+    if(!r.ok)throw new Error('bad status');return r.json();
+  }).then(function(d){if(d&&d.indices)render(d,false);}).catch(function(){
+    render(STRATEGY_FALLBACK,true);
   });
 })();
 </script>

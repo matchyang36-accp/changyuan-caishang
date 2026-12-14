@@ -14,6 +14,7 @@
     --paper:#EFE7D6;
     --muted:#8C9AAA;
     --gain:#D6503A;
+    --loss:#3FA37A;
     --rule:#2C3945;
   }
   *{box-sizing:border-box}
@@ -176,6 +177,7 @@
   .stat .v.len14{font-size:clamp(14px,1.7vw,20px)}
   .stat .v.len18{font-size:clamp(12px,1.4vw,16px)}
   .stat .v.up{color:var(--gain)}
+  .stat .v.down{color:var(--loss)}
   .stat .v.brass{color:var(--brass-hi)}
 
   /* 刻度尺 */
@@ -197,12 +199,51 @@
   }
   .bar{flex:1;min-width:2px;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
   .bar .g{background:var(--gain);min-height:0}
+  .bar .g.loss{background:var(--loss)}
   .bar .p{background:var(--brass);min-height:0}
   .bar:first-child .g,.bar:first-child .p{opacity:.55}
   .scale-axis{display:flex;justify-content:space-between;font-size:10px;color:var(--brass-dim);margin-top:4px;flex:0 0 auto}
 
   footer{border-top:1px solid var(--rule);margin-top:8px;padding-top:6px;color:var(--muted);font-size:10px;line-height:1.4;flex:0 0 auto}
   footer code{color:var(--brass);font-family:ui-monospace,Consolas,monospace;font-size:12px}
+
+  /* 教学扩展模块：通胀换算 / 定投对比 */
+  .extras{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:0 0 auto;margin-top:8px}
+  .xcard{border:1px solid var(--rule);background:var(--ink-2)}
+  .xcard>summary{
+    cursor:pointer;list-style:none;padding:6px 12px;font-size:12px;color:var(--brass-hi);
+    letter-spacing:.08em;display:flex;justify-content:space-between;align-items:center;user-select:none;
+  }
+  .xcard>summary::-webkit-details-marker{display:none}
+  .xcard>summary::after{content:"＋";color:var(--brass);font-size:14px}
+  .xcard[open]>summary::after{content:"－"}
+  .xcard>summary:hover{background:rgba(201,169,106,.07)}
+  .xcard>summary:focus-visible{outline:2px solid var(--brass-hi);outline-offset:-2px}
+  .xbody{padding:8px 12px 10px;border-top:1px solid var(--rule)}
+  .xrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-bottom:6px}
+  .xrow label{white-space:nowrap}
+  .xmini{display:inline-flex;align-items:center;border:1px solid var(--brass-dim);background:var(--ink)}
+  .xmini input{
+    width:58px;border:0;outline:0;background:transparent;color:var(--brass-hi);
+    font-family:ui-monospace,Consolas,monospace;font-size:15px;font-variant-numeric:tabular-nums;padding:3px 6px;
+  }
+  .xmini .u{padding:0 7px;font-size:11px;color:var(--muted);border-left:1px solid var(--rule)}
+  .xmini input:focus{box-shadow:inset 0 -2px 0 var(--brass)}
+  .xresult{margin-top:4px;font-size:12px;line-height:1.6;color:var(--paper)}
+  .xresult b{color:var(--brass-hi);font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+  .xresult .loss{color:var(--loss)}
+  .cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cmp-col{border:1px solid var(--rule);padding:6px 8px;min-width:0}
+  .cmp-col h4{margin:0 0 5px;font-size:11px;color:var(--brass);font-weight:600;letter-spacing:.06em}
+  .cmp-fields{display:flex;flex-direction:column;gap:4px}
+  .cmp-fields .xrow{margin-bottom:0}
+  .cmp-fields .xmini input{width:64px}
+  .cmp-out{margin-top:6px;padding-top:5px;border-top:1px solid var(--rule);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:6px}
+  .cmp-out b{color:var(--brass-hi);font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .cmp-delta{margin-top:7px;font-size:12px;text-align:center}
+  .cmp-delta b{font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+  .cmp-delta .up{color:var(--gain)}
+  .cmp-delta .down{color:var(--loss)}
 
   @media (max-width:820px){
     body{padding:10px 14px 10px}
@@ -218,6 +259,8 @@
     .masthead{flex:0 0 auto}
     .tech-grid{grid-template-columns:1fr}
     .tech-explain{margin-left:0}
+    .extras{grid-template-columns:1fr}
+    .cmp-grid{grid-template-columns:1fr 1fr}
   }
 
   /* ===== 三页签外壳 ===== */
@@ -458,11 +501,11 @@
         <div data-page-node-id="f6M91thV1sNfhMtAqcmHMt" class="field">
           <label data-page-node-id="OiCC7syXKQV4FnYSdFAccg" for="cRate">年收益率</label>
           <div data-page-node-id="O3n3esHo4KagBI7iyFVyHT" class="inputrow">
-            <input data-page-node-id="7Jov9xLfK40SN7K66FLWcq" id="cRate" type="number" min="0" max="30" step="0.1" value="8" inputmode="decimal">
+            <input data-page-node-id="7Jov9xLfK40SN7K66FLWcq" id="cRate" type="number" min="-30" max="30" step="0.1" value="8" inputmode="decimal">
             <span data-page-node-id="xykSErk3Abk4UVlFa6ZcFb" class="unit">% / 年</span>
           </div>
-          <input data-page-node-id="O4Dp18LWHikQCFpvszCn7e" id="cRateRange" type="range" min="0" max="30" step="0.1" value="8" aria-label="年收益率滑块">
-          <div data-page-node-id="p8QObMBqV4EJwfvXNI3IEy" class="bounds"><span data-page-node-id="mXmmXpdPeRQ6oiL7zYoA2R">0%</span><span data-page-node-id="bfEoIlpcSXTc7UaQNZyqxu">30%</span></div>
+          <input data-page-node-id="O4Dp18LWHikQCFpvszCn7e" id="cRateRange" type="range" min="-30" max="30" step="0.1" value="8" aria-label="年收益率滑块">
+          <div data-page-node-id="p8QObMBqV4EJwfvXNI3IEy" class="bounds"><span data-page-node-id="mXmmXpdPeRQ6oiL7zYoA2R">−30%</span><span data-page-node-id="bfEoIlpcSXTc7UaQNZyqxu">30%</span></div>
         </div>
         <div data-page-node-id="lR7kVkGzydMb13bzAYS1WO" class="field">
           <label data-page-node-id="5gUW7q3H0Akw8p8eHU94mD" for="cYears">年限</label>
@@ -496,11 +539,11 @@
         <div data-page-node-id="savrM3Q8cPgQ50n4pDGsIb" class="field">
           <label data-page-node-id="EzHJ0fTRVax8biHSCyAzOi" for="dRate">年收益率</label>
           <div data-page-node-id="Ak3zBNGNQXDU7RbINhgUEi" class="inputrow">
-            <input data-page-node-id="nVx93DFvlXqmPXFLAKNoCv" id="dRate" type="number" min="0" max="30" step="0.1" value="8" inputmode="decimal">
+            <input data-page-node-id="nVx93DFvlXqmPXFLAKNoCv" id="dRate" type="number" min="-30" max="30" step="0.1" value="8" inputmode="decimal">
             <span data-page-node-id="8vr4hCPvHWMnr17U0HFmx7" class="unit">% / 年</span>
           </div>
-          <input data-page-node-id="rCyXR3r2FPfadSgGnbzlDJ" id="dRateRange" type="range" min="0" max="30" step="0.1" value="8" aria-label="年收益率滑块">
-          <div data-page-node-id="3qHEgPx5piJ8uTeReSTkCj" class="bounds"><span data-page-node-id="b4SQtOL3CvM5QNlRHRfFfk">0%</span><span data-page-node-id="UtKPkDJkeilxvisFAkUkgG">30%</span></div>
+          <input data-page-node-id="rCyXR3r2FPfadSgGnbzlDJ" id="dRateRange" type="range" min="-30" max="30" step="0.1" value="8" aria-label="年收益率滑块">
+          <div data-page-node-id="3qHEgPx5piJ8uTeReSTkCj" class="bounds"><span data-page-node-id="b4SQtOL3CvM5QNlRHRfFfk">−30%</span><span data-page-node-id="UtKPkDJkeilxvisFAkUkgG">30%</span></div>
         </div>
         <div data-page-node-id="Xcxyp9lbVsYreLjXXdpmcB" class="field">
           <label data-page-node-id="vFLgNyguDB4EFLieAI07aD" for="dYears">时间</label>
@@ -543,7 +586,49 @@
         <div data-page-node-id="oBFlzbghHoUEIdc3oWDL6t" class="scale-axis"><span data-page-node-id="m15YmU5KQcuK7dBavhGx6g">第1年</span><span data-page-node-id="izyEkSo7G1iC712aR2A63S" id="axisEnd">第100年</span></div>
       </div>
     </section>
-  </main><footer data-page-node-id="bB5KXxCX01YANRVGfF9rr6" id="formula">
+  </main>
+
+  <div class="extras">
+    <details class="xcard" id="inflCard">
+      <summary>通胀购买力换算</summary>
+      <div class="xbody">
+        <div class="xrow">
+          <label for="infRate">年通胀率</label>
+          <span class="xmini"><input id="infRate" type="number" min="0" max="20" step="0.1" value="3" inputmode="decimal"><span class="u">%</span></span>
+          <input id="infRateRange" type="range" min="0" max="20" step="0.1" value="3" aria-label="年通胀率滑块">
+        </div>
+        <div class="xbounds bounds"><span>0%</span><span>20%</span></div>
+        <div class="xresult" id="inflResult">—</div>
+      </div>
+    </details>
+
+    <details class="xcard" id="cmpCard">
+      <summary>两种定投方案对比</summary>
+      <div class="xbody">
+        <div class="xrow" style="margin-bottom:8px">甲＝当前定投设置（沿用左侧频率），乙＝单独设定。对比到期金额差额。</div>
+        <div class="cmp-grid">
+          <div class="cmp-col">
+            <h4>方案甲 · 当前设置</h4>
+            <div class="cmp-out"><span>到期金额</span><b id="cmpAFinal">—</b></div>
+            <div class="cmp-out"><span>累计投入</span><b id="cmpAInvested">—</b></div>
+            <div class="cmp-out"><span>累计收益</span><b id="cmpAGain">—</b></div>
+          </div>
+          <div class="cmp-col">
+            <h4>方案乙 · 单独设定</h4>
+            <div class="cmp-fields">
+              <div class="xrow"><label for="cbP">每期</label><span class="xmini"><input id="cbP" type="number" min="1" max="10000000" step="1" value="3000" inputmode="numeric"><span class="u">元</span></span></div>
+              <div class="xrow"><label for="cbR">年化</label><span class="xmini"><input id="cbR" type="number" min="-30" max="30" step="0.1" value="8" inputmode="decimal"><span class="u">%</span></span></div>
+              <div class="xrow"><label for="cbY">时间</label><span class="xmini"><input id="cbY" type="number" min="1" max="100" step="1" value="20" inputmode="numeric"><span class="u">年</span></span></div>
+            </div>
+            <div class="cmp-out"><span>到期金额</span><b id="cmpBFinal">—</b></div>
+          </div>
+        </div>
+        <div class="cmp-delta" id="cmpDelta">—</div>
+      </div>
+    </details>
+  </div>
+
+  <footer data-page-node-id="bB5KXxCX01YANRVGfF9rr6" id="formula">
     复利：<code data-page-node-id="Aarh6kf9GCq3j5A2uNNXta">到期金额 = 本金 × (1 + 年收益率)<sup data-page-node-id="cmTcUthtyiS1Jj6sKamEvt">年限</sup></code>。按年计息、收益再投入，未扣除税费与通胀。本页为数学模型演示，非收益承诺，结果与真实投资表现无关。
   </footer></div>
   </section>
@@ -594,6 +679,8 @@
   var odo=$('odometer'),dec=$('decimals'),gain=$('gain'),
       multiple=$('multiple'),investedEl=$('invested'),
       bars=$('bars'),baseline=$('baseline'),axisEnd=$('axisEnd');
+  // 供通胀换算 / 定投对比模块读取的最近一次结果
+  var lastFinal=0,lastInvested=0,lastYears=0;
 
   function clamp(v,lo,hi){return Math.min(hi,Math.max(lo,v));}
   function fmtInt(n){return Math.round(n).toLocaleString('en-US');}
@@ -603,16 +690,17 @@
     var pct=(range.value-range.min)/(range.max-range.min)*100;
     range.style.setProperty('--fill',pct+'%');
   }
+  function numOr(v,fallback){var n=parseFloat(v);return isNaN(n)?fallback:n;}
   function syncGroup(inputs,ranges){
     inputs.forEach(function(inp,idx){
       var r=ranges[idx];
-      r.value=clamp(parseFloat(inp.value)||+r.min,+r.min,+r.max);
+      r.value=clamp(numOr(inp.value,+r.min),+r.min,+r.max);
       fillTrack(r);
     });
   }
   function normalize(el){
     var lo=+el.min,hi=+el.max,step=parseFloat(el.step)||1;
-    var v=clamp(parseFloat(el.value)||lo,lo,hi);
+    var v=clamp(numOr(el.value,lo),lo,hi);
     el.value=step<1?(Math.round(v*10)/10):Math.round(v);
   }
 
@@ -661,32 +749,38 @@
     while(odo.children.length>chars.length){odo.removeChild(odo.lastChild);slots.pop();}
   }
 
-  // 第 y 年末的账户金额与累计投入
+  // 第 y 年末的账户金额与累计投入（支持负收益率）
   function stateAt(y){
     if(mode==='compound'){
       var p=clamp(parseFloat(cP.value)||0,+cP.min,+cP.max);
-      var r=clamp(parseFloat(cR.value)||0,0,30)/100;
+      var r=clamp(parseFloat(cR.value)||0,-30,30)/100;
       return {amt:p*Math.pow(1+r,y),invested:p};
     }
     var pm=clamp(parseFloat(dP.value)||0,+dP.min,+dP.max);
-    var r2=clamp(parseFloat(dR.value)||0,0,30)/100;
+    var r2=clamp(parseFloat(dR.value)||0,-30,30)/100;
     var n=PERIODS[freq];
-    var i=r2/n;
+    var i=r2/n;                       // 每期利率，可为负
     var count=n*y;
-    var amt=i>0?pm*(Math.pow(1+i,count)-1)/i:pm*count;
+    // 普通年金终值：i 为正或为负都适用；仅当 i 近似为 0 时用累计投入
+    var amt=Math.abs(i)>1e-10 ? pm*(Math.pow(1+i,count)-1)/i : pm*count;
     return {amt:amt,invested:pm*count};
   }
 
   function renderBars(years,finalAmt,finalInvested){
-    baseline.style.bottom=(finalInvested/finalAmt*100)+'%';
+    // 分母取"投入"与"终值"中较大者，避免亏损时比例溢出 >100%
+    var denom=Math.max(finalAmt,finalInvested,1);
+    var isLoss=finalAmt<finalInvested;
+    baseline.style.bottom=clamp(finalInvested/denom*100,0,100)+'%';
     bars.querySelectorAll('.bar').forEach(function(b){b.remove();});
     for(var y=1;y<=years;y++){
       var st=stateAt(y);
       var b=document.createElement('div');b.className='bar';
-      var g=document.createElement('div');g.className='g';
+      var g=document.createElement('div');g.className='g'+(isLoss?' loss':'');
       var pp=document.createElement('div');pp.className='p';
-      g.style.height=Math.max(0,(st.amt-st.invested)/finalAmt*100)+'%';
-      pp.style.height=Math.max(0,st.invested/finalAmt*100)+'%';
+      var gainH=isLoss?Math.max(0,(st.invested-st.amt)/denom*100)
+                       :Math.max(0,(st.amt-st.invested)/denom*100);
+      g.style.height=clamp(gainH,0,100)+'%';
+      pp.style.height=clamp(st.invested/denom*100,0,100)+'%';
       b.appendChild(g);b.appendChild(pp);
       bars.insertBefore(b,baseline);
     }
@@ -701,14 +795,18 @@
     var years=Math.round(clamp(parseFloat(inputs[2].value)||1,1,100));
     var st=stateAt(years);
     var finalAmt=st.amt, totalInvested=st.invested;
-    if(finalAmt<=0) finalAmt=0;
+    if(finalAmt<0) finalAmt=0;
+    lastFinal=finalAmt; lastInvested=totalInvested; lastYears=years;
     var whole=Math.floor(finalAmt);
     var cents=Math.round((finalAmt-whole)*100);
     if(cents===100){whole+=1;cents=0;}
     renderOdometer(fmtInt(whole));
     dec.textContent='.'+String(cents).padStart(2,'0');
     var profit=finalAmt-totalInvested;
-    gain.textContent='+'+(profit>=10000?fmtInt(profit):fmt(profit));
+    var loss=profit<0;
+    gain.textContent=(loss?'−':'+')+(Math.abs(profit)>=10000?fmtInt(Math.abs(profit)):fmt(Math.abs(profit)));
+    gain.classList.toggle('up',!loss);
+    gain.classList.toggle('down',loss);
     multiple.textContent=(totalInvested>0?(finalAmt/totalInvested).toFixed(2):'0.00')+' 倍';
     investedEl.textContent=fmtInt(totalInvested);
     [gain,multiple,investedEl].forEach(function(el){
@@ -717,6 +815,48 @@
       el.classList.toggle('len18',n>17);
     });
     renderBars(years,finalAmt,totalInvested);
+    $('scaleNote').textContent=loss
+      ? (mode==='dca'?'下段黄铜为累计投入，上段绿色为亏损':'下段黄铜为本金，上段绿色为亏损')
+      : (mode==='dca'?'下段黄铜为累计投入，上段红色为收益':'下段黄铜为本金，上段红色为收益');
+    updateInflation();
+    updateCompare();
+  }
+
+  // ===== 通胀购买力换算 =====
+  function updateInflation(){
+    var inf=clamp(numOr($('infRate').value,0),0,20)/100;
+    var real=lastFinal/Math.pow(1+inf,lastYears);
+    var erode=lastFinal-real;
+    var pct=lastFinal>0?(erode/lastFinal*100):0;
+    $('inflResult').innerHTML=
+      '名义到期 <b>¥'+fmtInt(lastFinal)+'</b>，按年通胀 <b>'+(inf*100).toFixed(1)+'%</b> 计，'+lastYears+' 年后折合今天的购买力约 <b>¥'+fmtInt(real)+'</b>，'+
+      '购买力损失 <b class="loss">¥'+fmtInt(erode)+'（'+pct.toFixed(1)+'%）</b>。';
+  }
+
+  // ===== 两种定投方案对比 =====
+  function dcaAmount(pm,ratePct,years){
+    var r=clamp(ratePct,-30,30)/100;
+    var n=PERIODS[freq];
+    var i=r/n, count=n*years;
+    var amt=Math.abs(i)>1e-10?pm*(Math.pow(1+i,count)-1)/i:pm*count;
+    return {amt:amt,invested:pm*count};
+  }
+  function updateCompare(){
+    var aP=clamp(numOr(dP.value,1),+dP.min,+dP.max);
+    var aR=clamp(numOr(dR.value,0),-30,30);
+    var aY=Math.round(clamp(numOr(dY.value,1),1,100));
+    var bP=clamp(numOr($('cbP').value,1),+ $('cbP').min,+ $('cbP').max);
+    var bR=clamp(numOr($('cbR').value,0),-30,30);
+    var bY=Math.round(clamp(numOr($('cbY').value,1),1,100));
+    var A=dcaAmount(aP,aR,aY), B=dcaAmount(bP,bR,bY);
+    $('cmpAFinal').textContent='¥'+fmtInt(A.amt);
+    $('cmpAInvested').textContent='¥'+fmtInt(A.invested);
+    var aGain=A.amt-A.invested;
+    $('cmpAGain').textContent=(aGain<0?'−':'+')+'¥'+fmtInt(Math.abs(aGain));
+    $('cmpBFinal').textContent='¥'+fmtInt(B.amt);
+    var d=B.amt-A.amt;
+    var cls=d>=0?'up':'down';
+    $('cmpDelta').innerHTML='到期金额差额（乙 − 甲）：<b class="'+cls+'">'+(d>=0?'+':'−')+'¥'+fmtInt(Math.abs(d))+'</b>';
   }
 
   function setMode(next){
@@ -774,8 +914,19 @@
     setFreq('month');calculate();
   });
 
+  // 扩展模块事件
+  var inf=$('infRate'), infR=$('infRateRange');
+  inf.addEventListener('input',function(){infR.value=clamp(numOr(inf.value,0),0,20);fillTrack(infR);updateInflation();});
+  inf.addEventListener('change',function(){inf.value=clamp(numOr(inf.value,0),0,20);infR.value=inf.value;fillTrack(infR);updateInflation();});
+  infR.addEventListener('input',function(){inf.value=infR.value;fillTrack(infR);updateInflation();});
+  [$('cbP'),$('cbR'),$('cbY')].forEach(function(el){
+    el.addEventListener('input',updateCompare);
+    el.addEventListener('change',function(){normalize(el);updateCompare();});
+  });
+
   syncGroup([cP,cR,cY],[cPR,cRR,cYR]);
   syncGroup([dP,dR,dY],[dPR,dRR,dYR]);
+  fillTrack(infR);
   calculate();
 })();
 </script>

@@ -261,6 +261,9 @@
     .tech-explain{margin-left:0}
     .extras{grid-template-columns:1fr}
     .cmp-grid{grid-template-columns:1fr 1fr}
+    .strategy-note{font-size:11px}
+    .strategy-table{font-size:11px}
+    .strategy-h2{font-size:13px}
   }
 
   /* ===== 三页签外壳 ===== */
@@ -450,6 +453,59 @@
     border-bottom:1px solid var(--brass-dim);text-align:left;
   }
   .group-row td span{float:right;font-family:ui-monospace,Consolas,monospace;font-weight:600}
+
+  /* ===== 长远策略 ===== */
+  .strategy-scroll{flex:1;min-height:0;overflow:auto;padding-right:4px}
+  .strategy-block{margin-bottom:16px}
+  .strategy-h2{
+    display:flex;align-items:center;gap:9px;margin:0 0 7px;
+    font-size:14px;font-weight:700;color:var(--brass-hi);letter-spacing:.04em;
+  }
+  .strategy-num{
+    flex:0 0 auto;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;
+    border:1px solid var(--brass-dim);color:var(--brass);font-size:12px;border-radius:2px;
+    background:rgba(201,169,106,.08);
+  }
+  .strategy-note{margin:0 0 8px;font-size:12px;color:var(--muted);line-height:1.65}
+  .strategy-table-wrap{overflow:auto;border:1px solid var(--rule);background:var(--ink-2)}
+  .strategy-table{width:100%;border-collapse:collapse;font-size:12px;min-width:560px}
+  .strategy-table th{
+    position:sticky;top:0;z-index:1;background:var(--ink-3);color:var(--brass);font-weight:600;
+    letter-spacing:.05em;text-align:center;padding:7px 10px;border-bottom:1px solid var(--brass-dim);white-space:nowrap;
+  }
+  .strategy-table th:first-child{text-align:left}
+  .strategy-table td{
+    padding:6px 10px;border-bottom:.5px solid var(--rule);text-align:center;color:var(--paper);
+    line-height:1.5;vertical-align:middle;
+  }
+  .strategy-table tbody tr:last-child td{border-bottom:0}
+  .strategy-table td.tier-cell{text-align:left;white-space:nowrap;border-left:3px solid transparent}
+  .strategy-table td.tier-cell b{color:var(--brass-hi);font-size:12px}
+  .strategy-table td.tier-cell span{display:block;font-size:10px;color:var(--muted);font-family:ui-monospace,Consolas,monospace;margin-top:1px}
+  .strategy-table td.dim{color:var(--muted)}
+  .pos-chip{
+    display:inline-block;padding:2px 8px;border:1px solid var(--brass-dim);border-radius:3px;
+    font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  /* 估值分档配色：高估偏红、正常黄铜、低估偏绿（涨红跌绿习惯） */
+  .strategy-table tr.v-high td.tier-cell{border-left-color:var(--gain);background:linear-gradient(90deg,rgba(214,80,58,.12),transparent 60%)}
+  .strategy-table tr.v-high .pos-chip{color:#E0523B;border-color:rgba(224,82,59,.5)}
+  .strategy-table tr.v-mid td.tier-cell{border-left-color:#C98A4B;background:linear-gradient(90deg,rgba(201,138,75,.1),transparent 60%)}
+  .strategy-table tr.v-normal td.tier-cell{border-left-color:var(--brass);background:linear-gradient(90deg,rgba(201,169,106,.12),transparent 60%)}
+  .strategy-table tr.v-low td.tier-cell{border-left-color:var(--loss);background:linear-gradient(90deg,rgba(63,163,122,.12),transparent 60%)}
+  .strategy-table tr.v-low .pos-chip{color:#4FB38A;border-color:rgba(63,163,122,.5)}
+  .strategy-table tr.v-lowest td.tier-cell{border-left-color:#2E8B66;background:linear-gradient(90deg,rgba(46,139,102,.2),transparent 65%)}
+  .strategy-table tr.v-lowest .pos-chip{color:#5FC49B;border-color:rgba(46,139,102,.6);font-weight:700}
+  /* 记录表 */
+  .strategy-table.log-table td{text-align:left;font-variant-numeric:tabular-nums}
+  .strategy-table.log-table td:first-child,.strategy-table.log-table th:first-child{width:30%}
+  .strategy-table.log-table td.log-k{color:var(--brass);font-weight:600}
+  .strategy-table.log-table td .log-sub{display:block;font-size:10px;color:var(--muted);margin-top:2px;line-height:1.4}
+  .strategy-footnote{
+    margin:8px 0 0;padding-left:8px;border-left:2px solid var(--brass-dim);
+    font-size:11px;color:var(--muted);line-height:1.7;
+  }
+  .strategy-footnote span{color:var(--brass);font-weight:700;margin-right:5px}
   @media (max-width:1000px){
     .hold-top{grid-template-columns:1fr}
     .hold-summary{grid-template-columns:repeat(2,1fr)}
@@ -488,6 +544,7 @@
     <button class="top-tab active" type="button" data-tab="jiaxun" aria-pressed="true">长远家训</button>
     <button class="top-tab" type="button" data-tab="caishang" aria-pressed="false">长远财商</button>
     <button class="top-tab" type="button" data-tab="holdings" aria-pressed="false">长远持仓</button>
+    <button class="top-tab" type="button" data-tab="strategy" aria-pressed="false">长远策略</button>
   </nav>
   <section id="tab-jiaxun" class="tab-view active" aria-label="长远家训">
     <div class="jiaxun-wrap">
@@ -707,6 +764,62 @@
         <thead><tr><th>行业 / 标的</th><th>代码</th><th>成本价</th><th>现价</th><th>盈亏</th><th>收益率</th><th>仓位</th></tr></thead>
         <tbody id="holdBody"></tbody>
       </table>
+    </div>
+  </section>
+
+  <section id="tab-strategy" class="tab-view" aria-label="长远策略">
+    <header class="hold-head">
+      <h1>长远策略</h1>
+      <p class="lede">标普500 · 沪深300 买卖纪律　／　做时间的朋友，按纪律行动</p>
+      <p class="demo-note">方法演示 · 不构成任何投资建议</p>
+    </header>
+    <div class="demo-banner" role="note">
+      <span class="demo-banner-tag">纪律</span>
+      <span class="demo-banner-text"><strong>这是一套估值定投纪律的学习示例。</strong>表中阈值、分位与仓位为方法演示，估值数据会随时间变化，不构成任何买卖建议或收益承诺。</span>
+    </div>
+
+    <div class="strategy-scroll">
+      <div class="strategy-block">
+        <h2 class="strategy-h2"><span class="strategy-num">一</span>估值分档与买卖纪律</h2>
+        <p class="strategy-note">PE 采用同一数据源的 TTM 数据（以股叉叉数值为依据，财经 M 平方与雪球交叉验证；各平台数据有出入，±1 个点即可）。</p>
+        <div class="strategy-table-wrap">
+          <table class="strategy-table disc-table">
+            <thead><tr><th>状态与10年分位</th><th>标普PE参考</th><th>沪深PE参考</th><th>标普/沪深仓位</th><th>储备金动作</th></tr></thead>
+            <tbody>
+              <tr class="v-high"><td rowspan="3" class="tier-cell"><b>极度高估</b><span>＞90%</span></td><td>≥50</td><td>≥25</td><td><span class="pos-chip">10%核心仓</span></td><td class="dim">—</td></tr>
+              <tr class="v-high"><td>≥42</td><td>≥20</td><td><span class="pos-chip">50%核心仓</span></td><td class="dim">—</td></tr>
+              <tr class="v-high"><td>≥37.5</td><td>≥18</td><td><span class="pos-chip">70%核心仓</span></td><td class="dim">—</td></tr>
+              <tr class="v-mid"><td class="tier-cell"><b>明显高估</b><span>80%～90%</span></td><td>30～37.5</td><td>16～18</td><td>不动</td><td class="dim">—</td></tr>
+              <tr class="v-mid"><td class="tier-cell"><b>正常偏贵</b><span>60%～80%</span></td><td>25～30</td><td>12.5～16</td><td>不动</td><td class="dim">—</td></tr>
+              <tr class="v-normal"><td class="tier-cell"><b>正常</b><span>40%～60%</span></td><td>≤25</td><td>≤12.5</td><td><span class="pos-chip">30%</span></td><td>次月执行下一阶段定投</td></tr>
+              <tr class="v-low"><td class="tier-cell"><b>开始低估</b><span>20%～40%</span></td><td>≤23</td><td>≤11</td><td><span class="pos-chip">50%</span></td><td>可用初始储备金 10%</td></tr>
+              <tr class="v-low"><td class="tier-cell"><b>明显低估</b><span>10%～20%</span></td><td>≤21</td><td>≤10</td><td><span class="pos-chip">70%</span></td><td>可用初始储备金 20%</td></tr>
+              <tr class="v-low"><td class="tier-cell"><b>极度低估</b><span>＜10%</span></td><td>≤19</td><td>≤9</td><td><span class="pos-chip">90%</span></td><td class="dim">—</td></tr>
+              <tr class="v-lowest"><td class="tier-cell"><b>历史极端</b><span>近历史最低</span></td><td>≤17</td><td>≤8</td><td><span class="pos-chip">100%</span></td><td>最后储备分 3～6 月投入</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="strategy-footnote"><span>注</span>1. 在对应买点附近横盘则执行下一阶段的 2 年定投计划。<br>2. 关于卖出，原则上不卖出。<br>3. 估值就是比较。</p>
+      </div>
+
+      <div class="strategy-block">
+        <h2 class="strategy-h2"><span class="strategy-num">二</span>每月一次执行流程</h2>
+        <p class="strategy-note">固定每月第一个交易日检查，使用最近可得且有日期的数据：记录 PE-TTM、近 10 年 PE 分位、PB、参考高点跌幅、现金余额与本月投入额。决定后按计划执行，避免因日常新闻反复改动。</p>
+        <p class="strategy-note">每年复核一次数据口径、估值参考区间、两指数分配比例和现金预算，记录调整理由，不因为短期涨跌随意改变阈值。</p>
+        <div class="strategy-table-wrap">
+          <table class="strategy-table log-table">
+            <thead><tr><th>记录项目</th><th>标普500</th><th>沪深300</th></tr></thead>
+            <tbody>
+              <tr><td class="log-k">数据日期与来源</td><td>10月5日 · 财经M平方</td><td>10月5日 · 东方财富</td></tr>
+              <tr><td class="log-k">PE-TTM 及10年分位</td><td>26.34 · 56.8%<span class="log-sub">百分位来自雪球</span></td><td>13.2 · 69.22%</td></tr>
+              <tr><td class="log-k">PB 与参考高点跌幅</td><td>5.51 · 93.21%<span class="log-sub">雪球；科技类公司占比升高，必然导致市净率逐步升高</span></td><td>1.39 · 53.14%</td></tr>
+              <tr><td class="log-k">剩余储备及已触发档位</td><td>100% - 0</td><td>100% - 0</td></tr>
+              <tr><td class="log-k">下一触发档位及计划额度</td><td>7329 ~ 30%</td><td>4125 ~ 30%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="strategy-footnote"><span>说明</span>上表为一次检查的填写示例，数值仅作格式演示，不代表当前估值或真实持仓。</p>
+      </div>
     </div>
   </section>
 </div>

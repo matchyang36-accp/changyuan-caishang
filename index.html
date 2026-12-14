@@ -396,6 +396,22 @@
   .hold-head .lede{color:var(--muted);font-size:12px;margin:0;line-height:1.5}
   .hold-head .stamp{color:var(--brass);font-family:ui-monospace,Consolas,monospace}
   .demo-note{display:inline-block;margin:6px 0 0;padding:3px 9px;border:1px solid var(--brass-dim);border-radius:4px;color:var(--brass-hi);font-size:11px;letter-spacing:.03em;line-height:1.4}
+  .demo-banner{
+    flex:0 0 auto;display:flex;align-items:flex-start;gap:10px;margin:2px 0 9px;
+    border:1px solid var(--brass-dim);border-left:3px solid var(--brass);
+    background:linear-gradient(90deg,rgba(201,169,106,.14),rgba(201,169,106,.03));
+    padding:8px 12px;line-height:1.55;
+  }
+  .demo-banner-tag{
+    flex:0 0 auto;font-size:11px;letter-spacing:.16em;color:var(--ink);background:var(--brass);
+    padding:2px 8px;border-radius:3px;font-weight:700;
+  }
+  .demo-banner-text{font-size:12px;color:var(--paper)}
+  .demo-banner-text strong{color:var(--brass-hi)}
+  .hold-meta{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+  .hold-meta .meta-k{color:var(--brass-dim)}
+  .hold-meta .stale{color:var(--gain)}
+  .hold-meta .fresh{color:var(--loss)}
   .hold-top{flex:0 0 auto;display:grid;grid-template-columns:1fr auto;gap:14px;margin-bottom:9px;align-items:stretch}
   .hold-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
   .hcard{border:1px solid var(--rule);background:var(--ink-2);padding:8px 12px;display:flex;flex-direction:column;gap:3px;justify-content:center;min-width:0}
@@ -403,7 +419,9 @@
   .hcard .v{font-family:ui-monospace,Consolas,monospace;font-size:clamp(15px,1.7vw,22px);color:var(--brass-hi);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .hcard .v.up{color:#E0523B}
   .hcard .v.down{color:#3FA37A}
-  .hold-donut{display:flex;align-items:center;gap:12px;border:1px solid var(--rule);background:var(--ink-2);padding:7px 12px}
+  .hold-donut{display:flex;flex-direction:column;justify-content:center;gap:5px;border:1px solid var(--rule);background:var(--ink-2);padding:7px 12px}
+  .donut-main{display:flex;align-items:center;gap:12px}
+  .donut-caption{font-size:10px;color:var(--brass-dim);line-height:1.4;letter-spacing:.02em}
   .donut-ring{width:58px;height:58px;flex:0 0 auto;border-radius:50%;position:relative;background:conic-gradient(var(--brass-dim) 0 100%)}
   .donut-ring::after{content:"";position:absolute;inset:15px;border-radius:50%;background:var(--ink-2)}
   .donut-legend{display:grid;grid-template-columns:auto auto;gap:2px 12px;font-size:11px;color:var(--paper);white-space:nowrap}
@@ -435,6 +453,31 @@
   @media (max-width:1000px){
     .hold-top{grid-template-columns:1fr}
     .hold-summary{grid-template-columns:repeat(2,1fr)}
+  }
+  /* 手机端：持仓表格改卡片式，逐字段带标签 */
+  @media (max-width:640px){
+    .hold-table-wrap{overflow:visible;border:0;background:transparent}
+    .hold-table,.hold-table tbody,.hold-table tr,.hold-table td{display:block;width:100%;height:auto}
+    .hold-table thead{display:none}
+    .hold-table tbody tr:not(.group-row){
+      border:1px solid var(--rule);background:var(--ink-2);margin-bottom:8px;padding:6px 10px 8px;
+    }
+    .hold-table tbody tr:not(.group-row) td{
+      border:0;padding:3px 0;text-align:right;white-space:normal;
+      display:flex;justify-content:space-between;align-items:center;gap:12px;
+    }
+    .hold-table td::before{
+      content:attr(data-label);flex:0 0 auto;font-size:11px;color:var(--muted);
+      font-weight:400;font-family:inherit;letter-spacing:.06em;
+    }
+    .hold-table td.name{
+      font-size:14px;border-bottom:1px solid var(--rule);margin-bottom:3px;padding-bottom:6px;
+    }
+    .hold-table td.name::before{display:none}
+    .hold-table td.code{font-size:11px}
+    .hold-table .ratio{justify-content:flex-end}
+    .hold-table .ratio i{width:56px}
+    .group-row td{padding:6px 10px;margin-bottom:2px}
   }
   @media (prefers-reduced-motion:reduce){.strip{transition:none}}
 </style>
@@ -637,8 +680,13 @@
     <header class="hold-head">
       <h1>长远持仓</h1>
       <p class="lede"><span class="stamp" id="holdStamp"></span></p>
-      <p class="demo-note">演示数据 · 不构成任何投资建议</p>
+      <p class="demo-note" id="demoNote">演示数据 · 不构成任何投资建议</p>
     </header>
+    <div class="demo-banner" role="note">
+      <span class="demo-banner-tag">演示</span>
+      <span class="demo-banner-text"><strong>本页为功能演示，非真实资产。</strong>所有持仓、成本与盈亏仅用于展示计算与图表效果，不构成任何投资建议或收益承诺。</span>
+    </div>
+    <div class="hold-meta" id="holdMeta"></div>
     <div class="hold-top">
       <div class="hold-summary">
         <div class="hcard"><span class="k">组合总盈亏</span><span class="v" id="hProfit">—</span></div>
@@ -647,8 +695,11 @@
         <div class="hcard"><span class="k">收益率</span><span class="v" id="hTotalRate">—</span></div>
       </div>
       <div class="hold-donut">
-        <div class="donut-ring" id="donutRing"></div>
-        <div class="donut-legend" id="donutLegend"></div>
+        <div class="donut-main">
+          <div class="donut-ring" id="donutRing"></div>
+          <div class="donut-legend" id="donutLegend"></div>
+        </div>
+        <div class="donut-caption">模拟资产配置比例，仅为功能演示，不构成仓位建议</div>
       </div>
     </div>
     <div class="hold-table-wrap">
@@ -1068,7 +1119,7 @@ window.CLOUD_CONFIG = {
   var body=document.getElementById('holdBody');
   if(!body) return;
   var FALLBACK={
-  "updated_at": "2026-12-13 23:45:30",
+  "updated_at": "2026-12-14 09:25:28",
   "source": "腾讯财经公开行情",
   "note": "演示数据，不构成任何投资建议；成本价与数量固定，现价、盈亏、收益率、仓位按最新行情自动重算",
   "colors": {
@@ -1089,24 +1140,24 @@ window.CLOUD_CONFIG = {
       "name": "贵州茅台",
       "code": "600519",
       "cost": 1350.116,
-      "price": 1542.0,
+      "price": 1535.0,
       "qty": 300,
-      "market": 462600.0,
-      "pl": 57565.2,
-      "rate": 14.21,
-      "weight": 46.06
+      "market": 460500.0,
+      "pl": 55465.2,
+      "rate": 13.69,
+      "weight": 45.89
     },
     {
       "group": "白酒II",
       "name": "山西汾酒",
       "code": "600809",
       "cost": 188.012,
-      "price": 154.7,
+      "price": 152.5,
       "qty": 600,
-      "market": 92820.0,
-      "pl": -19987.2,
-      "rate": -17.72,
-      "weight": 9.24
+      "market": 91500.0,
+      "pl": -21307.2,
+      "rate": -18.89,
+      "weight": 9.12
     },
     {
       "group": "其他",
@@ -1118,31 +1169,31 @@ window.CLOUD_CONFIG = {
       "market": 282438.27,
       "pl": 133398.46,
       "rate": 89.51,
-      "weight": 28.12
+      "weight": 28.15
     },
     {
       "group": "其他",
       "name": "中概互联ETF",
       "code": "513050",
       "cost": 1.267,
-      "price": 0.874,
+      "price": 0.89,
       "qty": 155037,
-      "market": 135502.34,
-      "pl": -60929.54,
-      "rate": -31.02,
-      "weight": 13.49
+      "market": 137982.93,
+      "pl": -58448.95,
+      "rate": -29.76,
+      "weight": 13.75
     },
     {
       "group": "广告营销",
       "name": "分众传媒",
       "code": "002027",
       "cost": 6.478,
-      "price": 5.66,
+      "price": 5.64,
       "qty": 3100,
-      "market": 17546.0,
-      "pl": -2535.8,
-      "rate": -12.63,
-      "weight": 1.75
+      "market": 17484.0,
+      "pl": -2597.8,
+      "rate": -12.94,
+      "weight": 1.74
     },
     {
       "group": "现金",
@@ -1158,15 +1209,15 @@ window.CLOUD_CONFIG = {
     }
   ],
   "summary": {
-    "total_pl": 107511.12,
+    "total_pl": 106509.71,
     "win": 2,
     "loss": 3,
     "top_group": "白酒II",
-    "top_weight": 55.3,
+    "top_weight": 55.01,
     "cash": 1.35,
-    "total_market": 1004419.43,
+    "total_market": 1003418.02,
     "total_cost": 883395.49,
-    "total_rate": 12.17
+    "total_rate": 12.06
   }
 };
   function n(v){return (v===null||v===undefined||v==='')?0:parseFloat(v)||0;}
@@ -1176,10 +1227,31 @@ window.CLOUD_CONFIG = {
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function color(d,g){return (d.colors&&d.colors[g])||'#C9A96A';}
 
-  function render(d){
+  function freshness(ts){
+    // 返回 {label,cls}：按更新时间距今判断数据新旧，避免旧价格看起来像实时
+    if(!ts) return {label:'更新时间未知',cls:'stale'};
+    var t=new Date(String(ts).replace(/-/g,'/'));
+    if(isNaN(t.getTime())) return {label:'更新时间格式异常',cls:'stale'};
+    var days=(Date.now()-t.getTime())/86400000;
+    if(days<0) return {label:'时间异常',cls:'stale'};
+    if(days<1)  return {label:'当日数据',cls:'fresh'};
+    if(days<3)  return {label:'最近更新（'+Math.floor(days)+' 天前）',cls:''};
+    return {label:'数据已超过 '+Math.floor(days)+' 天未更新，仅作演示',cls:'stale'};
+  }
+  function render(d,isOffline){
     if(!d||!d.items||!d.items.length) return;
     var sm=d.summary||{};
-    document.getElementById('holdStamp').textContent='数据更新：'+esc(d.updated_at||'—');
+    var fr=freshness(d.updated_at);
+    document.getElementById('holdStamp').textContent='最近一次成功更新：'+esc(d.updated_at||'—');
+    var meta=document.getElementById('holdMeta');
+    if(meta){
+      var src=esc(d.source||'行情源未标注');
+      var note=esc(d.note||'');
+      meta.innerHTML=
+        '<span><span class="meta-k">行情来源：</span>'+src+'</span>'+
+        '<span><span class="meta-k">数据状态：</span><span class="'+fr.cls+'">'+esc(fr.label)+(isOffline?'（离线快照）':'')+'</span></span>'+
+        (note?'<span style="flex-basis:100%"><span class="meta-k">说明：</span>'+note+'</span>':'');
+    }
     var hp=document.getElementById('hProfit');
     hp.textContent=signedMoney(sm.total_pl);hp.className='v '+(n(sm.total_pl)>=0?'up':'down');
     document.getElementById('hWinLoss').textContent=(sm.win||0)+' / '+(sm.loss||0);
@@ -1205,13 +1277,13 @@ window.CLOUD_CONFIG = {
       var cash=(g==='现金'), pl=n(x.pl), rate=n(x.rate), w=n(x.weight), cls=pl>=0?'up':'down';
       var tr=document.createElement('tr');
       tr.innerHTML=
-        '<td class="name">'+esc(x.name)+'</td>'+
-        '<td class="code">'+esc(x.code||'—')+'</td>'+
-        '<td>'+(cash?'<span class="dim">—</span>':n(x.cost).toLocaleString('zh-CN',{minimumFractionDigits:3,maximumFractionDigits:3}))+'</td>'+
-        '<td>'+(cash?'<span class="dim">—</span>':n(x.price).toLocaleString('zh-CN',{minimumFractionDigits:3,maximumFractionDigits:3}))+'</td>'+
-        '<td class="'+(cash?'dim':cls)+'">'+(cash?'—':signedMoney(pl))+'</td>'+
-        '<td class="'+(cash?'dim':cls)+'">'+(cash?'—':signedPct(rate))+'</td>'+
-        '<td><span class="ratio"><span>'+w.toFixed(2)+'%</span><i><b style="width:'+Math.min(100,w*2).toFixed(1)+'%"></b></i></span></td>';
+        '<td class="name" data-label="标的">'+esc(x.name)+'</td>'+
+        '<td class="code" data-label="代码">'+esc(x.code||'—')+'</td>'+
+        '<td data-label="成本价">'+(cash?'<span class="dim">—</span>':n(x.cost).toLocaleString('zh-CN',{minimumFractionDigits:3,maximumFractionDigits:3}))+'</td>'+
+        '<td data-label="现价">'+(cash?'<span class="dim">—</span>':n(x.price).toLocaleString('zh-CN',{minimumFractionDigits:3,maximumFractionDigits:3}))+'</td>'+
+        '<td class="'+(cash?'dim':cls)+'" data-label="盈亏">'+(cash?'—':signedMoney(pl))+'</td>'+
+        '<td class="'+(cash?'dim':cls)+'" data-label="收益率">'+(cash?'—':signedPct(rate))+'</td>'+
+        '<td data-label="仓位"><span class="ratio"><span>'+w.toFixed(2)+'%</span><i><b style="width:'+Math.min(100,w*2).toFixed(1)+'%"></b></i></span></td>';
       body.appendChild(tr);
     });
 
@@ -1224,11 +1296,12 @@ window.CLOUD_CONFIG = {
     leg.innerHTML=order.map(function(g){return '<span><i style="background:'+color(d,g)+'"></i>'+esc(g)+'</span><b>'+n(groups[g]).toFixed(2)+'%</b>';}).join('');
   }
 
-  render(FALLBACK);
+  render(FALLBACK,true);
   fetch('holdings.json?t='+Date.now()).then(function(r){
     if(!r.ok)throw new Error('bad status');return r.json();
-  }).then(function(d){if(d&&d.items)render(d);}).catch(function(){
-    document.getElementById('holdStamp').textContent='数据更新：'+esc(FALLBACK.updated_at||'—')+'（离线快照）';
+  }).then(function(d){if(d&&d.items)render(d,false);}).catch(function(){
+    // 抓取失败：保留离线快照，并在状态中明确标注，避免旧价格被误认为实时
+    render(FALLBACK,true);
   });
 })();
 </script>

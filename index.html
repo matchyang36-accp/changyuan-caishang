@@ -761,7 +761,7 @@
     </div>
     <div class="hold-table-wrap">
       <table class="hold-table">
-        <thead><tr><th>行业 / 标的</th><th>代码</th><th>成本价</th><th>现价</th><th>盈亏</th><th>收益率</th><th>仓位</th></tr></thead>
+        <thead><tr><th>行业 / 标的</th><th>代码</th><th>持仓数量</th><th>成本价</th><th>现价</th><th>盈亏</th><th>收益率</th><th>仓位</th></tr></thead>
         <tbody id="holdBody"></tbody>
       </table>
     </div>
@@ -1232,7 +1232,7 @@ window.CLOUD_CONFIG = {
   var body=document.getElementById('holdBody');
   if(!body) return;
   var FALLBACK={
-  "updated_at": "2026-12-14 09:26:12",
+  "updated_at": "2026-12-14 11:24:48",
   "source": "腾讯财经公开行情",
   "note": "演示数据，不构成任何投资建议；成本价与数量固定，现价、盈亏、收益率、仓位按最新行情自动重算",
   "colors": {
@@ -1253,60 +1253,60 @@ window.CLOUD_CONFIG = {
       "name": "贵州茅台",
       "code": "600519",
       "cost": 1350.116,
-      "price": 1535.0,
+      "price": 1547.6,
       "qty": 300,
-      "market": 460500.0,
-      "pl": 55465.2,
-      "rate": 13.69,
-      "weight": 45.89
+      "market": 464280.0,
+      "pl": 59245.2,
+      "rate": 14.63,
+      "weight": 46.04
     },
     {
       "group": "白酒II",
       "name": "山西汾酒",
       "code": "600809",
       "cost": 188.012,
-      "price": 152.5,
+      "price": 153.07,
       "qty": 600,
-      "market": 91500.0,
-      "pl": -21307.2,
-      "rate": -18.89,
-      "weight": 9.12
+      "market": 91842.0,
+      "pl": -20965.2,
+      "rate": -18.58,
+      "weight": 9.11
     },
     {
       "group": "其他",
       "name": "标普500ETF",
       "code": "513500",
       "cost": 1.334,
-      "price": 2.528,
-      "qty": 111724,
-      "market": 282438.27,
-      "pl": 133398.46,
-      "rate": 89.51,
-      "weight": 28.15
+      "price": 2.535,
+      "qty": 111700,
+      "market": 283159.5,
+      "pl": 134151.7,
+      "rate": 90.03,
+      "weight": 28.08
     },
     {
       "group": "其他",
       "name": "中概互联ETF",
       "code": "513050",
-      "cost": 1.267,
+      "cost": 1.266,
       "price": 0.89,
-      "qty": 155037,
-      "market": 137982.93,
-      "pl": -58448.95,
-      "rate": -29.76,
-      "weight": 13.75
+      "qty": 155500,
+      "market": 138395.0,
+      "pl": -58468.0,
+      "rate": -29.7,
+      "weight": 13.72
     },
     {
       "group": "广告营销",
       "name": "分众传媒",
       "code": "002027",
-      "cost": 6.478,
-      "price": 5.64,
-      "qty": 3100,
-      "market": 17484.0,
-      "pl": -2597.8,
-      "rate": -12.94,
-      "weight": 1.74
+      "cost": 6.153,
+      "price": 5.69,
+      "qty": 5400,
+      "market": 30726.0,
+      "pl": -2500.2,
+      "rate": -7.52,
+      "weight": 3.05
     },
     {
       "group": "现金",
@@ -1315,22 +1315,22 @@ window.CLOUD_CONFIG = {
       "cost": null,
       "price": null,
       "qty": null,
-      "market": 13512.82,
+      "market": 44.83,
       "pl": null,
       "rate": null,
-      "weight": 1.35
+      "weight": 0.0
     }
   ],
   "summary": {
-    "total_pl": 106509.71,
+    "total_pl": 111463.5,
     "win": 2,
     "loss": 3,
     "top_group": "白酒II",
-    "top_weight": 55.01,
-    "cash": 1.35,
-    "total_market": 1003418.02,
-    "total_cost": 883395.49,
-    "total_rate": 12.06
+    "top_weight": 55.15,
+    "cash": 0.0,
+    "total_market": 1008447.33,
+    "total_cost": 896939.0,
+    "total_rate": 12.43
   }
 };
   function n(v){return (v===null||v===undefined||v==='')?0:parseFloat(v)||0;}
@@ -1384,7 +1384,7 @@ window.CLOUD_CONFIG = {
       var g=x.group||'未分类';
       if(g!==last){
         var gr=document.createElement('tr');gr.className='group-row';
-        gr.innerHTML='<td colspan="7"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+color(d,g)+';margin-right:7px"></i>'+esc(g)+'<span>'+n(groups[g]).toFixed(2)+'%</span></td>';
+        gr.innerHTML='<td colspan="8"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+color(d,g)+';margin-right:7px"></i>'+esc(g)+'<span>'+n(groups[g]).toFixed(2)+'%</span></td>';
         body.appendChild(gr);last=g;
       }
       var cash=(g==='现金'), pl=n(x.pl), rate=n(x.rate), w=n(x.weight), cls=pl>=0?'up':'down';
@@ -1392,6 +1392,7 @@ window.CLOUD_CONFIG = {
       tr.innerHTML=
         '<td class="name" data-label="标的">'+esc(x.name)+'</td>'+
         '<td class="code" data-label="代码">'+esc(x.code||'—')+'</td>'+
+        '<td data-label="持仓数量">'+(cash||x.qty==null?'<span class="dim">—</span>':Number(x.qty).toLocaleString('zh-CN'))+'</td>'+
         '<td data-label="成本价">'+(cash?'<span class="dim">—</span>':n(x.cost).toLocaleString('zh-CN',{minimumFractionDigits:3,maximumFractionDigits:3}))+'</td>'+
         '<td data-label="现价">'+(cash?'<span class="dim">—</span>':n(x.price).toLocaleString('zh-CN',{minimumFractionDigits:3,maximumFractionDigits:3}))+'</td>'+
         '<td class="'+(cash?'dim':cls)+'" data-label="盈亏">'+(cash?'—':signedMoney(pl))+'</td>'+

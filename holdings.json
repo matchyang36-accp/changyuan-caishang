@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-17 23:16:46",
-  "source": "腾讯财经公开行情",
+  "updated_at": "2026-12-18 23:11:39",
+  "source": "东方财富公开行情",
   "note": "演示数据，不构成任何投资建议；成本价与数量固定，现价、盈亏、收益率、仓位按最新行情自动重算",
   "colors": {
     "白酒II": "#E8CE96",
@@ -20,60 +20,60 @@
       "name": "贵州茅台",
       "code": "600519",
       "cost": 1350.116,
-      "price": 1512.0,
+      "price": 1516.44,
       "qty": 300,
-      "market": 453600.0,
-      "pl": 48565.2,
-      "rate": 11.99,
-      "weight": 45.95
+      "market": 454932.0,
+      "pl": 49897.2,
+      "rate": 12.32,
+      "weight": 45.99
     },
     {
       "group": "白酒II",
       "name": "山西汾酒",
       "code": "600809",
       "cost": 188.012,
-      "price": 146.48,
+      "price": 149.0,
       "qty": 600,
-      "market": 87888.0,
-      "pl": -24919.2,
-      "rate": -22.09,
-      "weight": 8.9
+      "market": 89400.0,
+      "pl": -23407.2,
+      "rate": -20.75,
+      "weight": 9.04
     },
     {
       "group": "其他",
       "name": "标普500ETF",
       "code": "513500",
       "cost": 1.334,
-      "price": 2.518,
+      "price": 2.52,
       "qty": 111700,
-      "market": 281260.6,
-      "pl": 132252.8,
-      "rate": 88.76,
-      "weight": 28.49
+      "market": 281484.0,
+      "pl": 132476.2,
+      "rate": 88.91,
+      "weight": 28.46
     },
     {
       "group": "其他",
       "name": "中概互联ETF",
       "code": "513050",
       "cost": 1.266,
-      "price": 0.864,
+      "price": 0.854,
       "qty": 155500,
-      "market": 134352.0,
-      "pl": -62511.0,
-      "rate": -31.75,
-      "weight": 13.61
+      "market": 132797.0,
+      "pl": -64066.0,
+      "rate": -32.54,
+      "weight": 13.43
     },
     {
       "group": "广告营销",
       "name": "分众传媒",
       "code": "002027",
       "cost": 6.153,
-      "price": 5.56,
+      "price": 5.64,
       "qty": 5400,
-      "market": 30024.0,
-      "pl": -3202.2,
-      "rate": -9.64,
-      "weight": 3.04
+      "market": 30456.0,
+      "pl": -2770.2,
+      "rate": -8.34,
+      "weight": 3.08
     },
     {
       "group": "现金",
@@ -89,14 +89,14 @@
     }
   ],
   "summary": {
-    "total_pl": 90185.6,
+    "total_pl": 92130.0,
     "win": 2,
     "loss": 3,
     "top_group": "白酒II",
-    "top_weight": 54.85,
+    "top_weight": 55.03,
     "cash": 0.0,
-    "total_market": 987169.43,
+    "total_market": 989113.83,
     "total_cost": 896939.0,
-    "total_rate": 10.05
+    "total_rate": 10.27
   }
 }

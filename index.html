@@ -1319,7 +1319,7 @@ window.CLOUD_CONFIG = {
   var body=document.getElementById('holdBody');
   if(!body) return;
   var FALLBACK={
-  "updated_at": "2026-12-25 23:53:48",
+  "updated_at": "2026-12-29 03:19:10",
   "source": "腾讯财经公开行情",
   "note": "演示数据，不构成任何投资建议；成本价与数量固定，现价、盈亏、收益率、仓位按最新行情自动重算",
   "colors": {
@@ -1340,59 +1340,59 @@ window.CLOUD_CONFIG = {
       "name": "贵州茅台",
       "code": "600519",
       "cost": 1350.116,
-      "price": 1531.49,
+      "price": 1528.0,
       "qty": 300,
-      "market": 459447.0,
-      "pl": 54412.2,
-      "rate": 13.43,
-      "weight": 45.43
+      "market": 458400.0,
+      "pl": 53365.2,
+      "rate": 13.18,
+      "weight": 45.67
     },
     {
       "group": "白酒II",
       "name": "山西汾酒",
       "code": "600809",
       "cost": 188.012,
-      "price": 152.88,
+      "price": 153.1,
       "qty": 600,
-      "market": 91728.0,
-      "pl": -21079.2,
-      "rate": -18.69,
-      "weight": 9.07
+      "market": 91860.0,
+      "pl": -20947.2,
+      "rate": -18.57,
+      "weight": 9.15
     },
     {
       "group": "其他",
       "name": "标普500ETF",
       "code": "513500",
       "cost": 1.334,
-      "price": 2.613,
+      "price": 2.578,
       "qty": 111700,
-      "market": 291872.1,
-      "pl": 142864.3,
-      "rate": 95.88,
-      "weight": 28.86
+      "market": 287962.6,
+      "pl": 138954.8,
+      "rate": 93.25,
+      "weight": 28.69
     },
     {
       "group": "其他",
       "name": "中概互联ETF",
       "code": "513050",
       "cost": 1.266,
-      "price": 0.886,
+      "price": 0.87,
       "qty": 155500,
-      "market": 137773.0,
-      "pl": -59090.0,
-      "rate": -30.02,
-      "weight": 13.62
+      "market": 135285.0,
+      "pl": -61578.0,
+      "rate": -31.28,
+      "weight": 13.48
     },
     {
       "group": "广告营销",
       "name": "分众传媒",
       "code": "002027",
       "cost": 6.153,
-      "price": 5.64,
+      "price": 5.6,
       "qty": 5400,
-      "market": 30456.0,
-      "pl": -2770.2,
-      "rate": -8.34,
+      "market": 30240.0,
+      "pl": -2986.2,
+      "rate": -8.99,
       "weight": 3.01
     },
     {
@@ -1409,15 +1409,15 @@ window.CLOUD_CONFIG = {
     }
   ],
   "summary": {
-    "total_pl": 114337.1,
+    "total_pl": 106808.6,
     "win": 2,
     "loss": 3,
     "top_group": "白酒II",
-    "top_weight": 54.5,
+    "top_weight": 54.82,
     "cash": 0.0,
-    "total_market": 1011320.93,
+    "total_market": 1003792.43,
     "total_cost": 896939.0,
-    "total_rate": 12.75
+    "total_rate": 11.91
   }
 };
   function n(v){return (v===null||v===undefined||v==='')?0:parseFloat(v)||0;}
@@ -1511,13 +1511,13 @@ window.CLOUD_CONFIG = {
 /* 长远策略：每月执行记录表——估值数据自动更新，手填字段保留 */
 (function(){
   var STRATEGY_FALLBACK={
-  "updated_at": "2026-12-25 23:53:49",
+  "updated_at": "2026-12-29 03:19:11",
   "source": "蛋卷基金指数估值",
   "note": "日期/PE-TTM/PE十年分位/PB 自动更新；参考高点跌幅、剩余储备及档位为手动填写（更新时保留）",
   "indices": {
     "SP500": {
       "name": "标普500",
-      "date": "12-24",
+      "date": "12-25",
       "pe": 22.55,
       "pe_pct": 23.44,
       "pb": 5.17,
@@ -1526,9 +1526,9 @@ window.CLOUD_CONFIG = {
     },
     "SH000300": {
       "name": "沪深300",
-      "date": "12-25",
+      "date": "12-28",
       "pe": 13.1,
-      "pe_pct": 56.84,
+      "pe_pct": 56.8,
       "pb": 1.36,
       "high_drop": "53.14%",
       "reserve": "100% - 0"

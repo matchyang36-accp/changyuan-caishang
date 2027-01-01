@@ -308,6 +308,8 @@
     .strategy-note{font-size:11px}
     .strategy-table{font-size:11px}
     .strategy-h2{font-size:13px}
+    .top-tab{padding:10px 2px;letter-spacing:.04em;font-size:12px}
+    .rec-grid{grid-template-columns:1fr}
   }
 
   /* ===== 三页签外壳 ===== */
@@ -551,6 +553,29 @@
   }
   .strategy-footnote span{color:var(--brass);font-weight:700;margin-right:5px}
   .strategy-stamp{margin:9px 0 0;font-size:10px;color:var(--brass-dim);font-family:ui-monospace,Consolas,monospace;letter-spacing:.02em}
+
+  /* ===== 长远推荐：家族必读书单 ===== */
+  .rec-grid{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+    flex:0 0 auto;padding-right:4px;
+  }
+  .rec-card{
+    position:relative;display:flex;align-items:baseline;gap:12px;
+    padding:14px 16px 14px 18px;border:1px solid var(--rule);
+    border-left:3px solid var(--brass-dim);background:var(--ink-2);
+    transition:border-color .2s,background .2s;
+  }
+  .rec-card:hover{border-left-color:var(--brass);background:var(--ink-3)}
+  .rec-num{
+    flex:0 0 auto;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;
+    border:1px solid var(--brass-dim);color:var(--brass);font-size:12px;border-radius:2px;
+    background:rgba(201,169,106,.08);font-family:ui-monospace,Consolas,monospace;
+    font-variant-numeric:tabular-nums;
+  }
+  .rec-info{min-width:0}
+  .rec-title{margin:0;font-size:15px;font-weight:600;color:var(--paper);line-height:1.4}
+  .rec-author{margin:4px 0 0;font-size:11px;color:var(--muted);line-height:1.4}
+  .rec-author b{color:var(--brass);font-weight:600}
   @media (max-width:1000px){
     .hold-top{grid-template-columns:1fr}
     .hold-summary{grid-template-columns:repeat(2,1fr)}
@@ -590,6 +615,7 @@
     <button class="top-tab" type="button" data-tab="caishang" aria-pressed="false">长远财商</button>
     <button class="top-tab" type="button" data-tab="holdings" aria-pressed="false">长远持仓</button>
     <button class="top-tab" type="button" data-tab="strategy" aria-pressed="false">长远策略</button>
+    <button class="top-tab" type="button" data-tab="recommend" aria-pressed="false">长远推荐</button>
   </nav>
   <section id="tab-jiaxun" class="tab-view active" aria-label="长远家训">
     <div class="jiaxun-wrap">
@@ -606,10 +632,10 @@
         <div class="tech-entry"><div class="tech-item" role="button" tabindex="0" aria-expanded="false"><span class="tech-num">一</span><span class="tech-text">珍惜身体，热爱生活；</span><span class="tech-caret"></span></div><div class="tech-explain"><p><b>解读</b>身体是一切的本钱。规律作息、坚持运动、保持积极心态，是长期受益的习惯。先照顾好自己，才有能力照顾家人、把事情做长远。</p></div></div>
         <div class="tech-entry"><div class="tech-item" role="button" tabindex="0" aria-expanded="false"><span class="tech-num">二</span><span class="tech-text">人生先立志；</span><span class="tech-caret"></span></div><div class="tech-explain"><p><b>解读</b>志向决定方向。先想清楚要成为什么样的人、往哪里走，行动才有目标，遇到诱惑和挫折时也不容易迷失。</p></div></div>
         <div class="tech-entry"><div class="tech-item" role="button" tabindex="0" aria-expanded="false"><span class="tech-num">三</span><span class="tech-text">自律自强，不自欺；</span><span class="tech-caret"></span></div><div class="tech-explain"><p><b>解读</b>真正的强大来自自我约束。对自己诚实，不掩饰缺点、不为失败找借口，才能持续进步，也才能赢得别人的信任。</p></div></div>
-        <div class="tech-entry"><div class="tech-item" role="button" tabindex="0" aria-expanded="false"><span class="tech-num">四</span><span class="tech-text">不懒惰，不奢侈；</span><span class="tech-caret"></span></div><div class="tech-explain"><p><b>解读</b>勤勉创造财富，节俭守住财富。懒惰让人停滞，奢侈让人透支。把时间和钱用在真正有价值的地方，日子才能越过越稳。</p></div></div>
+        <div class="tech-entry"><div class="tech-item" role="button" tabindex="0" aria-expanded="false"><span class="tech-num">四</span><span class="tech-text">不懒惰，不奢侈；</span><span class="tech-caret"></span></div><div class="tech-explain"><p><b>解读</b>勤勉创造财富，节俭守住财富。懒惰让人停滞，奢侈让人透支。把时间和钱用在真正有价值的地方，日子才能越过越稳。曾国藩讲：戒惰莫过于早起，戒傲莫过于多走路少坐轿</p></div></div>
         <div class="tech-entry"><div class="tech-item" role="button" tabindex="0" aria-expanded="false"><span class="tech-num">五</span><span class="tech-text">待人宽厚守信，不贪不傲，少争是非；</span><span class="tech-caret"></span></div><div class="tech-explain"><p><b>解读</b>宽厚能赢得人心，守信能建立长久的口碑。不贪小便宜、不傲慢自大、少卷入无谓争执，是在为人生积累看不见的资产。</p></div></div>
-        <div class="tech-entry"><div class="tech-item" role="button" tabindex="0" aria-expanded="false"><span class="tech-num">六</span><span class="tech-text">治家孝亲睦亲，读书明理，感恩互助；</span><span class="tech-caret"></span></div><div class="tech-explain"><p><b>解读</b>家是讲爱的地方。孝顺长辈、和睦亲人、读书明理、彼此扶持，家族才能兴旺长久，家风才能代代相传。</p></div></div>
-        <div class="tech-entry"><div class="tech-item" role="button" tabindex="0" aria-expanded="false"><span class="tech-num">七</span><span class="tech-text">做事专心，勇于承担，付出不亚于任何人的努力，永不放弃；</span><span class="tech-caret"></span></div><div class="tech-explain"><p><b>解读</b>专注和担当决定成就的高度。用心做事、敢担责任、坚持到底，付出不亚于任何人的努力——这正是"本分做事"的具体样子。</p></div></div>
+        <div class="tech-entry"><div class="tech-item" role="button" tabindex="0" aria-expanded="false"><span class="tech-num">六</span><span class="tech-text">治家孝亲睦亲，读书明理，感恩互助；</span><span class="tech-caret"></span></div><div class="tech-explain"><p><b>解读</b>家是讲爱的地方，不是讲道理的地方，在家人面前总是证明自己正确是愚蠢的。孝顺长辈、和睦亲人、读书明理、彼此扶持，有能力就多感恩，没能力就少感恩，总归要感恩，家族才能兴旺长久，家风才能代代相传。</p></div></div>
+        <div class="tech-entry"><div class="tech-item" role="button" tabindex="0" aria-expanded="false"><span class="tech-num">七</span><span class="tech-text">做事专心，勇于承担，付出不亚于任何人的努力，永不放弃；</span><span class="tech-caret"></span></div><div class="tech-explain"><p><b>解读</b>专注和担当决定成就的高度。专注是最重要的做事能力。用心做事、敢担责任、坚持到底，付出不亚于任何人的努力——这正是"本分做事"的具体样子。</p></div></div>
         <div class="tech-entry"><div class="tech-item" role="button" tabindex="0" aria-expanded="false"><span class="tech-num">八</span><span class="tech-text">记住资产和负债的区别，每天持续买入资产，远离负债；</span><span class="tech-caret"></span></div><div class="tech-explain"><p><b>解读</b>资产把钱放进你的口袋，负债把钱从你口袋拿走。分清二者，持续买入资产、减少负债，就是"做时间的朋友"的起点，也是财商的第一课。</p></div></div>
         <div class="tech-entry wide"><div class="tech-item" role="button" tabindex="0" aria-expanded="false"><span class="tech-num">九</span><span class="tech-text">成就自己，回馈社会，方得长远。</span><span class="tech-caret"></span></div><div class="tech-explain"><p><b>解读</b>先把自己做好，再力所能及地帮助他人、回馈社会。个人的长远，离不开家庭的教养与社会的善意——成就自己，也成就别人，方能走得长远。</p></div></div>
         </div>
@@ -906,6 +932,37 @@
         </div>
         <p class="strategy-stamp" id="strategyStamp">估值自动更新：—</p>
         <p class="strategy-footnote"><span>说明</span>日期、PE-TTM、近10年分位与 PB 为自动更新的公开估值数据，仅供学习；参考高点跌幅、剩余储备及档位为手动记录。不构成任何投资建议。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-recommend" class="tab-view" aria-label="长远推荐">
+    <header class="hold-head">
+      <h1>长远推荐</h1>
+      <p class="lede">家族必读 10 本书　／　读得慢一点，想得久一点</p>
+      <p class="demo-note">家族书单 · 常读常新</p>
+    </header>
+    <div class="demo-banner" role="note">
+      <span class="demo-banner-tag">书单</span>
+      <span class="demo-banner-text"><strong>这些书不是用来赶进度的，是用来反复翻的。</strong>财商、认知、投资与处世，读一本、琢磨一本、用上一本，比一口气读十本更有用。</span>
+    </div>
+
+    <div class="strategy-scroll">
+      <div class="strategy-block">
+        <h2 class="strategy-h2"><span class="strategy-num">一</span>家族必读 10 本书</h2>
+        <div class="rec-grid">
+          <div class="rec-card"><span class="rec-num">01</span><div class="rec-info"><p class="rec-title">《富爸爸穷爸爸》</p><p class="rec-author">作者：<b>罗伯特清崎</b></p></div></div>
+          <div class="rec-card"><span class="rec-num">02</span><div class="rec-info"><p class="rec-title">《认知觉醒》</p><p class="rec-author">作者：<b>周岭</b></p></div></div>
+          <div class="rec-card"><span class="rec-num">03</span><div class="rec-info"><p class="rec-title">《价值投资实战手册》</p><p class="rec-author">作者：<b>唐朝</b></p></div></div>
+          <div class="rec-card"><span class="rec-num">04</span><div class="rec-info"><p class="rec-title">《巴菲特致股东信》</p><p class="rec-author">全套</p></div></div>
+          <div class="rec-card"><span class="rec-num">05</span><div class="rec-info"><p class="rec-title">《深度工作》</p><p class="rec-author">作者：<b>卡尔 · 纽波特</b></p></div></div>
+          <div class="rec-card"><span class="rec-num">06</span><div class="rec-info"><p class="rec-title">《赢》</p><p class="rec-author">作者：<b>杰克 · 韦尔奇</b></p></div></div>
+          <div class="rec-card"><span class="rec-num">07</span><div class="rec-info"><p class="rec-title">《被讨厌的勇气》</p><p class="rec-author">作者：<b>岸见一郎和古贺史健</b></p></div></div>
+          <div class="rec-card"><span class="rec-num">08</span><div class="rec-info"><p class="rec-title">《一分钟经理人》</p><p class="rec-author">作者：<b>肯·布兰佳与斯宾塞·约翰逊</b></p></div></div>
+          <div class="rec-card"><span class="rec-num">09</span><div class="rec-info"><p class="rec-title">《投资研习录-伯克希尔没有秘密》</p><p class="rec-author">作者：<b>唐朝</b></p></div></div>
+          <div class="rec-card"><span class="rec-num">10</span><div class="rec-info"><p class="rec-title">《毛泽东选集》</p><p class="rec-author">作者：<b>毛泽东</b></p></div></div>
+        </div>
+        <p class="strategy-footnote"><span>注</span>家族必读 10 本，按编号顺序慢慢读、反复读。</p>
       </div>
     </div>
   </section>
@@ -1291,7 +1348,7 @@ window.CLOUD_CONFIG = {
 </script>
 
 <script>
-/* 三页签切换 + 宣纸卡片等比适配 */
+/* 页签切换 + 宣纸卡片等比适配 */
 (function(){
   var tabs=document.querySelectorAll('.top-tab');
   var views=document.querySelectorAll('.tab-view');

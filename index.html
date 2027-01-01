@@ -1377,111 +1377,85 @@ window.CLOUD_CONFIG = {
   var body=document.getElementById('holdBody');
   if(!body) return;
   var FALLBACK={
-  "updated_at": "2027-01-01 00:37:28",
-  "source": "东方财富公开行情",
+  "updated_at": "2027-01-01 21:17:15",
+  "source": "腾讯财经公开行情",
   "note": "演示数据，不构成任何投资建议；成本价与数量固定，现价、盈亏、收益率、仓位按最新行情自动重算",
   "colors": {
-    "白酒II": "#E8CE96",
-    "其他": "#3A6EA5",
-    "广告营销": "#D98C3F",
+    "ETF": "#3A6EA5",
+    "债券": "#D98C3F",
     "现金": "#6B8E7F"
   },
   "order": [
-    "白酒II",
-    "其他",
-    "广告营销",
+    "ETF",
+    "债券",
     "现金"
   ],
   "items": [
     {
-      "group": "白酒II",
-      "name": "贵州茅台",
-      "code": "600519",
-      "cost": 1350.116,
-      "price": 1568.0,
-      "qty": 300,
-      "market": 470400.0,
-      "pl": 65365.2,
-      "rate": 16.14,
-      "weight": 46.36
+      "group": "ETF",
+      "name": "银华日利ETF",
+      "code": "511880",
+      "cost": 100.059,
+      "price": 100.056,
+      "qty": 4000,
+      "market": 400224.0,
+      "pl": -12.0,
+      "rate": -0.0,
+      "weight": 10.0
     },
     {
-      "group": "白酒II",
-      "name": "山西汾酒",
-      "code": "600809",
-      "cost": 188.012,
-      "price": 158.06,
-      "qty": 600,
-      "market": 94836.0,
-      "pl": -17971.2,
-      "rate": -15.93,
-      "weight": 9.35
+      "group": "ETF",
+      "name": "沪深300ETF易方达",
+      "code": "510310",
+      "cost": 3.926,
+      "price": 3.949,
+      "qty": 305000,
+      "market": 1204445.0,
+      "pl": 7015.0,
+      "rate": 0.59,
+      "weight": 30.11
     },
     {
-      "group": "其他",
-      "name": "标普500ETF",
-      "code": "513500",
-      "cost": 1.334,
-      "price": 2.554,
-      "qty": 111700,
-      "market": 285281.8,
-      "pl": 136274.0,
-      "rate": 91.45,
-      "weight": 28.11
+      "group": "ETF",
+      "name": "标普500ETF南方",
+      "code": "513650",
+      "cost": 1.897,
+      "price": 1.894,
+      "qty": 1054000,
+      "market": 1996276.0,
+      "pl": -3162.0,
+      "rate": -0.16,
+      "weight": 49.9
     },
     {
-      "group": "其他",
-      "name": "中概互联ETF",
-      "code": "513050",
-      "cost": 1.266,
-      "price": 0.864,
-      "qty": 155500,
-      "market": 134352.0,
-      "pl": -62511.0,
-      "rate": -31.75,
-      "weight": 13.24
-    },
-    {
-      "group": "广告营销",
-      "name": "分众传媒",
-      "code": "002027",
-      "cost": 6.153,
-      "price": 5.53,
-      "qty": 5400,
-      "market": 29862.0,
-      "pl": -3364.2,
-      "rate": -10.13,
-      "weight": 2.94
-    },
-    {
-      "group": "现金",
-      "name": "现金",
-      "code": "",
-      "cost": null,
-      "price": null,
-      "qty": null,
-      "market": 44.83,
-      "pl": null,
-      "rate": null,
-      "weight": 0.0
+      "group": "债券",
+      "name": "26国债25",
+      "code": "019859",
+      "cost": 99.947,
+      "price": 99.951,
+      "qty": 4000,
+      "market": 399804.0,
+      "pl": 16.0,
+      "rate": 0.0,
+      "weight": 9.99
     }
   ],
   "summary": {
-    "total_pl": 117792.8,
+    "total_pl": 3857.0,
     "win": 2,
-    "loss": 3,
-    "top_group": "白酒II",
-    "top_weight": 55.71,
-    "cash": 0.0,
-    "total_market": 1014776.63,
-    "total_cost": 896939.0,
-    "total_rate": 13.13
+    "loss": 2,
+    "top_group": "ETF",
+    "top_weight": 90.01,
+    "cash": 0,
+    "total_market": 4000749.0,
+    "total_cost": 3996892.0,
+    "total_rate": 0.1
   }
 };
   function n(v){return (v===null||v===undefined||v==='')?0:parseFloat(v)||0;}
   function money(v){return '¥'+Math.abs(n(v)).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});}
   function signedMoney(v){return (n(v)>=0?'+':'-')+money(v);}
-  function signedPct(v){return (n(v)>=0?'+':'-')+Math.abs(n(v)).toFixed(2)+'%';}
+  function signedPct(v){v=n(v);return Math.abs(v)<0.005?'0.00%':(v>=0?'+':'-')+Math.abs(v).toFixed(2)+'%';}
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function color(d,g){return (d.colors&&d.colors[g])||'#C9A96A';}
 

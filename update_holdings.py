@@ -27,18 +27,17 @@ OUT = os.path.join(HERE, 'holdings.json')
 INDEX = os.path.join(HERE, 'index.html')
 
 # 分组, 名称, 代码, 成本价, 数量, 小数位, 东方财富 secid
-# 数量与成本按模拟交易持仓截图设置（2026-12-14）；现价随行情自动更新。
+# 数量与成本按持仓截图设置（2027-01-01）；现价随行情自动更新。
 BASE = [
-    ('白酒II',   '贵州茅台',    '600519', 1350.116, 300,    2, '1.600519'),
-    ('白酒II',   '山西汾酒',    '600809', 188.012,  600,    2, '1.600809'),
-    ('其他',     '标普500ETF',  '513500', 1.334,    111700, 3, '1.513500'),
-    ('其他',     '中概互联ETF', '513050', 1.266,    155500, 3, '1.513050'),
-    ('广告营销', '分众传媒',    '002027', 6.153,    5400,   2, '0.002027'),
+    ('ETF',  '银华日利ETF',      '511880', 100.059, 4000,    3, '1.511880'),
+    ('ETF',  '沪深300ETF易方达', '510310', 3.926,   305000,  3, '1.510310'),
+    ('ETF',  '标普500ETF南方',   '513650', 1.897,   1054000, 3, '1.513650'),
+    ('债券', '26国债25',         '019859', 99.947,  4000,    3, '1.019859'),
 ]
 DECMAP = {x[2]: x[5] for x in BASE}
-CASH_AMOUNT = 44.83
-ORDER = ['白酒II', '其他', '广告营销', '现金']
-COLORS = {'白酒II': '#E8CE96', '其他': '#3A6EA5', '广告营销': '#D98C3F', '现金': '#6B8E7F'}
+CASH_AMOUNT = 0
+ORDER = ['ETF', '债券', '现金']
+COLORS = {'ETF': '#3A6EA5', '债券': '#D98C3F', '现金': '#6B8E7F'}
 UA = {'User-Agent': 'Mozilla/5.0'}
 
 
@@ -57,8 +56,8 @@ def _request(url, headers=None, encoding='utf-8', retries=2):
 
 
 def to_symbol(code):
-    """A 股代码转腾讯/新浪 symbol：6/5/9 开头为沪市，其余为深市。"""
-    return ('sh' if code[0] in '569' else 'sz') + code
+    """A 股/场内基金/国债代码转腾讯/新浪 symbol：6/5/9 与 01 开头为沪市，其余为深市。"""
+    return ('sh' if code[0] in '569' or code.startswith('01') else 'sz') + code
 
 
 def fetch_eastmoney():
@@ -150,12 +149,13 @@ def build(prices, stamp, source):
     total = sum(x['market'] for x in items) + CASH_AMOUNT
     for x in items:
         x['weight'] = round(x['market'] / total * 100, 2)
-    items.append({
-        'group': '现金', 'name': '现金', 'code': '',
-        'cost': None, 'price': None, 'qty': None,
-        'market': CASH_AMOUNT, 'pl': None, 'rate': None,
-        'weight': round(CASH_AMOUNT / total * 100, 2),
-    })
+    if CASH_AMOUNT > 0:
+        items.append({
+            'group': '现金', 'name': '现金', 'code': '',
+            'cost': None, 'price': None, 'qty': None,
+            'market': CASH_AMOUNT, 'pl': None, 'rate': None,
+            'weight': round(CASH_AMOUNT / total * 100, 2),
+        })
     total_pl = round(sum(x['pl'] or 0 for x in items), 2)
     total_cost = round(sum(x['cost'] * x['qty'] for x in items if x['qty']), 2)
     total_rate = round(total_pl / total_cost * 100, 2) if total_cost else 0

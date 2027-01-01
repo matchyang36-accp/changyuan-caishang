@@ -305,9 +305,7 @@
     .extras{grid-template-columns:1fr}
     .cmp-grid{grid-template-columns:1fr 1fr}
     .al-flow,.al-grid{grid-template-columns:1fr}
-    .strategy-note{font-size:11px}
-    .strategy-table{font-size:11px}
-    .strategy-h2{font-size:13px}
+    .rec-h2{font-size:13px}
     .top-tab{padding:10px 2px;letter-spacing:.04em;font-size:12px}
     .rec-grid{grid-template-columns:1fr}
   }
@@ -500,82 +498,18 @@
   }
   .group-row td span{float:right;font-family:ui-monospace,Consolas,monospace;font-weight:600}
 
-  /* ===== 长远策略 ===== */
-  .strategy-scroll{flex:1;min-height:0;overflow:auto;padding-right:4px}
-  .strategy-block{margin-bottom:16px}
-  .strategy-h2{
-    display:flex;align-items:center;gap:9px;margin:0 0 7px;
+  /* ===== 长远推荐：基础布局 ===== */
+  .rec-scroll{flex:1;min-height:0;overflow:auto;padding-right:4px}
+  .rec-block{margin-bottom:16px}
+  .rec-h2{
+    display:flex;align-items:center;gap:9px;margin:0 0 12px;
     font-size:14px;font-weight:700;color:var(--brass-hi);letter-spacing:.04em;
   }
-  .strategy-num{
-    flex:0 0 auto;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;
-    border:1px solid var(--brass-dim);color:var(--brass);font-size:12px;border-radius:2px;
-    background:rgba(201,169,106,.08);
-  }
-  .strategy-note{margin:0 0 8px;font-size:12px;color:var(--muted);line-height:1.65}
-  .strategy-table-wrap{overflow:auto;border:1px solid var(--rule);background:var(--ink-2)}
-  .strategy-table{width:100%;border-collapse:collapse;font-size:12px;min-width:560px}
-  .strategy-table th{
-    position:sticky;top:0;z-index:1;background:var(--ink-3);color:var(--brass);font-weight:600;
-    letter-spacing:.05em;text-align:center;padding:7px 10px;border-bottom:1px solid var(--brass-dim);white-space:nowrap;
-  }
-  .strategy-table th:first-child{text-align:left}
-  .strategy-table td{
-    padding:6px 10px;border-bottom:.5px solid var(--rule);text-align:center;color:var(--paper);
-    line-height:1.5;vertical-align:middle;
-  }
-  .strategy-table tbody tr:last-child td{border-bottom:0}
-  .strategy-table td.tier-cell{text-align:left;white-space:nowrap;border-left:3px solid transparent}
-  .strategy-table td.tier-cell b{color:var(--brass-hi);font-size:12px}
-  .strategy-table td.tier-cell span{display:block;font-size:10px;color:var(--muted);font-family:ui-monospace,Consolas,monospace;margin-top:1px}
-  .strategy-table td.dim{color:var(--muted)}
-  .pos-chip{
-    display:inline-block;padding:2px 8px;border:1px solid var(--brass-dim);border-radius:3px;
-    font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;
-  }
-  /* 估值分档配色：高估偏红、正常黄铜、低估偏绿（涨红跌绿习惯） */
-  .strategy-table tr.v-high td.tier-cell{border-left-color:var(--gain);background:linear-gradient(90deg,rgba(214,80,58,.12),transparent 60%)}
-  .strategy-table tr.v-high .pos-chip{color:#E0523B;border-color:rgba(224,82,59,.5)}
-  .strategy-table tr.v-mid td.tier-cell{border-left-color:#C98A4B;background:linear-gradient(90deg,rgba(201,138,75,.1),transparent 60%)}
-  .strategy-table tr.v-normal td.tier-cell{border-left-color:var(--brass);background:linear-gradient(90deg,rgba(201,169,106,.12),transparent 60%)}
-  .strategy-table tr.v-low td.tier-cell{border-left-color:var(--loss);background:linear-gradient(90deg,rgba(63,163,122,.12),transparent 60%)}
-  .strategy-table tr.v-low .pos-chip{color:#4FB38A;border-color:rgba(63,163,122,.5)}
-  .strategy-table tr.v-lowest td.tier-cell{border-left-color:#2E8B66;background:linear-gradient(90deg,rgba(46,139,102,.2),transparent 65%)}
-  .strategy-table tr.v-lowest .pos-chip{color:#5FC49B;border-color:rgba(46,139,102,.6);font-weight:700}
-  /* 记录表 */
-  .strategy-table.log-table td{text-align:left;font-variant-numeric:tabular-nums}
-  .strategy-table.log-table td:first-child,.strategy-table.log-table th:first-child{width:30%}
-  .strategy-table.log-table td.log-k{color:var(--brass);font-weight:600}
-  .strategy-table.log-table td .log-sub{display:block;font-size:10px;color:var(--muted);margin-top:2px;line-height:1.4}
-  .strategy-footnote{
-    margin:8px 0 0;padding-left:8px;border-left:2px solid var(--brass-dim);
+  .rec-footnote{
+    margin:12px 0 0;padding-left:8px;border-left:2px solid var(--brass-dim);
     font-size:11px;color:var(--muted);line-height:1.7;
   }
-  .strategy-footnote span{color:var(--brass);font-weight:700;margin-right:5px}
-  .strategy-stamp{margin:9px 0 0;font-size:10px;color:var(--brass-dim);font-family:ui-monospace,Consolas,monospace;letter-spacing:.02em}
-
-  /* ===== 长远推荐：家族必读书单 ===== */
-  .rec-grid{
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
-    flex:0 0 auto;padding-right:4px;
-  }
-  .rec-card{
-    position:relative;display:flex;align-items:baseline;gap:12px;
-    padding:14px 16px 14px 18px;border:1px solid var(--rule);
-    border-left:3px solid var(--brass-dim);background:var(--ink-2);
-    transition:border-color .2s,background .2s;
-  }
-  .rec-card:hover{border-left-color:var(--brass);background:var(--ink-3)}
-  .rec-num{
-    flex:0 0 auto;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;
-    border:1px solid var(--brass-dim);color:var(--brass);font-size:12px;border-radius:2px;
-    background:rgba(201,169,106,.08);font-family:ui-monospace,Consolas,monospace;
-    font-variant-numeric:tabular-nums;
-  }
-  .rec-info{min-width:0}
-  .rec-title{margin:0;font-size:15px;font-weight:600;color:var(--paper);line-height:1.4}
-  .rec-author{margin:4px 0 0;font-size:11px;color:var(--muted);line-height:1.4}
-  .rec-author b{color:var(--brass);font-weight:600}
+  .rec-footnote span{color:var(--brass);font-weight:700;margin-right:5px}
   @media (max-width:1000px){
     .hold-top{grid-template-columns:1fr}
     .hold-summary{grid-template-columns:repeat(2,1fr)}
@@ -614,7 +548,6 @@
     <button class="top-tab active" type="button" data-tab="jiaxun" aria-pressed="true">长远家训</button>
     <button class="top-tab" type="button" data-tab="caishang" aria-pressed="false">长远财商</button>
     <button class="top-tab" type="button" data-tab="holdings" aria-pressed="false">长远持仓</button>
-    <button class="top-tab" type="button" data-tab="strategy" aria-pressed="false">长远策略</button>
     <button class="top-tab" type="button" data-tab="recommend" aria-pressed="false">长远推荐</button>
   </nav>
   <section id="tab-jiaxun" class="tab-view active" aria-label="长远家训">
@@ -880,62 +813,6 @@
     </div>
   </section>
 
-  <section id="tab-strategy" class="tab-view" aria-label="长远策略">
-    <header class="hold-head">
-      <h1>长远策略</h1>
-      <p class="lede">标普500 · 沪深300 买卖纪律　／　做时间的朋友，按纪律行动</p>
-      <p class="demo-note">方法演示 · 不构成任何投资建议</p>
-    </header>
-    <div class="demo-banner" role="note">
-      <span class="demo-banner-tag">纪律</span>
-      <span class="demo-banner-text"><strong>这是一套估值定投纪律的学习示例。</strong>表中阈值、分位与仓位为方法演示，估值数据会随时间变化，不构成任何买卖建议或收益承诺。</span>
-    </div>
-
-    <div class="strategy-scroll">
-      <div class="strategy-block">
-        <h2 class="strategy-h2"><span class="strategy-num">一</span>估值分档与买卖纪律</h2>
-        <p class="strategy-note">PE 采用同一数据源的 TTM 数据（以股叉叉数值为依据，财经 M 平方与雪球交叉验证；各平台数据有出入，±1 个点即可）。</p>
-        <div class="strategy-table-wrap">
-          <table class="strategy-table disc-table">
-            <thead><tr><th>状态与10年分位</th><th>标普PE参考</th><th>沪深PE参考</th><th>标普/沪深仓位</th><th>储备金动作</th></tr></thead>
-            <tbody>
-              <tr class="v-high"><td rowspan="3" class="tier-cell"><b>极度高估</b><span>＞90%</span></td><td>≥50</td><td>≥25</td><td><span class="pos-chip">10%核心仓</span></td><td class="dim">—</td></tr>
-              <tr class="v-high"><td>≥42</td><td>≥20</td><td><span class="pos-chip">50%核心仓</span></td><td class="dim">—</td></tr>
-              <tr class="v-high"><td>≥37.5</td><td>≥18</td><td><span class="pos-chip">70%核心仓</span></td><td class="dim">—</td></tr>
-              <tr class="v-mid"><td class="tier-cell"><b>明显高估</b><span>80%～90%</span></td><td>30～37.5</td><td>16～18</td><td>不动</td><td class="dim">—</td></tr>
-              <tr class="v-mid"><td class="tier-cell"><b>正常偏贵</b><span>60%～80%</span></td><td>25～30</td><td>12.5～16</td><td>不动</td><td class="dim">—</td></tr>
-              <tr class="v-normal"><td class="tier-cell"><b>正常</b><span>40%～60%</span></td><td>≤25</td><td>≤12.5</td><td><span class="pos-chip">30%</span></td><td>次月执行下一阶段定投</td></tr>
-              <tr class="v-low"><td class="tier-cell"><b>开始低估</b><span>20%～40%</span></td><td>≤23</td><td>≤11</td><td><span class="pos-chip">50%</span></td><td>可用初始储备金 10%</td></tr>
-              <tr class="v-low"><td class="tier-cell"><b>明显低估</b><span>10%～20%</span></td><td>≤21</td><td>≤10</td><td><span class="pos-chip">70%</span></td><td>可用初始储备金 20%</td></tr>
-              <tr class="v-low"><td class="tier-cell"><b>极度低估</b><span>＜10%</span></td><td>≤19</td><td>≤9</td><td><span class="pos-chip">90%</span></td><td class="dim">—</td></tr>
-              <tr class="v-lowest"><td class="tier-cell"><b>历史极端</b><span>近历史最低</span></td><td>≤17</td><td>≤8</td><td><span class="pos-chip">100%</span></td><td>最后储备分 3～6 月投入</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="strategy-footnote"><span>注</span>1. 在对应买点附近横盘则执行下一阶段的 2 年定投计划。<br>2. 关于卖出，原则上不卖出。<br>3. 估值就是比较。</p>
-      </div>
-
-      <div class="strategy-block">
-        <h2 class="strategy-h2"><span class="strategy-num">二</span>每月一次执行流程</h2>
-        <p class="strategy-note">固定每月第一个交易日检查，使用最近可得且有日期的数据：记录 PE-TTM、近 10 年 PE 分位、PB、参考高点跌幅、现金余额与本月投入额。决定后按计划执行，避免因日常新闻反复改动。</p>
-        <p class="strategy-note">每年复核一次数据口径、估值参考区间、两指数分配比例和现金预算，记录调整理由，不因为短期涨跌随意改变阈值。</p>
-        <div class="strategy-table-wrap">
-          <table class="strategy-table log-table">
-            <thead><tr><th>记录项目</th><th>标普500</th><th>沪深300</th></tr></thead>
-            <tbody>
-              <tr><td class="log-k">数据日期与来源</td><td id="st-sp-date">—</td><td id="st-hs-date">—</td></tr>
-              <tr><td class="log-k">PE-TTM 及10年分位</td><td><span id="st-sp-pe">—</span><span class="log-sub">百分比为近10年分位；数据源：蛋卷基金</span></td><td id="st-hs-pe">—</td></tr>
-              <tr><td class="log-k">PB 与参考高点跌幅</td><td><span id="st-sp-pb">—</span><span class="log-sub">科技类公司占比升高，必然导致市净率逐步升高；高点跌幅为手动记录</span></td><td id="st-hs-pb">—</td></tr>
-              <tr><td class="log-k">剩余储备及已触发档位</td><td id="st-sp-reserve">—</td><td id="st-hs-reserve">—</td></tr>
-              <tr><td class="log-k">下一触发档位及计划额度</td><td>7329 ~ 30%</td><td>4125 ~ 30%</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="strategy-stamp" id="strategyStamp">估值自动更新：—</p>
-        <p class="strategy-footnote"><span>说明</span>日期、PE-TTM、近10年分位与 PB 为自动更新的公开估值数据，仅供学习；参考高点跌幅、剩余储备及档位为手动记录。不构成任何投资建议。</p>
-      </div>
-    </div>
-  </section>
 
   <section id="tab-recommend" class="tab-view" aria-label="长远推荐">
     <header class="hold-head">
@@ -948,9 +825,9 @@
       <span class="demo-banner-text"><strong>这些书不是用来赶进度的，是用来反复翻的。</strong>财商、认知、投资与处世，读一本、琢磨一本、用上一本，比一口气读十本更有用。</span>
     </div>
 
-    <div class="strategy-scroll">
-      <div class="strategy-block">
-        <h2 class="strategy-h2"><span class="strategy-num">一</span>家族必读 10 本书</h2>
+    <div class="rec-scroll">
+      <div class="rec-block">
+        <h2 class="rec-h2">家族必读 10 本书</h2>
         <div class="rec-grid">
           <div class="rec-card"><span class="rec-num">01</span><div class="rec-info"><p class="rec-title">《富爸爸穷爸爸》</p><p class="rec-author">作者：<b>罗伯特·清崎</b></p></div></div>
           <div class="rec-card"><span class="rec-num">02</span><div class="rec-info"><p class="rec-title">《认知觉醒》</p><p class="rec-author">作者：<b>周岭</b></p></div></div>
@@ -963,7 +840,7 @@
           <div class="rec-card"><span class="rec-num">09</span><div class="rec-info"><p class="rec-title">《投资研习录-伯克希尔没有秘密》</p><p class="rec-author">作者：<b>唐朝</b></p></div></div>
           <div class="rec-card"><span class="rec-num">10</span><div class="rec-info"><p class="rec-title">《毛泽东选集》</p><p class="rec-author">作者：<b>毛泽东</b></p></div></div>
         </div>
-        <p class="strategy-footnote"><span>注</span>家族必读 10 本，按编号顺序慢慢读、反复读。</p>
+        <p class="rec-footnote"><span>注</span>家族必读 10 本，按编号顺序慢慢读、反复读。</p>
       </div>
     </div>
   </section>
@@ -1539,61 +1416,5 @@ window.CLOUD_CONFIG = {
 })();
 </script>
 
-<script>
-/* 长远策略：每月执行记录表——估值数据自动更新，手填字段保留 */
-(function(){
-  var STRATEGY_FALLBACK={
-  "updated_at": "2027-01-01 00:37:29",
-  "source": "蛋卷基金指数估值",
-  "note": "日期/PE-TTM/PE十年分位/PB 自动更新；参考高点跌幅、剩余储备及档位为手动填写（更新时保留）",
-  "indices": {
-    "SP500": {
-      "name": "标普500",
-      "date": "12-30",
-      "pe": 22.22,
-      "pe_pct": 21.6,
-      "pb": 5.09,
-      "high_drop": "93.21%",
-      "reserve": "100% - 0"
-    },
-    "SH000300": {
-      "name": "沪深300",
-      "date": "12-31",
-      "pe": 13.38,
-      "pe_pct": 63.8,
-      "pb": 1.38,
-      "high_drop": "53.14%",
-      "reserve": "100% - 0"
-    }
-  }
-};
-  function fmtDate(s){
-    if(!s)return '—';
-    var m=String(s).match(/(\d{1,2})-(\d{1,2})/);
-    return m?(parseInt(m[1],10)+'月'+parseInt(m[2],10)+'日'):s;
-  }
-  function set(id,val){var el=document.getElementById(id);if(el)el.textContent=val;}
-  function render(d,offline){
-    if(!d||!d.indices)return;
-    var sp=d.indices.SP500||{}, hs=d.indices.SH000300||{};
-    set('st-sp-date', fmtDate(sp.date)+' · 蛋卷基金'+(offline?'（离线）':''));
-    set('st-hs-date', fmtDate(hs.date)+' · 蛋卷基金'+(offline?'（离线）':''));
-    set('st-sp-pe', (sp.pe!=null?sp.pe:'—')+' · '+(sp.pe_pct!=null?sp.pe_pct+'%':'—'));
-    set('st-hs-pe', (hs.pe!=null?hs.pe:'—')+' · '+(hs.pe_pct!=null?hs.pe_pct+'%':'—'));
-    set('st-sp-pb', (sp.pb!=null?sp.pb:'—')+' · '+(sp.high_drop||'—'));
-    set('st-hs-pb', (hs.pb!=null?hs.pb:'—')+' · '+(hs.high_drop||'—'));
-    set('st-sp-reserve', sp.reserve||'—');
-    set('st-hs-reserve', hs.reserve||'—');
-    var stamp=document.getElementById('strategyStamp');
-    if(stamp)stamp.textContent='估值自动更新：'+(d.updated_at||'—')+' · 来源：'+(d.source||'—')+(offline?' · 当前为离线快照':'');
-  }
-  render(STRATEGY_FALLBACK,true);
-  fetch('strategy.json?t='+Date.now()).then(function(r){
-    if(!r.ok)throw new Error('bad status');return r.json();
-  }).then(function(d){if(d&&d.indices)render(d,false);}).catch(function(){
-    render(STRATEGY_FALLBACK,true);
-  });
-})();
-</script>
 
 </body></html>
